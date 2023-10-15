@@ -1,0 +1,9 @@
+html{
+  scroll-behavior: smooth;
+}
+p{
+  margin: 0;
+}
+a{
+  text-decoration: none;
+}

@@ -1,0 +1,97 @@
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { sendAPI } from '../api-central';
+import { isPendingAction, isFulfilledAction, isRejectedAction } from '../typehandle.action'
+const initialState = {
+  // user: [],
+  // status: 'idle',
+  // error: null,
+  // reserved: [],
+  userRegister_data:{status:'idle'},
+  userLogin_data:{status:'idle'}
+};
+
+export const userLogin = createAsyncThunk('authSlice/userLogin',async(data,thunkAPI)=>{
+  console.log(data,'data')
+  return await sendAPI('loginAPI','POST',data).then((res)=>{
+    console.log('res from slice:>> ', res);
+    if(res.result.data.data.token){
+      localStorage.setItem('token',res.result.data.data.token)
+    }
+    return res.result
+  }).catch((error)=>{
+    console.log('error :>> ', error);
+    return  error
+  })
+})
+export const bankInfoAPI = createAsyncThunk('authSlice/userLogin',async(data,thunkAPI)=>{
+  console.log(data,'data')
+  return await sendAPI('bankInfoAPI','POST',data).then((res)=>{
+    console.log('res from bankInfo :>> ', res);
+    // if(res.result.data.data.token){
+    //   localStorage.setItem('token',res.result.data.data.token)
+    // }
+    return res.result
+  }).catch((error)=>{
+    console.log('error :>> ', error);
+    return  error
+  })
+})
+export const userRegister = createAsyncThunk('authSlice/userRegister',async(data,thunkAPI)=>{
+  console.log(data,'data')
+  return await sendAPI('registerAPI','POST',data).then((res)=>{
+    console.log('res from slice:>> ', res);
+    return res.result
+  }).catch((error)=>{
+    console.log('error :>> ', error);
+    return  error
+  })
+})
+export const userOtp = createAsyncThunk('authSlice/userOtp',async(data,thunkAPI)=>{
+  return await sendAPI('otpAPI','POST',data).then((res)=>{
+    console.log('res.result :>> ', res.result);
+    if(res.result.data.token){
+      localStorage.setItem('token',res.result.data.token)
+    }
+    console.log('asdfasdfsdfsf',res.result.data.user.id);
+    thunkAPI.dispatch(GetUser(res.result.data.user.id))
+    return res.result
+  }).catch((error)=>{
+    return error
+  })
+})
+
+export const GetUser = createAsyncThunk('authSlice/user',async(data)=>{
+  console.log('data adasfds:>> ', data);
+  const datas = `/${data}`
+  return await sendAPI('getUserAPI','POST',null,datas).then((res)=>{
+    console.log('resget :>> ', res);
+  })
+})
+const authSlice = createSlice({
+  name: 'authSlice',
+  initialState,
+  reducers:{},
+  extraReducers: (builder) => {
+    builder
+    .addMatcher(isPendingAction('authSlice/'), state => ({
+      ...state,
+      isLoading: true,
+      error: null,
+    }))
+    .addMatcher(isFulfilledAction('authSlice/'), (state, action) => {
+      let tmp = action.type.split('/')
+      return {
+        ...state,
+        [tmp[1] + '_data']: action.payload,
+        isLoading: false,
+        error: null,
+      }
+    })
+    .addMatcher(isRejectedAction('authSlice/'), (state, action) => ({
+      ...state,
+      isLoading: false,
+      error: action.payload,
+    }))
+  }
+})
+export default authSlice.reducer;

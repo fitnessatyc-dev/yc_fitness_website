@@ -1,0 +1,5 @@
+export * from './root'
+export * from './home'
+export * from './trainingcenter'
+export * from './logout'
+export * from './becomeTrainer'

@@ -1,0 +1,79 @@
+import React, { useEffect, useState } from 'react';
+import { Form } from 'react-router-dom';
+// import { userLogin } from '../store/auth/authSlice';
+import { userLogin } from '../store';
+import { useDispatch,useSelector } from 'react-redux';
+
+import YCBanner from '../../assets/ycbanner.jpeg'
+import { StyledHome } from '../theme';
+import { TextCom } from '../component/TextCom';
+
+export default function Index() {
+  const user = useSelector((state)=>state.auth)
+  const dispatch = useDispatch()
+
+  const [formData, setFormData] = useState({
+    login: 'waiyan',
+    password: 'waiyan',
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+  const handleSubmit =async (e) => {
+    e.preventDefault();
+    const hello =await dispatch(userLogin(formData));
+    console.log('hello :>> ', hello);
+    // dispatch(userLogin(formData)).then((res)=>{
+
+    //   console.log('Form submitted with data:', res);
+    // })
+    // You can add your login logic here
+  };
+  return (
+    <StyledHome>
+      <div className='position-relative'>
+      <img src={YCBanner} alt="" className='img-fluid' width='100%'/>
+      <div className="bg-color">
+      <div className="middle-text">
+        <TextCom fontfamily='Times New Roman' color='#D4AF37' size='90'>
+          YC
+        </TextCom>
+        <TextCom fontfamily='Italianno' color='#D4AF37' size='90'>
+          Fitness
+        </TextCom>
+      </div>
+      </div>
+      </div>
+      {/* <Button variant="primary">Primary</Button> */}
+    {/* <h1>Login</h1> */}
+    {/* <Form onSubmit={handleSubmit}>
+      <div>
+        <label htmlFor="login">Username</label>
+        <input
+          type="text"
+          id="login"
+          name="login"
+          value={formData.login}
+          onChange={handleInputChange}
+        />
+      </div>
+      <div>
+        <label htmlFor="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          value={formData.password}
+          onChange={handleInputChange}
+        />
+      </div>
+      <button type="submit">Login</button>
+    </Form> */}
+  </StyledHome>
+  );
+}

@@ -1,0 +1,33 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
+// https://vitejs.dev/config/
+// server: {
+//   proxy: {
+//     '/api':'http://159.223.74.41:8069',
+//   },
+// },
+export default defineConfig({
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://159.223.74.41:8069/api',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  },
+  plugins: [react(), VitePWA({
+    strategies: 'injectManifest',
+    injectManifest: {
+      injectionPoint: undefined
+    },
+    filename: 'sw.js',
+    devOptions: {
+      enabled: true
+    },
+
+  }),
+
+],
+})

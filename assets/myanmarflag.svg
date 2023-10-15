@@ -1,0 +1,21 @@
+<svg width="55" height="40" viewBox="0 0 55 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1">
+<g id="&#240;&#159;&#166;&#134; icon &#34;Myanmar&#34;">
+<g id="Mask group">
+<mask id="mask0_70_3658" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="55" height="40">
+<g id="Group">
+<path id="Vector" fill-rule="evenodd" clip-rule="evenodd" d="M0 0H55V40H0V0Z" fill="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_70_3658)">
+<g id="Group_2">
+<path id="Vector_2" fill-rule="evenodd" clip-rule="evenodd" d="M0 26.6667H55V40H0V26.6667Z" fill="#E31D1C"/>
+<path id="Vector_3" fill-rule="evenodd" clip-rule="evenodd" d="M0 13.3333H55V26.6666H0V13.3333Z" fill="#5EAA22"/>
+<path id="Vector_4" fill-rule="evenodd" clip-rule="evenodd" d="M0 0H55V13.3333H0V0Z" fill="#FFD018"/>
+<path id="Vector_5" fill-rule="evenodd" clip-rule="evenodd" d="M27.6074 26.6258L18.7543 32.084L21.7238 22.529L15.4092 16.2862L24.1149 16.1018L27.9666 6.6687L31.4763 16.2264L40.1613 16.3734L33.6349 22.7305L36.6824 31.8205L27.6074 26.6258Z" fill="#F7FCFF"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
