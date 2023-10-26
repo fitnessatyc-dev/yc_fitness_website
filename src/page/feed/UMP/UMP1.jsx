@@ -1,0 +1,163 @@
+import { Link } from "react-router-dom"
+import { PageHeader, TextCom,ButtonCom } from "../../../component"
+import { StyledUMP1 } from "../../../theme"
+
+const UMP1 = () => {
+
+  return (
+    <StyledUMP1>
+      <PageHeader />
+      <div className="form">
+        <TextCom align={'center'} color={'#D4AF37'} className={'mb-4 mt-4'} size={'20'}>Body Measurement</TextCom>
+        <div className="container">
+          <div className="row">
+            <div className="col-md-6">
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Height :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                  <TextCom color={'#D4AF37'}>ft</TextCom>
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                  <TextCom color={'#D4AF37'}>in</TextCom>
+                </div>
+              </div>
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Age :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+              </div>
+              <div className="flex-input custom-select">
+                <TextCom color={'#D4AF37'}>Gender :</TextCom>
+                <select name="gender" id="gender">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Neck :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Waist :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Shoulders :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+            </div>
+            <div className="col-md-6">
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Thigh :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Calf :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Arms :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Chest :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Butt :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+              <div className="flex-input">
+                <TextCom color={'#D4AF37'}>Wrist :</TextCom>
+                <div className="input-style">
+                  <input
+                    type="text"
+                    id="yoe"
+                    name="yoe"
+                  />
+                </div>
+                <TextCom color={'#D4AF37'}>in</TextCom>
+              </div>
+            </div>
+              <div className="d-flex justify-content-center align-items-center my-3">
+                <Link to={'/app/ump-2'}>
+                <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+                </Link>
+              </div>
+          </div>
+        </div>
+      </div>
+    </StyledUMP1>
+  )
+}
+export { UMP1 }

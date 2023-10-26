@@ -11,13 +11,13 @@ export const StyledBecomeTrainer = styled.section`
   border-radius: 5px;
   margin-bottom: 3px;
 }
-.circle-div{
-    background-color: #D4AF37;
+/* .circle-div{
+  background-color: #D4AF37;
   width: 30px;
   height: 30px;
   padding: 5px;
   border-radius: 50%;
-}
+} */
 .img-style{
   padding-inline:4px;
 }

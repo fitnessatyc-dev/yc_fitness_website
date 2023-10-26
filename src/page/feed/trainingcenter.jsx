@@ -8,7 +8,7 @@ import { AiOutlineArrowUp, AiFillPlayCircle } from 'react-icons/ai'
 
 import { GetUser, bankInfoAPI, userLogin } from '../../store'
 import { StyledTrainingCenter } from "../../theme"
-import { TextCom } from "../../component"
+import { PageHeader, TextCom } from "../../component"
 
 import Muscle from '../../../assets/muscle.svg'
 import GymvideoImg from '../../../assets/gymvideo.svg'
@@ -26,16 +26,8 @@ useEffect(()=>{
 },[])
 
   return (
-    <StyledTrainingCenter>
-      <div className="d-flex justify-content-between align-items-center mb-5">
-        <TextCom color={'#D4AF37'} size={24}>YC Fitness</TextCom>
-        <div className="d-flex justify-content-center align-items-center gap-2">
-          <TextCom color={'#D4AF37'}>Support</TextCom>
-          <div className="circle-div d-flex justify-content-center align-items-center">
-            <TfiHeadphoneAlt />
-          </div>
-        </div>
-      </div>
+    <StyledTrainingCenter className='container-fluid'>
+      <PageHeader/>
 
       <div className="d-flex justify-content-between align-items-center mb-4">
         <div className="d-flex justify-content-center align-items-center gap-2">
@@ -47,10 +39,12 @@ useEffect(()=>{
           </Link>
         </div>
         <div className="d-flex justify-content-center align-items-center gap-2">
+          <Link to={'/app/upgrade-member-plan'} className='d-flex justify-content-center align-items-center gap-3'>
           <div className="muscle">
-            <AiOutlineArrowUp size={30} />
+            <AiOutlineArrowUp size={30} fill='black'/>
           </div>
           <TextCom color={'#D4AF37'}>Upgrade Member Plan</TextCom>
+        </Link>
         </div>
       </div>
 

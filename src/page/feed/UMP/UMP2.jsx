@@ -1,0 +1,56 @@
+import { Link } from "react-router-dom"
+import { StyledUMP2 } from "../../../theme"
+import { TextCom,PageHeader,ButtonCom, UMPTab, MakeActive } from "../../../component"
+import Disallowed from '../../../../assets/disallow.svg'
+import BackPain from '../../../../assets/backpain.svg'
+import KneePain from '../../../../assets/kneepain.svg'
+import LimitedMobi from '../../../../assets/limitedmobility.svg'
+import Other from '../../../../assets/other.svg'
+import WFH from '../../../../assets/workoutathome.svg'
+import WFG from '../../../../assets/workoutatgym.svg'
+import Running from '../../../../assets/running.svg'
+import Walking from '../../../../assets/walking.svg'
+
+
+const UMP2 = ()=>{
+return(
+  <StyledUMP2>
+    <div className="mb-4">
+    <PageHeader text={'Choose One of The Following'}/>
+    </div>
+    <div className="container">
+      <div className="row">
+        <div className="col-md-6">
+          <div className="physical">
+            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Physical Limitations</TextCom>
+          <UMPTab img={Disallowed} imgwidth='' imgheight='' text='None' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',0)}/>
+          <UMPTab img={BackPain} imgwidth='' imgheight='' text='Back Pain' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',1)}/>
+          <UMPTab img={KneePain} imgwidth='' imgheight='' text='Knee Pain' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',2)}/>
+          <UMPTab img={LimitedMobi} imgwidth='' imgheight='' text='Limited Mobility' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',3)}/>
+          <UMPTab img={Other} imgwidth='' imgheight='' text='Other' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',4)}/>
+          
+          </div>
+        </div>
+        <div className="col-md-6">
+          <div className="preferred">
+            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Preferred Activities</TextCom>
+            <UMPTab img={WFH} imgwidth='' imgheight='' text='Working out at Home' note='with minimal equipments' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',0)}/>
+            <UMPTab img={WFG} imgwidth='' imgheight='' text='Working out at Gym' note='with Weights and Machines' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',1)}/>
+            <UMPTab img={Running} imgwidth='' imgheight='' text='Running' note='Running with guidance' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',2)}/>
+            <UMPTab img={Walking} imgwidth='' imgheight='' text='Walking' note='walking with guidance' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',3)}/>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+    <div className="d-flex justify-content-center align-items-center gap-4">
+    <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
+    <Link to={'/app/ump-3'}>
+    <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+    </Link>
+
+    </div>
+  </StyledUMP2>
+)
+}
+export {UMP2}

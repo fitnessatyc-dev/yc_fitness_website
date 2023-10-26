@@ -1,0 +1,85 @@
+import styled from "styled-components"
+export const StyledUMP1 = styled.section`
+background-color: black;
+border-radius: 8px;
+padding: 8px;
+height: 100%;
+.form{
+  border: 1px solid #D4AF37;
+  border-radius: 8px;
+  .flex-input{
+    display: flex;
+    justify-content: start;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .input-style{
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center;
+    align-items: end;
+    gap: 10px;
+    width: 40%;
+    border-bottom: 1px solid #D4AF37;
+    /* margin-bottom: 30px;
+    padding-bottom:10px; */
+    input{
+      color: white;
+      border:0;
+      background-color: transparent;
+      width: 100%;
+      &:focus-visible{
+        outline: none !important;
+      }
+      &::placeholder{
+        color: #D4AF37 !important;
+        opacity: 1 !important;
+      }
+    }
+  }
+  .custom-select {
+  min-width: 20px;
+  position: relative;
+}
+
+select {
+  appearance: none;
+  /*  safari  */
+  -webkit-appearance: none;
+  /*  other styles for aesthetics */
+  width: 35%;
+  font-size: 14px;
+  /* padding: 0.675em 6em 0.675em 1em; */
+  background-color: transparent;
+  border: 0px;
+  border-bottom: 1px solid #D4AF37;
+  /* border-radius: 0.25rem; */
+  color: white;
+  cursor: pointer;
+}
+
+.custom-select::before,
+.custom-select::after {
+  --size: 0.3rem;
+  content: "";
+  position: absolute;
+  left: 14rem;
+  pointer-events: none;
+}
+
+.custom-select::before {
+  border-left: var(--size) solid transparent;
+  border-right: var(--size) solid transparent;
+  border-bottom: var(--size) solid #D4AF37;
+  top: 30%;
+}
+
+.custom-select::after {
+  border-left: var(--size) solid transparent;
+  border-right: var(--size) solid transparent;
+  border-top: var(--size) solid #D4AF37;
+  top: 65%;
+}
+}
+`

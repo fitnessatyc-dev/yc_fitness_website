@@ -1,0 +1,80 @@
+import { Link } from "react-router-dom"
+import { StyledUMP2 } from "../../../theme"
+import { TextCom, PageHeader, ButtonCom, UMPTab, MakeActive } from "../../../component"
+import UMP81 from '../../../../assets/ump8-1.svg'
+import UMP82 from '../../../../assets/ump8-2.svg'
+import UMP83 from '../../../../assets/ump8-3.svg'
+import UMP84 from '../../../../assets/ump8-4.svg'
+import UMP85 from '../../../../assets/ump8-5.svg'
+import UMP86 from '../../../../assets/ump8-6.svg'
+import UMP87 from '../../../../assets/ump8-7.svg'
+
+
+const UMP8 = () => {
+  return (
+    <StyledUMP2>
+      <div className="mb-4">
+        <PageHeader text={'Choose One of The Following'} />
+      </div>
+      <div className="container">
+        <div className="row">
+          <div className="col-md-6">
+            <div className="physical">
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Daily water intake</TextCom>
+              <UMPTab img={UMP81} imgwidth='58' imgheight='58' text='I only have coffee or tea' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
+              <UMPTab img={UMP82} imgwidth='58' imgheight='58' text='About 2 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
+              <UMPTab img={UMP83} imgwidth='58' imgheight='58' text='2 - 6 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)} />
+              <UMPTab img={UMP84} imgwidth='58' imgheight='58' text='More than 6 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 3)} />
+
+            </div>
+          </div>
+          <div className="col-md-6">
+            <div className="container-fluid">
+              <div className="col-md-12">
+                <div className="preferred">
+                  <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Weight</TextCom>
+                  <div className="flex-input">
+                    <TextCom color={'#D4AF37'}>Current Weight :</TextCom>
+                    <div className="input-style">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex-input">
+                    <TextCom color={'#D4AF37'}>Ideal Weight :</TextCom>
+                    <div className="input-style">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-12">
+                <div className="preferred">
+                  <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Your proficient Level</TextCom>
+                  <UMPTab img={UMP85} imgwidth='' imgheight='' text='Beginner' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
+                  <UMPTab img={UMP86} imgwidth='' imgheight='' text='Advanced' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 1)} />
+                  <UMPTab img={UMP87} imgwidth='' imgheight='' text='Professional' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 2)} />
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="d-flex justify-content-center align-items-center gap-4">
+        <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
+        <Link to={'/app/ump-9'}>
+          <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+        </Link>
+      </div>
+    </StyledUMP2>
+  )
+}
+export { UMP8 }

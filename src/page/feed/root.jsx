@@ -31,7 +31,18 @@ const FeedRoot = () => {
   const location = useLocation();
 
   useEffect(()=>{
-    if (location.pathname === '/app/become-a-trainer') {
+    if (location.pathname === '/app/become-a-trainer' 
+    || location.pathname === '/app/upgrade-member-plan' 
+    || location.pathname === '/app/ump-1'
+    || location.pathname === '/app/ump-2'
+    || location.pathname === '/app/ump-3'
+    || location.pathname === '/app/ump-4'
+    || location.pathname === '/app/ump-5'
+    || location.pathname === '/app/ump-6'
+    || location.pathname === '/app/ump-7'
+    || location.pathname === '/app/ump-8'
+    || location.pathname === '/app/ump-9'
+    ) {
       setHideRightSide(true)
     }else{
       setHideRightSide(false)
@@ -253,8 +264,9 @@ const FeedRoot = () => {
           {
             hideRightSide &&
             <div className="col-md-9 outlet" style={{ height: `${Number(dimensions) - 70}px` }}>
-
+              <div style={{paddingRight:'10px',height:'100%'}}>
               <Outlet />
+              </div>
 
             </div>
           }

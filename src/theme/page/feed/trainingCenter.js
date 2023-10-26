@@ -11,13 +11,13 @@ padding-top: 30px;
   align-items: center;
   gap: 15px;
 }
-.circle-div{
+/* .circle-div{
   background-color: #D4AF37;
   width: 30px;
   height: 30px;
   padding: 5px;
   border-radius: 50%;
-}
+} */
 .muscle{
   background-color: #D4AF37;
   display: flex;

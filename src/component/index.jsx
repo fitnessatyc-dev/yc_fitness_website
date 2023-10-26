@@ -1,2 +1,6 @@
 export * from './ButtonCom'
 export * from './TextCom'
+export * from './pageHeader'
+export * from './memberPlanCard'
+export * from './umpTab'
+export * from './umpNofill'

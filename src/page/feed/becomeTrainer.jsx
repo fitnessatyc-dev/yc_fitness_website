@@ -6,7 +6,7 @@ import { MdCancel } from 'react-icons/md'
 import { TfiHeadphoneAlt } from 'react-icons/tfi'
 
 import { StyledBecomeTrainer } from "../../theme/page"
-import { TextCom, ButtonCom } from "../../component"
+import { TextCom, ButtonCom, PageHeader } from "../../component"
 
 const BecomeATrainer = () => {
   const [popup, setpopup] = useState(false)
@@ -63,16 +63,8 @@ const BecomeATrainer = () => {
   }, [pdf])
 
   return (
-    <StyledBecomeTrainer>
-      <div className="d-flex justify-content-between align-items-center px-2">
-        <TextCom color={'#D4AF37'} size={24}>YC Fitness</TextCom>
-        <div className="d-flex justify-content-center align-items-center gap-2">
-          <TextCom color={'#D4AF37'}>Support</TextCom>
-          <div className="circle-div d-flex justify-content-center align-items-center">
-            <TfiHeadphoneAlt />
-          </div>
-        </div>
-      </div>
+    <StyledBecomeTrainer className="container-fluid">
+      <PageHeader/>
       <div className="main-form-group">
 
         <TextCom align={'center'} color={'#D4AF37'}>Fill the following Info to become a trainer</TextCom>

@@ -1,0 +1,31 @@
+import { MemberPlanCard, PageHeader } from "../../component"
+import { StyledUpgradeMemberPlan } from "../../theme"
+
+const UpgradeMemberPlan = () => {
+  return (
+    <StyledUpgradeMemberPlan className="container">
+      <PageHeader text={'Choose Member Plan'} />
+      <div className="container">
+        <div className="row">
+          <div className="col-md-3 mb-3">
+            <MemberPlanCard />
+          </div>
+          <div className="col-md-3 mb-3">
+            <MemberPlanCard />
+          </div>
+          <div className="col-md-3 mb-3">
+            <MemberPlanCard />
+          </div>
+          <div className="col-md-3 mb-3">
+            <MemberPlanCard />
+          </div>
+          <div className="col-md-3 mb-3">
+            <MemberPlanCard />
+          </div>
+        </div>
+      </div>
+    </StyledUpgradeMemberPlan>
+  )
+}
+
+export { UpgradeMemberPlan }
