@@ -9,6 +9,7 @@ import FullBattery from '../../../../assets/fullbattery.svg'
 import HalfBattery from '../../../../assets/halfbattery.svg'
 import NoBattery from '../../../../assets/nobattery.svg'
 import UMP61 from '../../../../assets/ump6-1.svg'
+import Bodypart from '../../../../assets/bodypart.svg'
 
 const UMP6 = () => {
   return (
@@ -49,12 +50,35 @@ const UMP6 = () => {
             </div>
           </div>
           <div className="col-md-6">
-            <div className="preferred">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Energy Level</TextCom>
-              <UMPTab img={FullBattery} imgwidth='75' imgheight='75' text='Even Throughout the day' note='with minimal equipments' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
-              <UMPTab img={HalfBattery} imgwidth='75' imgheight='75' text='I feel a dip in energy around lunch time' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 1)} />
-              <UMPTab img={NoBattery} imgwidth='75' imgheight='75' text='I need a nap after meals' note='walking with guidance' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 2)} />
+            <div className="preferred ump6-bodypart position-relative">
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Choose body part you want to play</TextCom>
+              <div className="position-relative">
+              <div className="something">
+              <img src={Bodypart} width={400} height={300} className="opacity-0"/>
+              </div>
+              <div>
+              <img src={Bodypart} className="img-control img-fluid"/>
 
+              </div>
+              <div className="back">
+              <UMPTab text='Back' tabClass='px-4 py-2' className='body-part' onClick={()=>MakeActive('.body-part',0,true)}/>
+              </div>
+              <div className="butt">
+              <UMPTab text='Butt' tabClass='px-4 py-2' className='body-part' onClick={()=>MakeActive('.body-part',1,true)}/>
+              </div>
+              <div className="legs">
+              <UMPTab text='Legs' tabClass='px-4 py-2' className='body-part' onClick={()=>MakeActive('.body-part',2,true)}/>
+              </div>
+              <div className="chest">
+              <UMPTab text='Chest' tabClass='px-4 py-2' className='body-part' onClick={()=>MakeActive('.body-part',3,true)}/>
+              </div>
+              <div className="arms">
+              <UMPTab text='Arms' tabClass='px-4 py-2' className='body-part' onClick={()=>MakeActive('.body-part',4,true)}/>
+              </div>
+              <div className="abs">
+              <UMPTab text='Abs' tabClass='px-4 py-2' className='body-part' onClick={()=>MakeActive('.body-part',5,true)}/>
+              </div>
+              </div>
             </div>
           </div>
         </div>

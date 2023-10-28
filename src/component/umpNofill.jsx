@@ -5,7 +5,7 @@ import { TextCom } from './TextCom';
 const UmpNofillTab = ({text,image,imgwidth,imgheight,className,...props})=>{
   return(
     <StyledUmpNoFillTab className={`${className} ${image ? 'imagewrap' : ''}`} {...props}>
-       <img src={image} width={imgwidth? imgwidth : '30px'} height={imgheight ? imgheight : '30px'} />
+      {image && <img src={image} width={imgwidth? imgwidth : '30px'} height={imgheight ? imgheight : '30px'} />}
       {text && <TextCom color={'#D4AF37'} align={'center'}>{text}</TextCom>}
     </StyledUmpNoFillTab>
   )

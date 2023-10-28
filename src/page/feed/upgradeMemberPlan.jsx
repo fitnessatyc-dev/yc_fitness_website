@@ -5,7 +5,7 @@ const UpgradeMemberPlan = () => {
   return (
     <StyledUpgradeMemberPlan className="container">
       <PageHeader text={'Choose Member Plan'} />
-      <div className="container">
+      <div className="container mt-3">
         <div className="row">
           <div className="col-md-3 mb-3">
             <MemberPlanCard />

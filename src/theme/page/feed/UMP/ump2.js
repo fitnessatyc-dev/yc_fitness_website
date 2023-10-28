@@ -25,6 +25,10 @@ border-radius: 8px;
     gap: 10px;
     width: 40%;
     border-bottom: 1px solid #D4AF37;
+    &.border-custom-dark{
+      border:1px solid black;
+      border-radius: 5px;
+    }
     /* margin-bottom: 30px;
     padding-bottom:10px; */
     input{
@@ -41,4 +45,83 @@ border-radius: 8px;
       }
     }
   }
+  .ump6-bodypart{
+    .back,.butt,.legs,.chest,.arms,.abs{
+      position: absolute;
+      z-index: 2;
+    }
+    .img-control{
+      position: absolute;
+    top: -5%;
+    left: 10%;
+    scale: 0.9;
+    }
+    .something{
+      background-color: #D4AF37;
+      width: 47%;
+      margin: auto;
+      border-radius: 8px;
+      /* height: 100%; */
+      z-index: 3;
+    }
+    .back{
+      top: 3%;
+    }
+    .butt{
+      top: 30%;
+      left: 6%;
+    }
+    .legs{
+      bottom: 20%;
+      left: 5%;
+    }
+    .chest{
+      top: 0%;
+      /* right: 1%; */
+      left: 76%;
+    }
+    .arms{
+      top: 25%;
+      right: 3%;
+    }
+    .abs{
+      bottom: 23%;
+      right: 5%;
+    }
+  }
+  .modalForm{
+    background-color: #D4AF37;
+    border-radius: 8px;
+    transition: all 0.5s ease;
+    min-width: 400px;
+  }
+  .last-border{
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 6px 10px;
+    margin-bottom: 10px;
+  }
+  .headerOfmodal{
+    border-bottom: 1px solid black;
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .image-item{
+  background-color:  #D4AF37;
+  border: 1px solid black;
+  width: fit-content;
+  padding: 10px;
+  border-radius: 8px;
+  position: relative;
+  .cross-button{
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2;
+    border: none;
+  }
+}
+.img-style{
+  padding-inline:4px;
+}
 `

@@ -5,7 +5,7 @@ const UMPTab = ({ img, imgwidth, imgheight, text, note,tabClass, flexcol,classNa
     <StyledUMPTab {...props}>
       <div className={`${className}`}>
       <div className={`tab ${flexcol && 'flexcol'} ${tabClass}`}>
-        <img src={img} alt="" width={imgwidth || '30px'} height={imgheight || '30px'} />
+      {img && <img src={img} alt="" width={imgwidth || '30px'} height={imgheight || '30px'} />}  
         <div>
           <TextCom>{text}</TextCom>
           {
@@ -27,6 +27,6 @@ const MakeActive = (catchClass,id,multiselect =false)=>{
       }
     }
   }
-  selectDiv[id].classList.add('active')
+  selectDiv[id].classList.toggle('active')
 }
 export { UMPTab,MakeActive }

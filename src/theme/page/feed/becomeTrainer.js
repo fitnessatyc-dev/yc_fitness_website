@@ -32,6 +32,8 @@ export const StyledBecomeTrainer = styled.section`
     right: 0;
     top: 0;
     z-index: 2;
+    border: none;
+
   }
 }
 .border-color{
