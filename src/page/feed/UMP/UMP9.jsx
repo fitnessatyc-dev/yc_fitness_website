@@ -43,7 +43,7 @@ const UMP9 = () => {
             </div>
             <div className="container">
               <div className="row">
-                <div className="col-md-2">
+                <div className="col-md-2"  onClick={() => setModal(true)}>
                   <UmpNofillTab text={'Kpay'} image={Kbzpay} imgwidth='50' imgheight='50' />
                 </div>
                 <div className="col-md-2">
@@ -88,11 +88,11 @@ const UMP9 = () => {
     <ButtonCom className='px-5 py-2'>Next</ButtonCom>
     </Link>
     </div> */}
-      <button style={{ background: 'red' }} onClick={() => setModal(true)}>asfsadfas</button>
 
       <PureModal
         replace={true}
         isOpen={modal}
+        scrollable={true}
         onClose={() => {
           setModal(false);
           return true;

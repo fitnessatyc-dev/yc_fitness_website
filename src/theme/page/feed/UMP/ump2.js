@@ -94,6 +94,8 @@ border-radius: 8px;
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 400px;
+    overflow-y: scroll;
+    height: 95vh;
   }
   .last-border{
     border: 1px solid black;
