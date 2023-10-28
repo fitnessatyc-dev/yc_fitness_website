@@ -117,6 +117,7 @@ const BecomeATrainer = () => {
                           style={isDragging ? { color: 'red' } : undefined}
                           onClick={onImageUpload}
                           {...dragProps}
+                          borderColor='black'
                         >
                           Choose Images
                         </ButtonCom>

@@ -6,7 +6,7 @@ border :none;
 font-family:Inter;
 background-color: ${props =>props?.bgColor ? props?.bgColor : '#D4AF37'};
 /* border-radius: 50%; */
-border: 1px solid ${props =>props?.borderColor ? props?.borderColor : null};
+border:${props =>props?.borderColor ? ` 1px solid ${props?.borderColor} `: null};
 &.circle{
   border-radius: 50%;
   width: 30px;
