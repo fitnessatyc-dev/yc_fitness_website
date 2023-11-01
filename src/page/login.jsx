@@ -32,11 +32,11 @@ export default function Login() {
     const res = await dispatch(userLogin(formData))
     console.log('res :>> ', res);
     setapiCall(false)
-    if (res.payload.isFullFilled) {
+    if(res.payload === undefined || !res.payload.isFullFilled){
+      setResult({ status: false, showHide: true, message: 'Username or Password was wrong!' })
+    }else {
       setResult({ status: true, showHide: true, message: 'Login SuccessFull!' })
       navigate('/app',{state:{message:`${formData.phone} Logged In`}})
-    } else {
-      setResult({ status: false, showHide: true, message: 'Username or Password was wrong!' })
     }
     setTimeout(() => {
       setResult({ status: null, showHide: false, message: null })
