@@ -45,14 +45,14 @@ export default function Login() {
     const res = await dispatch(userRegister(obj))
     console.log('res regis:>> ', res);
     if (res.payload.isFullFilled) {
-      setResult({ status: true, showHide: true, message: 'Otp sent! Please verify your account' })
+      setResult({ status: true, showHide: true, message: `Otp sent! Please verify your account is "${res.payload.data.otp}"` })
     } else {
       setapiCall(false)
       setResult({ status: false, showHide: true, message: res.payload.message })
+      setTimeout(() => {
+        setResult({ status: null, showHide: false, message: null })
+      }, 1500)
     }
-    setTimeout(() => {
-      setResult({ status: null, showHide: false, message: null })
-    }, 1500)
   }
 
   function CounterText(value) {
