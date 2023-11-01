@@ -14,7 +14,7 @@ export default function Login() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    email: "",
+    phone: "",
     password: ""
   })
   const [apiCall,setapiCall] = useState(false)
@@ -34,7 +34,7 @@ export default function Login() {
     setapiCall(false)
     if (res.payload.isFullFilled) {
       setResult({ status: true, showHide: true, message: 'Login SuccessFull!' })
-      navigate('/app',{state:{message:`${formData.email} Logged In`}})
+      navigate('/app',{state:{message:`${formData.phone} Logged In`}})
     } else {
       setResult({ status: false, showHide: true, message: 'Username or Password was wrong!' })
     }
@@ -63,8 +63,8 @@ export default function Login() {
                 <BsFillTelephoneFill size={23} />
                 <input
                   type="text"
-                  id="email"
-                  name="email"
+                  id="phone"
+                  name="phone"
                   placeholder='Phone Number'
                   onChange={(e) => HandleInputChange(e)}
                 />
