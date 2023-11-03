@@ -1,6 +1,10 @@
 import styled from "styled-components";
 
 export const StyledBecomeTrainer = styled.section`
+background-color: black;
+border-radius: 8px;
+padding: 15px;
+height: 93.5vh;
 .main-form-group{
   border: 1px solid #D4AF37;
   border-radius: 8px;
@@ -40,12 +44,13 @@ export const StyledBecomeTrainer = styled.section`
   border-right: 1px solid #D4AF37;
 }
 .form-fill{
+  padding: 20px;
   .flex-input{
     display: flex;
     justify-content: start;
     align-items: end;
     gap: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 35px;
   }
   .input-style{
     display: flex;

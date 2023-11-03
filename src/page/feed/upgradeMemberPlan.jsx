@@ -3,9 +3,9 @@ import { StyledUpgradeMemberPlan } from "../../theme"
 
 const UpgradeMemberPlan = () => {
   return (
-    <StyledUpgradeMemberPlan className="container">
+    <StyledUpgradeMemberPlan className="container-fluid">
       <PageHeader text={'Choose Member Plan'} />
-      <div className="container mt-3">
+      <div className="container-fluid mt-3">
         <div className="row">
           <div className="col-md-3 mb-3">
             <MemberPlanCard />

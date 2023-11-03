@@ -2,7 +2,7 @@ import styled from "styled-components"
 export const StyledUMP1 = styled.section`
 background-color: black;
 border-radius: 8px;
-padding: 8px;
+padding: 23px;
 height: 100%;
 .form{
   border: 1px solid #D4AF37;
@@ -12,7 +12,7 @@ height: 100%;
     justify-content: start;
     align-items: end;
     gap: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
   }
   .input-style{
     display: flex;
@@ -48,7 +48,7 @@ select {
   /*  safari  */
   -webkit-appearance: none;
   /*  other styles for aesthetics */
-  width: 35%;
+  width: 52%;
   font-size: 14px;
   /* padding: 0.675em 6em 0.675em 1em; */
   background-color: transparent;
@@ -64,7 +64,7 @@ select {
   --size: 0.3rem;
   content: "";
   position: absolute;
-  left: 14rem;
+  left: 32vw;
   pointer-events: none;
 }
 

@@ -34,7 +34,7 @@ padding-top: 30px;
 }
 .workout-video{
   background-color: #D4AF37;
-  padding: 8px;
+  padding: 15px;
   display: flex;
   justify-content: start;
   align-items: center;

@@ -33,48 +33,48 @@ const UMP9 = () => {
       <div className="mb-4">
         <PageHeader text={'Choose One of The Following'} />
       </div>
-      <div className="physical">
+      <div className="physical ump9">
         <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Confirm Transaction Via</TextCom>
         <div className="d-flex flex-column justify-content-start align-items-left gap-4">
           <div>
-            <div className="d-flex justify-content-start align-items-center gap-3 mb-4">
+            <div className="container-fluid d-flex justify-content-start align-items-center gap-3 mb-4">
               <img src={EWallet} width={25} height={25} alt="" />
               <TextCom color={'#D4AF37'}>E-wallet (recommended)</TextCom>
             </div>
-            <div className="container">
+            <div className="container-fluid">
               <div className="row">
                 <div className="col-md-2"  onClick={() => setModal(true)}>
-                  <UmpNofillTab text={'Kpay'} image={Kbzpay} imgwidth='50' imgheight='50' />
+                  <UmpNofillTab text={'Kpay'} image={Kbzpay} imgwidth='90' imgheight='90' />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'CB pay'} image={CBpay} imgwidth='50' imgheight='50' />
+                  <UmpNofillTab text={'CB pay'} image={CBpay} imgwidth='90' imgheight='90' />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'Wave pay'} image={Wavepay} imgwidth='50' imgheight='50' />
+                  <UmpNofillTab text={'Wave pay'} image={Wavepay} imgwidth='90' imgheight='90' />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'AYA pay'} image={Ayapay} imgwidth='50' imgheight='50' />
+                  <UmpNofillTab text={'AYA pay'} image={Ayapay} imgwidth='90' imgheight='90' />
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <div className="d-flex justify-content-start align-items-center gap-3 mb-4">
+            <div className="container-fluid d-flex justify-content-start align-items-center gap-3 mb-4">
               <img src={BankAccount} width={25} height={25} alt="" />
               <TextCom color={'#D4AF37'}>Bank Account</TextCom>
             </div>
-            <div className="container">
+            <div className="container-fluid">
               <div className="row">
                 <div className="col-md-2">
-                  <UmpNofillTab text={'KBZ Bank'} image={Kbzbank} imgwidth='50' imgheight='50' />
+                  <UmpNofillTab text={'KBZ Bank'} image={Kbzbank} imgwidth='90' imgheight='90' />
 
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'CB Bank'} image={CBpay} imgwidth='50' imgheight='50' />
+                  <UmpNofillTab text={'CB Bank'} image={CBpay} imgwidth='90' imgheight='90' />
 
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'AYA Bank'} image={Ayabank} imgwidth='50' imgheight='50' />
+                  <UmpNofillTab text={'AYA Bank'} image={Ayabank} imgwidth='90' imgheight='90' />
 
                 </div>
               </div>

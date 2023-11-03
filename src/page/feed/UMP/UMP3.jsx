@@ -15,22 +15,22 @@ const UMP3 = () => {
       <div className="mb-4">
         <PageHeader text={'Choose One of The Following'} />
       </div>
-      <div className="container">
+      <div className="container-fluid">
         <div className="row">
           <div className="col-md-6">
-            <div className="physical">
+            <div className="physical ump3">
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Body Types</TextCom>
               <div className="container">
                 <div className="row">
                   <div className="col-md-6">
-                    <UMPTab img={Ectomorph} imgwidth='100' imgheight='170' text='Ectomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
+                    <UMPTab img={Ectomorph} imgwidth='200' imgheight='170' text='Ectomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
                   </div>
                   <div className="col-md-6">
-                    <UMPTab img={Endomorph} imgwidth='100' imgheight='170' text='Endomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
+                    <UMPTab img={Endomorph} imgwidth='200' imgheight='170' text='Endomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
                   </div>
                   <div className="col-md-3"></div>
                   <div className="col-md-6">
-                    <UMPTab img={Mesomorph} imgwidth='100' imgheight='170' text='Mesomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)} />
+                    <UMPTab img={Mesomorph} imgwidth='200' imgheight='170' text='Mesomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)} />
                   </div>
                   <div className="col-md-3"></div>
 
@@ -40,7 +40,7 @@ const UMP3 = () => {
             </div>
           </div>
           <div className="col-md-6">
-            <div className="preferred">
+            <div className="preferred ump3">
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Main Goal</TextCom>
               <UMPTab img={Loseweight} imgwidth='122' imgheight='122' text='Lose Weight' note='Drop extra pounds with ease' className={'maingoal'} onClick={() => MakeActive('.maingoal', 0)} />
               <UMPTab img={Weightgain} imgwidth='122' imgheight='122' text='Weight Gain' note='Get Lean and Strong' className={'maingoal'} onClick={() => MakeActive('.maingoal', 1)} />
@@ -50,7 +50,7 @@ const UMP3 = () => {
           </div>
         </div>
       </div>
-      <div className="d-flex justify-content-center align-items-center gap-4">
+      <div className="d-flex justify-content-center align-items-center gap-4 mt-4">
         <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
         <Link to={'/app/ump-4'}>
           <ButtonCom className='px-5 py-2'>Next</ButtonCom>

@@ -16,7 +16,7 @@ const UMP7 = () => {
       <div className="mb-4">
         <PageHeader text={'Choose One of The Following'} />
       </div>
-      <div className="container">
+      <div className="container-fluid">
         <div className="row">
           <div className="col-md-6">
             <div className="physical">
@@ -58,7 +58,7 @@ const UMP7 = () => {
           </div>
         </div>
       </div>
-      <div className="d-flex justify-content-center align-items-center gap-4">
+      <div className="d-flex justify-content-center align-items-center gap-4 mt-3">
         <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
         <Link to={'/app/ump-8'}>
           <ButtonCom className='px-5 py-2'>Next</ButtonCom>

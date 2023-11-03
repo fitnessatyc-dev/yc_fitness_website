@@ -16,10 +16,10 @@ const UMP8 = () => {
       <div className="mb-4">
         <PageHeader text={'Choose One of The Following'} />
       </div>
-      <div className="container">
+      <div className="container-fluid">
         <div className="row">
           <div className="col-md-6">
-            <div className="physical">
+            <div className="physical ump8">
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Daily water intake</TextCom>
               <UMPTab img={UMP81} imgwidth='58' imgheight='58' text='I only have coffee or tea' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
               <UMPTab img={UMP82} imgwidth='58' imgheight='58' text='About 2 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
@@ -31,7 +31,7 @@ const UMP8 = () => {
           <div className="col-md-6">
             <div className="container-fluid">
               <div className="col-md-12">
-                <div className="preferred">
+                <div className="preferred ump8-1">
                   <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Weight</TextCom>
                   <div className="flex-input">
                     <TextCom color={'#D4AF37'}>Current Weight :</TextCom>
@@ -68,7 +68,7 @@ const UMP8 = () => {
           </div>
         </div>
       </div>
-      <div className="d-flex justify-content-center align-items-center gap-4">
+      <div className="d-flex justify-content-center align-items-center gap-4 mt-4">
         <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
         <Link to={'/app/ump-9'}>
           <ButtonCom className='px-5 py-2'>Next</ButtonCom>

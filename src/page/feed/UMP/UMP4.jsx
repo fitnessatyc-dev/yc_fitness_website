@@ -14,7 +14,7 @@ return(
     <div className="mb-4">
     <PageHeader text={'Choose One of The Following'}/>
     </div>
-    <div className="container">
+    <div className="container-fluid">
       <div className="row">
         <div className="col-md-6">
           <div className="physical">
@@ -27,7 +27,7 @@ return(
           </div>
         </div>
         <div className="col-md-6">
-          <div className="preferred">
+          <div className="preferred ump4">
             <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Diet Type</TextCom>
             <UMPTab img={WFH} imgwidth='' imgheight='' text='Traditional' note='with minimal equipments' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',0)}/>
 
@@ -35,7 +35,7 @@ return(
         </div>
       </div>
     </div>
-    <div className="d-flex justify-content-center align-items-center gap-4">
+    <div className="d-flex justify-content-center align-items-center gap-4 mt-3">
     <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
     <Link to={'/app/ump-5'}>
     <ButtonCom className='px-5 py-2'>Next</ButtonCom>

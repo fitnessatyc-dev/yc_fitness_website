@@ -5,4 +5,5 @@ background-color: black;
 border-radius: 4px;
 padding: 8px;
 padding-top: 30px;
+height: 93.5vh;
 `

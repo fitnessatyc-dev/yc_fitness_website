@@ -29,7 +29,7 @@ useEffect(()=>{
     <StyledTrainingCenter className='container-fluid'>
       <PageHeader/>
 
-      <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="container-fluid d-flex justify-content-between align-items-center mb-4">
         <div className="d-flex justify-content-center align-items-center gap-2">
           <Link to={'/app/become-a-trainer'} className='d-flex justify-content-center align-items-center gap-3'>
           <div className="muscle">
@@ -48,23 +48,23 @@ useEffect(()=>{
         </div>
       </div>
 
-      <div>
+      <div className='container-fluid'>
         <TextCom color={'#D4AF37'} size={24} className='mb-4'>Hire a Trainer</TextCom>
         <div className="hire-a-trainer mb-4">
         <div className="hire-a-trainer-card">
-          <img src={GymvideoImg} className='img-fluid' width={70} height={70} alt="" />
-          <TextCom color={'#D4AF37'}>Tin Mg</TextCom>
+          <img src={GymvideoImg}  width={130} height={130} className='img-fluid' alt="" />
+          <TextCom color={'#D4AF37'} align={'center'} size={18}>Tin Mg</TextCom>
         </div>
         <div className="hire-a-trainer-card">
-          <img src={GymvideoImg} className='img-fluid' width={70} height={70} alt="" />
-          <TextCom color={'#D4AF37'}>Tin Mg</TextCom>
+          <img src={GymvideoImg}  width={130} height={130} className='img-fluid' alt="" />
+          <TextCom color={'#D4AF37'} align={'center'} size={18}>Tin Mg</TextCom>
         </div>
         </div>
       </div>
 
-      <TextCom color={'#D4AF37'} className='mb-3'>Free videos</TextCom>
 
       <section className="container">
+      <TextCom color={'#D4AF37'} className='mb-3'>Free videos</TextCom>
         <div className="row">
           <div className="col-md-6 mb-4">
             <div className="workout-video">

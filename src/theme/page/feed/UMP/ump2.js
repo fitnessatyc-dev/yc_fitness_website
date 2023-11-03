@@ -4,11 +4,37 @@ export const StyledUMP2 = styled.section`
 background-color: black;
 padding: 20px;
 border-radius: 8px;
+height: 93.5vh;
 .physical,.preferred{
   border: 1px solid #D4AF37;
   border-radius: 8px;
-  padding: 8px;
+  padding: 18px;
   margin-bottom: 10px;
+  height: 40vh;
+  overflow-y: scroll;
+  &.ump3{
+    height: 60vh;
+  }
+  &.ump4{
+    overflow-y: scroll;
+  }
+  &.ump5{
+    height: 50vh;
+  }
+  &.ump8{
+    height: 58vh;
+  }
+  &.ump8-1{
+    height: fit-content;
+  }
+  &.ump9{
+    height: 56vh;
+    .imagewrap{
+      width: fit-content;
+      padding: 20px;
+      border-radius: 10px;
+    }
+  }
 }
 .flex-input{
     display: flex;
