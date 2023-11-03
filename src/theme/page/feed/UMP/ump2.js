@@ -34,6 +34,7 @@ height: 93.5vh;
       padding: 20px;
       border-radius: 10px;
     }
+    
   }
 }
 .flex-input{
