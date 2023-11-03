@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { StyledUMP2 } from "../../../theme"
 import { TextCom, PageHeader, ButtonCom, UMPTab, MakeActive } from "../../../component"
 import Ectomorph from '../../../../assets/ectomorph.svg'
@@ -10,6 +10,10 @@ import Bodybeauty from '../../../../assets/bodybeauty.svg'
 
 
 const UMP3 = () => {
+  const navigate = useNavigate()
+  const goBack =()=>{
+    navigate(-1)
+  }
   return (
     <StyledUMP2>
       <div className="mb-4">
@@ -51,7 +55,7 @@ const UMP3 = () => {
         </div>
       </div>
       <div className="d-flex justify-content-center align-items-center gap-4 mt-4">
-        <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
+         <ButtonCom className='px-5 py-2' onClick={()=>goBack()}>Previous</ButtonCom>
         <Link to={'/app/ump-4'}>
           <ButtonCom className='px-5 py-2'>Next</ButtonCom>
         </Link>
