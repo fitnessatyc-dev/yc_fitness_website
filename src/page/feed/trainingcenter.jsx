@@ -52,11 +52,11 @@ useEffect(()=>{
         <TextCom color={'#D4AF37'} size={24} className='mb-4'>Hire a Trainer</TextCom>
         <div className="hire-a-trainer mb-4">
         <div className="hire-a-trainer-card">
-          <img src={GymvideoImg}  width={130} height={130} className='img-fluid' alt="" />
+          <img src={GymvideoImg}  width={100} height={100} className='img-fluid' alt="" />
           <TextCom color={'#D4AF37'} align={'center'} size={18}>Tin Mg</TextCom>
         </div>
         <div className="hire-a-trainer-card">
-          <img src={GymvideoImg} width={130} height={130} className='img-fluid' alt="" />
+          <img src={GymvideoImg} width={100} height={100} className='img-fluid' alt="" />
           <TextCom color={'#D4AF37'} align={'center'} size={18}>Tin Mg</TextCom>
         </div>
         </div>
