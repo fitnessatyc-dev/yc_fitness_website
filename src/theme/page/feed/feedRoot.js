@@ -66,6 +66,13 @@ min-height: 100vh;
   .menu-tab{
     width: 100%;
     padding: 10px;
+    .wrap{
+      display: flex;
+      justify-content: start;
+    align-items: center;
+    gap: 15px;
+    font-size: 23px
+    }
   }
 }
 .right-side{

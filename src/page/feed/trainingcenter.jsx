@@ -69,9 +69,9 @@ useEffect(()=>{
           <div className="col-md-4 mb-4">
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100'>
-                <TextCom align='left' className='w-100'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={35} />
+              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
+                <AiFillPlayCircle size={40} />
               </div>
             </div>
           </div>
@@ -79,63 +79,63 @@ useEffect(()=>{
           <div className="col-md-4 mb-4">
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100'>
-                <TextCom align='left' className='w-100'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={35} />
+              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
+                <AiFillPlayCircle size={40} />
               </div>
             </div>
           </div>
           <div className="col-md-4 mb-4">
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100'>
-                <TextCom align='left' className='w-100'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={35} />
+              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
+                <AiFillPlayCircle size={40} />
               </div>
             </div>
           </div>
           <div className="col-md-4 mb-4">
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100'>
-                <TextCom align='left' className='w-100'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={35} />
+              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
+                <AiFillPlayCircle size={40} />
               </div>
             </div>
           </div>
           <div className="col-md-4 mb-4">
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100'>
-                <TextCom align='left' className='w-100'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={35} />
+              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
+                <AiFillPlayCircle size={40} />
               </div>
             </div>
           </div>
           <div className="col-md-4 mb-4">
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100'>
-                <TextCom align='left' className='w-100'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={35} />
+              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
+                <AiFillPlayCircle size={40} />
               </div>
             </div>
           </div>
           <div className="col-md-4 mb-4">
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100'>
-                <TextCom align='left' className='w-100'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={35} />
+              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
+                <AiFillPlayCircle size={40} />
               </div>
             </div>
           </div>
           <div className="col-md-4 mb-4">
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100'>
-                <TextCom align='left' className='w-100'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={35} />
+              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
+                <AiFillPlayCircle size={40} />
               </div>
             </div>
           </div>
