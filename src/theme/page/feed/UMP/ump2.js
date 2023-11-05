@@ -4,6 +4,7 @@ export const StyledUMP2 = styled.section`
 background-color: black;
 padding: 20px;
 border-radius: 8px;
+padding-top: 30px;
 height: 93.5vh;
 .physical,.preferred{
   border: 1px solid #D4AF37;

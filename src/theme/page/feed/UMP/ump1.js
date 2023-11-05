@@ -2,7 +2,8 @@ import styled from "styled-components"
 export const StyledUMP1 = styled.section`
 background-color: black;
 border-radius: 8px;
-padding: 23px;
+padding: 20px;
+padding-top: 30px;
 height: 100%;
 .form{
   border: 1px solid #D4AF37;

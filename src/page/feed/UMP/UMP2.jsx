@@ -18,7 +18,7 @@ const UMP2 = ()=>{
     navigate(-1)
   }
 return(
-  <StyledUMP2>
+  <StyledUMP2 className="container-fluid">
     <div className="mb-4">
     <PageHeader text={'Choose One of The Following'}/>
     </div>

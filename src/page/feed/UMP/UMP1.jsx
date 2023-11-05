@@ -5,7 +5,7 @@ import { StyledUMP1 } from "../../../theme"
 const UMP1 = () => {
 
   return (
-    <StyledUMP1>
+    <StyledUMP1 className="container-fluid">
       <PageHeader />
       <div className="form">
         <TextCom as={'h1'} align={'center'} color={'#D4AF37'} className={'mb-5 mt-4 fw-bold'} size={'24'}>Body Measurement</TextCom>
