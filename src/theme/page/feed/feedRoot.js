@@ -56,6 +56,7 @@ min-height: 100vh;
   background-color: black;
   border-radius: 4px;
   padding: 10px;
+  font-size: 20px;
   /* height: ; */
   overflow-x: scroll;
   &::-webkit-scrollbar {

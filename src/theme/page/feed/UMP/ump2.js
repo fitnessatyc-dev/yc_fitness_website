@@ -10,10 +10,10 @@ height: 93.5vh;
   border-radius: 8px;
   padding: 18px;
   margin-bottom: 10px;
-  height: 40vh;
+  height: 50.5vh;
   overflow-y: scroll;
   &.ump3{
-    height: 60vh;
+    height: 50vh;
   }
   &.ump4{
     overflow-y: scroll;

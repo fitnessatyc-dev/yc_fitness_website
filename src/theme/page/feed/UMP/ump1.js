@@ -7,6 +7,9 @@ height: 100%;
 .form{
   border: 1px solid #D4AF37;
   border-radius: 8px;
+  height: 55vh;
+  /* height: 55vh; */
+
   .flex-input{
     display: flex;
     justify-content: start;

@@ -27,14 +27,14 @@ const UMP3 = () => {
               <div className="container">
                 <div className="row">
                   <div className="col-md-6">
-                    <UMPTab img={Ectomorph} imgwidth='200' imgheight='170' text='Ectomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
+                    <UMPTab img={Ectomorph} imgwidth='120' imgheight='140' text='Ectomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
                   </div>
                   <div className="col-md-6">
-                    <UMPTab img={Endomorph} imgwidth='200' imgheight='170' text='Endomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
+                    <UMPTab img={Endomorph} imgwidth='120' imgheight='140' text='Endomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
                   </div>
                   <div className="col-md-3"></div>
                   <div className="col-md-6">
-                    <UMPTab img={Mesomorph} imgwidth='200' imgheight='170' text='Mesomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)} />
+                    <UMPTab img={Mesomorph} imgwidth='120' imgheight='140' text='Mesomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)} />
                   </div>
                   <div className="col-md-3"></div>
 
@@ -46,9 +46,9 @@ const UMP3 = () => {
           <div className="col-md-6">
             <div className="preferred ump3">
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Main Goal</TextCom>
-              <UMPTab img={Loseweight} imgwidth='122' imgheight='122' text='Lose Weight' note='Drop extra pounds with ease' className={'maingoal'} onClick={() => MakeActive('.maingoal', 0)} />
-              <UMPTab img={Weightgain} imgwidth='122' imgheight='122' text='Weight Gain' note='Get Lean and Strong' className={'maingoal'} onClick={() => MakeActive('.maingoal', 1)} />
-              <UMPTab img={Bodybeauty} imgwidth='122' imgheight='122' text='Body Beauty' note='Stay in Shape' className={'maingoal'} onClick={() => MakeActive('.maingoal', 2)} />
+              <UMPTab img={Loseweight} imgwidth='100' imgheight='100' text='Lose Weight' note='Drop extra pounds with ease' className={'maingoal'} onClick={() => MakeActive('.maingoal', 0)} />
+              <UMPTab img={Weightgain} imgwidth='100' imgheight='100' text='Weight Gain' note='Get Lean and Strong' className={'maingoal'} onClick={() => MakeActive('.maingoal', 1)} />
+              <UMPTab img={Bodybeauty} imgwidth='100' imgheight='100' text='Body Beauty' note='Stay in Shape' className={'maingoal'} onClick={() => MakeActive('.maingoal', 2)} />
 
             </div>
           </div>
