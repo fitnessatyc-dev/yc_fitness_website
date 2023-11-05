@@ -265,7 +265,7 @@ const FeedRoot = () => {
           }
           {
             hideRightSide &&
-            <div className="col-md-9 outlet" style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className="col-md-10 outlet" style={{ height: `${Number(dimensions) - 70}px` }}>
               <div style={{paddingRight:'10px',height:'100%'}}>
               <Outlet />
               </div>

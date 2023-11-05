@@ -16,7 +16,7 @@ const PageHeader = ({text}) => {
       {
         text &&
         <div className="container-fluid">
-          <TextCom color={'#D4AF37'}>{text}</TextCom>
+          <TextCom color={'#D4AF37'} size={'20'} className='mb-3'>{text}</TextCom>
         </div>
       }
     </>
