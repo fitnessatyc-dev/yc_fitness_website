@@ -51,6 +51,7 @@ min-height: 100vh;
   border-radius: 4px;
   padding: 10px;
   margin-bottom: 7px;
+  padding-left: 11px;
 }
 .menu{
   background-color: black;

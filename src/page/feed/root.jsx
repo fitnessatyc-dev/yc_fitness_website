@@ -88,7 +88,7 @@ const FeedRoot = () => {
           <div className="col-md-2 position-relative">
             <div className="wrap-first-col">
               <section className="profile">
-                <div className="d-flex justify-content-left align-items-center gap-3">
+                <div className="d-flex justify-content-left align-items-center gap-3" style={{paddingLeft:'11px'}}>
                   <div className="rounded-circle overflow-hidden">
                     <img src={ProfileImg} alt="" width={75} height={75} />
                   </div>
@@ -102,8 +102,10 @@ const FeedRoot = () => {
                 </div>
               </section>
               <section className="menu" style={{ height: `${Number(dimensions) - 170}px ` }}>
-                <TextCom color={'#D4AF37'}>Menu</TextCom>
                 <div className="d-flex flex-column justify-content-center align-items-center mt-3">
+                <div className="w-100 d-flex justify-content-start align-items-start mb-3" style={{paddingLeft:'11px'}}>
+                <TextCom color={'#D4AF37'} align={'start'}>Menu</TextCom>
+                </div>
                   <div className='menu-tab'>
                     <NavLink to={'/app'}>
                       <ButtonCom icon={<AiOutlineHome />} className='menu-tab'>Home</ButtonCom>
