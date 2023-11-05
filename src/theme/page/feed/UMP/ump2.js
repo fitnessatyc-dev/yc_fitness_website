@@ -15,6 +15,15 @@ height: 93.5vh;
   overflow-y: scroll;
   &.ump3{
     height: 50vh;
+    .physicaltab{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      .tab{
+        gap: 0px;
+        /* width: 0%; */
+      }
+    }
   }
   &.ump4{
     overflow-y: scroll;
