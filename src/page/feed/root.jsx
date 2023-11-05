@@ -85,7 +85,7 @@ const FeedRoot = () => {
 
       <div className="container-fluid">
         <div className="row">
-          <div className="col-md-3 position-relative">
+          <div className="col-md-2 position-relative">
             <div className="wrap-first-col">
               <section className="profile">
                 <div className="d-flex justify-content-left align-items-center gap-3">
@@ -148,7 +148,7 @@ const FeedRoot = () => {
 
           {
             !hideRightSide &&
-            <div className="col-md-6 outlet" style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className="col-md-7 outlet" style={{ height: `${Number(dimensions) - 70}px` }}>
 
               <Outlet />
 

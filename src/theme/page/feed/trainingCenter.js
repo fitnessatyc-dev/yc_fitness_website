@@ -3,8 +3,9 @@ import styled from "styled-components";
 export const StyledTrainingCenter = styled.section`
 background-color: black;
 border-radius: 4px;
-padding: 8px;
+padding: 20px;
 padding-top: 30px;
+height: 100%;
 .hire-a-trainer{
   display: flex;
   justify-content: start;
@@ -34,13 +35,14 @@ padding-top: 30px;
 }
 .workout-video{
   background-color: #D4AF37;
-  padding: 15px;
+  padding: 10px;
   display: flex;
   justify-content: start;
   align-items: center;
   gap: 8px;
   width: fit-content;
   border-radius: 8px;
+  width: 100%;
   .roundImg{
     border-radius: 8px;
   }
