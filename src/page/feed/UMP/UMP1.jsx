@@ -13,7 +13,7 @@ const UMP1 = () => {
           <div className="mx-5">
           <div className="row">
             <div className="col-md-6">
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Height :</TextCom>
 
                 <div className="input-style" style={{ width: '52%' }}>
@@ -31,7 +31,7 @@ const UMP1 = () => {
                   <TextCom color={'#D4AF37'}>in</TextCom>
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Age :</TextCom>
                 <div className="input-style" style={{ width: '52%' }}>
                   <input
@@ -41,14 +41,14 @@ const UMP1 = () => {
                   />
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3 custom-select">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2 custom-select">
                 <TextCom color={'#D4AF37'} size={'21'}>Gender :</TextCom>
                 <select name="gender" id="gender">
                   <option value="male">Male</option>
                   <option value="female">Female</option>
                 </select>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Neck :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
@@ -62,7 +62,7 @@ const UMP1 = () => {
                   <TextCom color={'#D4AF37'} size={'20'}>in</TextCom>
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Waist :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
@@ -76,7 +76,7 @@ const UMP1 = () => {
                   <TextCom color={'#D4AF37'}>in</TextCom>
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Shoulders :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
@@ -93,7 +93,7 @@ const UMP1 = () => {
             </div>
             <div className="col-md-1"></div>
             <div className="col-md-5">
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Thigh :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
@@ -107,7 +107,7 @@ const UMP1 = () => {
                   <TextCom color={'#D4AF37'}>in</TextCom>
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Calf :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
@@ -121,7 +121,7 @@ const UMP1 = () => {
                   <TextCom color={'#D4AF37'}>in</TextCom>
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Arms :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
@@ -135,7 +135,7 @@ const UMP1 = () => {
                   <TextCom color={'#D4AF37'}>in</TextCom>
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Chest :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
@@ -149,7 +149,7 @@ const UMP1 = () => {
                   <TextCom color={'#D4AF37'}>in</TextCom>
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Butt :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
@@ -163,7 +163,7 @@ const UMP1 = () => {
                   <TextCom color={'#D4AF37'}>in</TextCom>
                 </div>
               </div>
-              <div className="flex-input d-flex justify-content-between mb-4 pb-3">
+              <div className="flex-input d-flex justify-content-between mb-4 pb-2">
                 <TextCom color={'#D4AF37'} size={'21'}>Wrist :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 

@@ -7,10 +7,10 @@ const UMPTab = ({ img, imgwidth, imgheight, text, note,tabClass, flexcol,classNa
       <div className={`tab ${flexcol && 'flexcol'} ${tabClass}`}>
       {img && <img src={img} alt="" width={imgwidth || '30px'} height={imgheight || '30px'} />}  
         <div>
-          <TextCom>{text}</TextCom>
+          <TextCom size={'21'}>{text}</TextCom>
           {
             note &&
-            <TextCom size={11}>{note}</TextCom>
+            <TextCom size={16}>{note}</TextCom>
           }
         </div>
       </div>
