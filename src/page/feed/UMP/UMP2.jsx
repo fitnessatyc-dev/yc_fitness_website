@@ -48,9 +48,9 @@ return(
       </div>
     </div>
     <div className="d-flex justify-content-center align-items-center gap-4 mt-4">
-    <ButtonCom className='px-5 py-2' onClick={()=>goBack()}>Previous</ButtonCom>
+    <ButtonCom className='px-5 py-2' style={{fontSize:'20px'}} onClick={()=>goBack()}>Previous</ButtonCom>
     <Link to={'/app/ump-3'}>
-    <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+    <ButtonCom className='px-5 py-2' style={{fontSize:'20px'}}>&nbsp;&nbsp;Next&nbsp;&nbsp;  </ButtonCom>
     </Link>
 
     </div>

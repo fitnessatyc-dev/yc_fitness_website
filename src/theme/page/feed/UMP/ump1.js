@@ -75,14 +75,14 @@ select {
   border-left: var(--size) solid transparent;
   border-right: var(--size) solid transparent;
   border-bottom: var(--size) solid #D4AF37;
-  top: 30%;
+  top:15%;
 }
 
 .custom-select::after {
   border-left: var(--size) solid transparent;
   border-right: var(--size) solid transparent;
   border-top: var(--size) solid #D4AF37;
-  top: 65%;
+  top: 45%;
 }
 }
 `
