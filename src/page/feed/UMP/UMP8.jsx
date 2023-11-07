@@ -25,7 +25,7 @@ const UMP8 = () => {
         <div className="row">
           <div className="col-md-6">
             <div className="physical ump8">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Daily water intake</TextCom>
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Daily water intake</TextCom>
               <UMPTab img={UMP81} imgwidth='58' imgheight='58' text='I only have coffee or tea' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
               <UMPTab img={UMP82} imgwidth='58' imgheight='58' text='About 2 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
               <UMPTab img={UMP83} imgwidth='58' imgheight='58' text='2 - 6 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)} />
@@ -62,7 +62,7 @@ const UMP8 = () => {
               </div>
               <div className="col-md-12">
                 <div className="preferred">
-                  <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Your proficient Level</TextCom>
+                  <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Your proficient Level</TextCom>
                   <UMPTab img={UMP85} imgwidth='' imgheight='' text='Beginner' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
                   <UMPTab img={UMP86} imgwidth='' imgheight='' text='Advanced' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 1)} />
                   <UMPTab img={UMP87} imgwidth='' imgheight='' text='Professional' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 2)} />
@@ -76,7 +76,7 @@ const UMP8 = () => {
       <div className="d-flex justify-content-center align-items-center gap-4 mt-4">
          <ButtonCom className='px-5 py-2' onClick={()=>goBack()}>Previous</ButtonCom>
         <Link to={'/app/ump-9'}>
-          <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+          <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
         </Link>
       </div>
     </StyledUMP2>

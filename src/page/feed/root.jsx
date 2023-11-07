@@ -101,42 +101,44 @@ const FeedRoot = () => {
                   </div>
                 </div>
               </section>
-              <section className="menu" style={{ height: `${Number(dimensions) - 170}px ` }}>
-                <TextCom color={'#D4AF37'}>Menu</TextCom>
+              <section className="menu" style={{ height: `${Number(dimensions) - 173}px ` }}>
                 <div className="d-flex flex-column justify-content-center align-items-center mt-3">
+                <div className="d-flex justify-content-start w-100" style={{paddingLeft:'12px'}}>
+                <TextCom color={'#D4AF37'}>Menu</TextCom>
+                </div>
                   <div className='menu-tab'>
-                    <NavLink to={'/app'}>
-                      <ButtonCom icon={<AiOutlineHome />} className='menu-tab'>Home</ButtonCom>
+                    <NavLink to={'/app'}  className='w-100'>
+                      <ButtonCom icon={<AiOutlineHome size={23}/>} className='menu-tab p-3'>Home</ButtonCom>
                     </NavLink>
                   </div>
                   <div className='menu-tab'>
-                    <NavLink to={'/app/training-center'} >
-                      <ButtonCom icon={<GiWeightLiftingUp />} className='menu-tab'>Training Center</ButtonCom>
+                    <NavLink to={'/app/training-center'}  className='w-100'>
+                      <ButtonCom icon={<GiWeightLiftingUp size={23} />} className='menu-tab p-3'>Training Center</ButtonCom>
                     </NavLink>
                   </div>
                   <div className="menu-tab">
-                    <NavLink>
-                      <ButtonCom icon={<AiOutlineShoppingCart />} className='menu-tab'>Shop</ButtonCom>
+                    <NavLink  className='w-100'>
+                      <ButtonCom icon={<AiOutlineShoppingCart size={23} />} className='menu-tab p-3'>Shop</ButtonCom>
                     </NavLink>
                   </div>
                   <div className="menu-tab">
-                    <NavLink>
-                      <ButtonCom icon={<img src={Paint} alt="" className="img-fluid" width={20} />} className='menu-tab'>Theme</ButtonCom>
+                    <NavLink  className='w-100'>
+                      <ButtonCom icon={<img src={Paint} alt="" className="img-fluid" width={23} />} className='menu-tab p-3'>Theme</ButtonCom>
                     </NavLink>
                   </div>
                   <div className="menu-tab">
-                    <NavLink>
-                      <ButtonCom icon={<BiMessageRoundedError />} className='menu-tab'>About Us</ButtonCom>
+                    <NavLink  className='w-100'>
+                      <ButtonCom icon={<BiMessageRoundedError  size={23}/>} className='menu-tab p-3'>About Us</ButtonCom>
                     </NavLink>
                   </div>
                   <div className="menu-tab">
-                    <NavLink>
-                      <ButtonCom icon={<HiMiniUserGroup />} className='menu-tab'>Member Plans</ButtonCom>
+                    <NavLink  className='w-100'>
+                      <ButtonCom icon={<HiMiniUserGroup  size={23}/>} className='menu-tab p-3'>Member Plans</ButtonCom>
                     </NavLink>
                   </div>
                   <div className="menu-tab">
-                    <NavLink to={'/app/logout'}>
-                      <ButtonCom icon={<RiLogoutCircleRLine />} className='menu-tab'>Logout</ButtonCom>
+                    <NavLink to={'/app/logout'} className='w-100'>
+                      <ButtonCom icon={<RiLogoutCircleRLine  size={23}/>} className='menu-tab p-3'>Logout</ButtonCom>
                     </NavLink>
                   </div>
 
@@ -172,7 +174,7 @@ const FeedRoot = () => {
 
                       </div>
                       <div className="col-md-6">
-                        <div className="d-flex justify-content-center align-items-center gap-2 mb-2">
+                        <div className="d-flex justify-content-left align-items-center gap-2 mb-2">
                           <TextCom color={'#D4AF37'}>Diamond</TextCom>
                           <GiCutDiamond fill="#b9f2ff" />
                           <AiOutlineQuestionCircle fill="#D4AF37" />

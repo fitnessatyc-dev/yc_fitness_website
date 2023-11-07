@@ -34,7 +34,7 @@ const UMP9 = () => {
         <PageHeader text={'Choose One of The Following'} />
       </div>
       <div className="physical ump9">
-        <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Confirm Transaction Via</TextCom>
+        <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Confirm Transaction Via</TextCom>
         <div className="d-flex flex-column justify-content-start align-items-left gap-4">
           <div>
             <div className="container-fluid d-flex justify-content-start align-items-center gap-3 mb-4">
@@ -85,7 +85,7 @@ const UMP9 = () => {
       {/* <div className="d-flex justify-content-center align-items-center gap-4">
     <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
     <Link to={'/app/ump-9'}>
-    <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+    <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
     </Link>
     </div> */}
 

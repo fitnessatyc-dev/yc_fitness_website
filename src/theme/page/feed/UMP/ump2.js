@@ -12,6 +12,9 @@ height: 93.5vh;
   margin-bottom: 10px;
   height: 40vh;
   overflow-y: scroll;
+  &::-webkit-scrollbar {
+    display: none;
+}
   &.ump3{
     height: 60vh;
   }

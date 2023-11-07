@@ -8,7 +8,7 @@ const UMP1 = () => {
     <StyledUMP1>
       <PageHeader />
       <div className="form">
-        <TextCom align={'center'} color={'#D4AF37'} className={'mb-4 mt-4'} size={'20'}>Body Measurement</TextCom>
+        <TextCom align={'center'} color={'#D4AF37'} className={'mb-4 mt-4 fw-bold'} size={'20'}>Body Measurement</TextCom>
         <div className="container">
           <div className="row">
             <div className="col-md-6">
@@ -179,7 +179,7 @@ const UMP1 = () => {
             </div>
               <div className="d-flex justify-content-center align-items-center my-3">
                 <Link to={'/app/ump-2'}>
-                <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+                <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
                 </Link>
               </div>
           </div>

@@ -26,7 +26,7 @@ const UMP6 = () => {
           <div className="col-md-6">
             <div className="physical">
 
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>When was the last time you were
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>When was the last time you were
                 at your ideal weight?</TextCom>
               <div className="d-flex justify-content-center align-items-center">
                 <UMPTab img={UMP61} imgwidth='75' imgheight='75' text='' note='' className={'w-100'} />
@@ -55,7 +55,7 @@ const UMP6 = () => {
           </div>
           <div className="col-md-6">
             <div className="preferred ump6-bodypart position-relative">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Choose body part you want to play</TextCom>
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Choose body part you want to play</TextCom>
               <div className="position-relative">
               <div className="something">
               <img src={Bodypart} width={400} height={300} className="opacity-0"/>
@@ -90,7 +90,7 @@ const UMP6 = () => {
       <div className="d-flex justify-content-center align-items-center gap-4 mt-4">
          <ButtonCom className='px-5 py-2' onClick={()=>goBack()}>Previous</ButtonCom>
         <Link to={'/app/ump-7'}>
-          <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+          <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
         </Link>
       </div>
     </StyledUMP2>

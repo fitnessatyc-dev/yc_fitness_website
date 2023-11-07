@@ -23,7 +23,7 @@ const UMP3 = () => {
         <div className="row">
           <div className="col-md-6">
             <div className="physical ump3">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Body Types</TextCom>
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Body Types</TextCom>
               <div className="container">
                 <div className="row">
                   <div className="col-md-6">
@@ -45,7 +45,7 @@ const UMP3 = () => {
           </div>
           <div className="col-md-6">
             <div className="preferred ump3">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Main Goal</TextCom>
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Main Goal</TextCom>
               <UMPTab img={Loseweight} imgwidth='122' imgheight='122' text='Lose Weight' note='Drop extra pounds with ease' className={'maingoal'} onClick={() => MakeActive('.maingoal', 0)} />
               <UMPTab img={Weightgain} imgwidth='122' imgheight='122' text='Weight Gain' note='Get Lean and Strong' className={'maingoal'} onClick={() => MakeActive('.maingoal', 1)} />
               <UMPTab img={Bodybeauty} imgwidth='122' imgheight='122' text='Body Beauty' note='Stay in Shape' className={'maingoal'} onClick={() => MakeActive('.maingoal', 2)} />
@@ -57,7 +57,7 @@ const UMP3 = () => {
       <div className="d-flex justify-content-center align-items-center gap-4 mt-4">
          <ButtonCom className='px-5 py-2' onClick={()=>goBack()}>Previous</ButtonCom>
         <Link to={'/app/ump-4'}>
-          <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+          <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
         </Link>
       </div>
     </StyledUMP2>

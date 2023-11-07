@@ -5,6 +5,11 @@ background-color: black;
 border-radius: 4px;
 padding: 8px;
 padding-top: 30px;
+height: 100%;
+overflow-y:scroll;
+&::-webkit-scrollbar {
+    display: none;
+}
 .hire-a-trainer{
   display: flex;
   justify-content: start;

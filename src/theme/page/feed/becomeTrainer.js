@@ -5,6 +5,11 @@ background-color: black;
 border-radius: 8px;
 padding: 15px;
 height: 93.5vh;
+overflow-y: scroll;
+
+&::-webkit-scrollbar {
+    display: none;
+}
 .main-form-group{
   border: 1px solid #D4AF37;
   border-radius: 8px;
@@ -45,12 +50,24 @@ height: 93.5vh;
 }
 .form-fill{
   padding: 20px;
+  @media(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+    padding: 0px;
+  }
   .flex-input{
     display: flex;
     justify-content: start;
     align-items: end;
     gap: 20px;
     margin-bottom: 35px;
+    .right-side-input{
+      width: 68%;
+    }
+    @media(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+      margin-bottom: 15px;
+      .right-side-input{
+      width: 55%;
+    }
+  }
   }
   .input-style{
     display: flex;
@@ -59,6 +76,7 @@ height: 93.5vh;
     align-items: end;
     gap: 10px;
     width: 40%;
+   
     border-bottom: 1px solid #D4AF37;
     /* margin-bottom: 30px;
     padding-bottom:10px; */
