@@ -26,7 +26,7 @@ const UMP7 = () => {
           <div className="col-md-6">
             <div className="physical">
 
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>How physically active are you?</TextCom>
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>How physically active are you?</TextCom>
               <div className="d-flex justify-content-center align-items-center">
                 <UMPTab img={UMP71} imgwidth='75' imgheight='75' text='' note='' className={'px-4'} tabClass={'px-3'} flexcol/>
               </div>
@@ -54,7 +54,7 @@ const UMP7 = () => {
           </div>
           <div className="col-md-6">
             <div className="preferred">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Bad habits</TextCom>
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Bad habits</TextCom>
               <UMPTab img={FullBattery} imgwidth='75' imgheight='75' text='Even Throughout the day' note='with minimal equipments' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
               {/* <UMPTab img={HalfBattery} imgwidth='75' imgheight='75' text='I feel a dip in energy around lunch time' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 1)} />
               <UMPTab img={NoBattery} imgwidth='75' imgheight='75' text='I need a nap after meals' note='walking with guidance' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 2)} /> */}
@@ -66,7 +66,7 @@ const UMP7 = () => {
       <div className="d-flex justify-content-center align-items-center gap-4 mt-3">
          <ButtonCom className='px-5 py-2' onClick={()=>goBack()}>Previous</ButtonCom>
         <Link to={'/app/ump-8'}>
-          <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+          <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
         </Link>
       </div>
     </StyledUMP2>

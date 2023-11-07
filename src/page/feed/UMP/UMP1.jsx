@@ -8,9 +8,8 @@ const UMP1 = () => {
     <StyledUMP1 className="container-fluid">
       <PageHeader />
       <div className="form">
-        <TextCom as={'h1'} align={'center'} color={'#D4AF37'} className={'mb-5 mt-4 fw-bold'} size={'24'}>Body Measurement</TextCom>
-        <div className="container-fluid">
-          <div className="mx-5">
+        <TextCom align={'center'} color={'#D4AF37'} className={'mb-4 mt-4 fw-bold'} size={'20'}>Body Measurement</TextCom>
+        <div className="container">
           <div className="row">
             <div className="col-md-6">
               <div className="flex-input d-flex justify-content-between mb-4 pb-2">
@@ -178,7 +177,11 @@ const UMP1 = () => {
                 </div>
               </div>
             </div>
-          </div>
+              <div className="d-flex justify-content-center align-items-center my-3">
+                <Link to={'/app/ump-2'}>
+                <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
+                </Link>
+              </div>
           </div>
         </div>
       </div>

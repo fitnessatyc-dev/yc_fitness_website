@@ -68,11 +68,11 @@ const BecomeATrainer = () => {
       <div className="container-fluid">
         <div className="main-form-group">
 
-          <TextCom align={'center'} color={'#D4AF37'} className='mt-4' size={18}>Fill the following Info to become a trainer</TextCom>
+          <TextCom align={'center'} color={'#D4AF37'} className='mt-4 fw-bold' size={18}>Fill the following Info to become a trainer</TextCom>
 
           <section className="form-fill">
             <div className="container-fluid">
-              <div className="row px-3 py-3">
+              <div className={`row px-3 py-3`}>
                 <div className="col-md-5 border-color">
                   <div className="flex-input mt-4">
                     <TextCom color={'#D4AF37'}>Name :</TextCom>
@@ -222,7 +222,7 @@ const BecomeATrainer = () => {
 
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Weight :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
                             <div className="input-style w-100">
                               <input
                                 type="text"
@@ -236,7 +236,7 @@ const BecomeATrainer = () => {
 
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Neck :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
                             <div className="input-style w-100">
                               <input
                                 type="text"
@@ -250,7 +250,7 @@ const BecomeATrainer = () => {
 
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Calf :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
                               <input
@@ -265,7 +265,7 @@ const BecomeATrainer = () => {
 
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Wrist :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
                               <input
@@ -279,7 +279,7 @@ const BecomeATrainer = () => {
                         </div>
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Waist :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
                               <input
@@ -297,7 +297,7 @@ const BecomeATrainer = () => {
 
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Chest :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
                               <input
@@ -312,7 +312,7 @@ const BecomeATrainer = () => {
 
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Hip :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
                               <input
@@ -327,7 +327,7 @@ const BecomeATrainer = () => {
 
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Shoulders :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
                               <input
@@ -342,7 +342,7 @@ const BecomeATrainer = () => {
 
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Arms :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
                               <input
@@ -357,7 +357,7 @@ const BecomeATrainer = () => {
                         </div>
                         <div className="flex-input d-flex justify-content-between">
                           <TextCom color={'#D4AF37'}>Thigh :</TextCom>
-                          <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
+                          <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
                               <input

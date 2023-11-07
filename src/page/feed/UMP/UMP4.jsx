@@ -22,7 +22,7 @@ return(
       <div className="row">
         <div className="col-md-6">
           <div className="physical">
-            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Physical Limitations</TextCom>
+            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Your Typical Day</TextCom>
           <UMPTab img={Attheoffice} imgwidth='' imgheight='' text='At the office' note='Little to no physical activity' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',0)}/>
           <UMPTab img={WalkingDaily} imgwidth='' imgheight='' text='Walking Daily' note='Moderate amount of physical Activity' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',1)}/>
           <UMPTab img={WorkingPhysically} imgwidth='' imgheight='' text='Working Physically' note='Good amount of physical activity' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',2)}/>
@@ -32,7 +32,7 @@ return(
         </div>
         <div className="col-md-6">
           <div className="preferred ump4">
-            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Diet Type</TextCom>
+            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Diet Type</TextCom>
             <UMPTab img={WFH} imgwidth='' imgheight='' text='Traditional' note='with minimal equipments' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',0)}/>
 
           </div>
@@ -42,7 +42,7 @@ return(
     <div className="d-flex justify-content-center align-items-center gap-4 mt-3">
      <ButtonCom className='px-5 py-2' onClick={()=>goBack()}>Previous</ButtonCom>
     <Link to={'/app/ump-5'}>
-    <ButtonCom className='px-5 py-2'>Next</ButtonCom>
+    <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
     </Link>
     </div>
   </StyledUMP2>

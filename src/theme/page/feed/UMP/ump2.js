@@ -13,6 +13,9 @@ height: 93.5vh;
   margin-bottom: 10px;
   height: 50.5vh;
   overflow-y: scroll;
+  &::-webkit-scrollbar {
+    display: none;
+}
   &.ump3{
     height: 50vh;
     .physicaltab{

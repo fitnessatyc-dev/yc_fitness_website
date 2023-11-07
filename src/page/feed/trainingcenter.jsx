@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect ,useState} from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 
@@ -8,7 +8,7 @@ import { AiOutlineArrowUp, AiFillPlayCircle } from 'react-icons/ai'
 
 import { GetUser, bankInfoAPI, userLogin } from '../../store'
 import { StyledTrainingCenter } from "../../theme"
-import { PageHeader, TextCom } from "../../component"
+import { CheckMediaWidth, PageHeader, TextCom } from "../../component"
 
 import Muscle from '../../../assets/muscle.svg'
 import GymvideoImg from '../../../assets/gymvideo.svg'
@@ -17,6 +17,7 @@ import ProfileImg from '../../../assets/profileimg.svg'
 const TrainingCenter = () => {
 const dispatch = useDispatch()
 const selector = useSelector((state)=> state.auth)
+
 useEffect(()=>{
   console.log('selector :>> ', selector);
   if(selector.userOtp_data){
@@ -24,6 +25,8 @@ useEffect(()=>{
   }
   console.log('bankInfo',dispatch(bankInfoAPI()))
 },[])
+
+
 
   return (
     <StyledTrainingCenter className='container-fluid'>
@@ -66,7 +69,7 @@ useEffect(()=>{
       <section className="container">
       <TextCom color={'#D4AF37'} className='mb-3'>Free videos</TextCom>
         <div className="row">
-          <div className="col-md-4 mb-4">
+          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
@@ -76,7 +79,7 @@ useEffect(()=>{
             </div>
           </div>
 
-          <div className="col-md-4 mb-4">
+          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
@@ -85,7 +88,7 @@ useEffect(()=>{
               </div>
             </div>
           </div>
-          <div className="col-md-4 mb-4">
+          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
@@ -94,7 +97,7 @@ useEffect(()=>{
               </div>
             </div>
           </div>
-          <div className="col-md-4 mb-4">
+          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
@@ -103,7 +106,7 @@ useEffect(()=>{
               </div>
             </div>
           </div>
-          <div className="col-md-4 mb-4">
+          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
@@ -112,7 +115,7 @@ useEffect(()=>{
               </div>
             </div>
           </div>
-          <div className="col-md-4 mb-4">
+          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
@@ -121,7 +124,7 @@ useEffect(()=>{
               </div>
             </div>
           </div>
-          <div className="col-md-4 mb-4">
+          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
@@ -130,7 +133,7 @@ useEffect(()=>{
               </div>
             </div>
           </div>
-          <div className="col-md-4 mb-4">
+          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
             <div className="workout-video">
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>

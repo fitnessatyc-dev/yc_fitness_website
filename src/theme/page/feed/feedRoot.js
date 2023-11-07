@@ -7,7 +7,7 @@ min-height: 100vh;
 .outlet{
   padding-right:0;
   padding-left:0;
-  overflow-x:scroll;
+  overflow-y:scroll;
   &::-webkit-scrollbar {
     display: none;
 }
@@ -49,9 +49,9 @@ min-height: 100vh;
 .profile{
   background-color: black;
   border-radius: 4px;
-  padding: 10px;
-  margin-bottom: 7px;
-  padding-left: 11px;
+  padding: 12px;
+  padding-left: 20px;
+  margin-bottom: 10px;
 }
 .menu{
   background-color: black;
@@ -64,14 +64,13 @@ min-height: 100vh;
     display: none;
 }
   .menu-tab{
-    width: 100%;
     padding: 10px;
-    .wrap{
-      display: flex;
-      justify-content: start;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    font-size: 23px
+    width: 100%;
+    .wrap{
+      gap: 15px;
     }
   }
 }

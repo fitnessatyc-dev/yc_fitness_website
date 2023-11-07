@@ -23,7 +23,7 @@ const UMP3 = () => {
         <div className="row">
           <div className="col-md-6">
             <div className="physical ump3">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'}>Body Types</TextCom>
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Body Types</TextCom>
               <div className="container">
                 <div className="row">
                   <div className="col-md-2"></div>
@@ -49,10 +49,10 @@ const UMP3 = () => {
           </div>
           <div className="col-md-6">
             <div className="preferred ump3">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'}>Main Goal</TextCom>
-              <UMPTab img={Loseweight} imgwidth='80' imgheight='80' text='Lose Weight' note='Drop extra pounds with ease' className={'maingoal'} onClick={() => MakeActive('.maingoal', 0)} />
-              <UMPTab img={Weightgain} imgwidth='80' imgheight='80' text='Weight Gain' note='Get Lean and Strong' className={'maingoal'} onClick={() => MakeActive('.maingoal', 1)} />
-              <UMPTab img={Bodybeauty} imgwidth='80' imgheight='80' text='Body Beauty' note='Stay in Shape' className={'maingoal'} onClick={() => MakeActive('.maingoal', 2)} />
+              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Main Goal</TextCom>
+              <UMPTab img={Loseweight} imgwidth='122' imgheight='122' text='Lose Weight' note='Drop extra pounds with ease' className={'maingoal'} onClick={() => MakeActive('.maingoal', 0)} />
+              <UMPTab img={Weightgain} imgwidth='122' imgheight='122' text='Weight Gain' note='Get Lean and Strong' className={'maingoal'} onClick={() => MakeActive('.maingoal', 1)} />
+              <UMPTab img={Bodybeauty} imgwidth='122' imgheight='122' text='Body Beauty' note='Stay in Shape' className={'maingoal'} onClick={() => MakeActive('.maingoal', 2)} />
 
             </div>
           </div>
