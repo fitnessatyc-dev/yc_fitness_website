@@ -29,6 +29,7 @@ const FeedRoot = () => {
   const [dimensions, setDimensions] = useState(0);
   const [hideRightSide, setHideRightSide] = useState(false)
   const location = useLocation();
+  const [matches, setMatches] = useState(false);
 
   useEffect(()=>{
     if (location.pathname === '/app/become-a-trainer' 
@@ -48,6 +49,18 @@ const FeedRoot = () => {
       setHideRightSide(false)
     }
   },[location])
+
+useEffect(()=>{
+  const query = `(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px)`;
+  const media = window.matchMedia(query);
+  if (media.matches !== matches) {
+      setMatches(media.matches);
+  }
+  const listener = () => setMatches(media.matches);
+  window.addEventListener('resize', listener);
+  return () => window.removeEventListener('resize', listener);
+},[])
+
   useLayoutEffect(() => {
     function updateSize() {
       setDimensions(window.innerHeight);
@@ -85,7 +98,7 @@ const FeedRoot = () => {
 
       <div className="container-fluid">
         <div className="row">
-          <div className={`${CheckMediaWidth ? 'col-md-3':'col-md-2'} position-relative`}>
+          <div className={`${matches ? 'col-md-3':'col-md-2'} position-relative`}>
             <div className="wrap-first-col">
               <section className="profile">
                 <div className="d-flex justify-content-left align-items-center gap-3" style={{paddingLeft:'11px'}}>
@@ -150,7 +163,7 @@ const FeedRoot = () => {
 
           {
             !hideRightSide &&
-            <div className={`${CheckMediaWidth ? 'col-md-6':'col-md-8'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className={`${matches ? 'col-md-6':'col-md-7'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
 
               <Outlet />
 
@@ -158,7 +171,7 @@ const FeedRoot = () => {
           }
           {
             !hideRightSide &&
-            <div className={`${CheckMediaWidth ? 'col-md-3':'col-md-3'}`}>
+            <div className={`${matches ? 'col-md-3':'col-md-3'}`}>
               <div className="right-side">
 
                 <section className="training-center-info">
@@ -265,7 +278,7 @@ const FeedRoot = () => {
           }
           {
             hideRightSide &&
-            <div className={`${CheckMediaWidth ? 'col-md-9':'col-md-10'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className={`${matches ? 'col-md-9':'col-md-10'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
               <div style={{paddingRight:'10px',height:'100%'}}>
               <Outlet />
               </div>
