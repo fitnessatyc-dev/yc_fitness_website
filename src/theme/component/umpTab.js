@@ -10,7 +10,7 @@ margin-bottom: 17px;
   justify-content: start;
   align-items: center;
   background-color: #D4AF37;
-  padding: 12px;
+  padding: 8px;
   gap:10px;
   border-radius: 8px;
   transition: all 0.5s ease;
