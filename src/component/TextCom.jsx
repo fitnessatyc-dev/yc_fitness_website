@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { StyledTextCom } from "../theme";
 
 
-export const TextCom = ({as,color,size,align,className,fontfamily,children})=>{
+export const TextCom = ({as,color,size,smallsize,align,className,fontfamily,children})=>{
+
   return(
-    <StyledTextCom as={as} align={align} color={color} fontfamily={fontfamily} size={size} className={className}>
+    <StyledTextCom as={as} align={align} color={color} fontfamily={fontfamily} size={size} smallsize={smallsize} className={className}>
 {children}
     </StyledTextCom>
   )

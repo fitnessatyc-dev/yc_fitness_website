@@ -5,6 +5,7 @@ border-radius: 8px;
 padding: 20px;
 padding-top: 30px;
 height: 100%;
+
 .form{
   border: 1px solid #D4AF37;
   border-radius: 8px;
@@ -84,6 +85,12 @@ select {
   border-right: var(--size) solid transparent;
   border-top: var(--size) solid #D4AF37;
   top: 45%;
+}
+.margin-for-fill{
+  margin-bottom: 35px;
+  @media(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+  margin-bottom: 10px;
+  }
 }
 }
 `

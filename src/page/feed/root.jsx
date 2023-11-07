@@ -6,7 +6,7 @@ import { BiMessageRoundedError } from 'react-icons/bi'
 import { HiMiniUserGroup } from 'react-icons/hi2'
 import { RiLogoutCircleRLine } from 'react-icons/ri'
 
-import { ButtonCom, TextCom } from "../../component";
+import { ButtonCom, CheckMediaWidth, TextCom } from "../../component";
 import { StyledFeedRoot } from "../../theme";
 import MyanmarFlag from '../../../assets/myanmarflag.svg'
 import ProfileImg from '../../../assets/profileimg.svg'
@@ -85,7 +85,7 @@ const FeedRoot = () => {
 
       <div className="container-fluid">
         <div className="row">
-          <div className="col-md-2 position-relative">
+          <div className={`${CheckMediaWidth ? 'col-md-3':'col-md-2'} position-relative`}>
             <div className="wrap-first-col">
               <section className="profile">
                 <div className="d-flex justify-content-left align-items-center gap-3" style={{paddingLeft:'11px'}}>
@@ -150,7 +150,7 @@ const FeedRoot = () => {
 
           {
             !hideRightSide &&
-            <div className="col-md-7 outlet" style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className={`${CheckMediaWidth ? 'col-md-6':'col-md-8'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
 
               <Outlet />
 
@@ -158,7 +158,7 @@ const FeedRoot = () => {
           }
           {
             !hideRightSide &&
-            <div className="col-md-3">
+            <div className={`${CheckMediaWidth ? 'col-md-3':'col-md-3'}`}>
               <div className="right-side">
 
                 <section className="training-center-info">
@@ -265,7 +265,7 @@ const FeedRoot = () => {
           }
           {
             hideRightSide &&
-            <div className="col-md-10 outlet" style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className={`${CheckMediaWidth ? 'col-md-9':'col-md-10'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
               <div style={{paddingRight:'10px',height:'100%'}}>
               <Outlet />
               </div>
