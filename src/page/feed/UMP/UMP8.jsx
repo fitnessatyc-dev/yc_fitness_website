@@ -34,7 +34,7 @@ const UMP8 = () => {
             </div>
           </div>
           <div className="col-md-6">
-            <div className="container-fluid">
+            <div className="container-fluid h-100">
               <div className="col-md-12">
                 <div className="preferred ump8-1">
                   <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Weight</TextCom>
@@ -61,7 +61,7 @@ const UMP8 = () => {
                 </div>
               </div>
               <div className="col-md-12">
-                <div className="preferred">
+                <div className="preferred ump8-2 h-100">
                   <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Your proficient Level</TextCom>
                   <UMPTab img={UMP85} imgwidth='' imgheight='' text='Beginner' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
                   <UMPTab img={UMP86} imgwidth='' imgheight='' text='Advanced' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 1)} />

@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const StyledFeedRoot = styled.section`
 background-color: #323232;
 min-height: 100vh;
-
+overflow-x:hidden;
 .outlet{
   padding-right:0;
   padding-left:0;

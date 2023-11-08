@@ -96,7 +96,7 @@ useEffect(()=>{
         </div>
       </div>
 
-      <div className="container-fluid">
+      <div className="container-fluid overflow-hidden">
         <div className="row">
           <div className={`${matches ? 'col-md-3':'col-md-2'} position-relative`}>
             <div className="wrap-first-col">

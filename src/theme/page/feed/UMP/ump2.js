@@ -6,6 +6,10 @@ padding: 20px;
 border-radius: 8px;
 padding-top: 30px;
 height: 93.5vh;
+overflow-y: scroll;
+&::-webkit-scrollbar {
+    display: none;
+}
 .physical,.preferred{
   border: 1px solid #D4AF37;
   border-radius: 8px;
@@ -37,8 +41,11 @@ height: 93.5vh;
   &.ump8{
     height: 58vh;
   }
-  &.ump8-1{
+  &.ump8-1 {
     height: fit-content;
+  }
+  &.ump8-2{
+    height: 100%;
   }
   &.ump9{
     height: 56vh;
