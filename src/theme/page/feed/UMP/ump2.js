@@ -173,9 +173,12 @@ overflow-y: scroll;
     background-color: #D4AF37;
     border-radius: 8px;
     transition: all 0.5s ease;
-    min-width: 400px;
+    min-width: 500px;
     overflow-y: scroll;
-    height: 95vh;
+    height: fit-content;
+    &::-webkit-scrollbar {
+    display: none;
+}
   }
   .last-border{
     border: 1px solid black;

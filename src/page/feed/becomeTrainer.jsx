@@ -187,6 +187,8 @@ const BecomeATrainer = () => {
                   </div>
                 </div>
                 <div className="col-md-7">
+
+                  <div className="container-fluid">
                   <div className="flex-input">
                     <TextCom color={'#D4AF37'}>Age :</TextCom>
                     <div className="input-style">
@@ -216,7 +218,6 @@ const BecomeATrainer = () => {
 
                     </div>
                   </div>
-                  <div className="container-fluid">
                     <div className="row">
                       <div className="col-md-6">
 
@@ -376,7 +377,7 @@ const BecomeATrainer = () => {
                   </div>
 
 
-                  <div className="d-flex justify-content-start align-items-center gap-3">
+                  <div className="d-flex justify-content-center align-items-center gap-3">
                     <ButtonCom className='px-4 py-2'>Submit</ButtonCom>
                     <ButtonCom className='px-4 py-2'>Cancel</ButtonCom>
                   </div>
