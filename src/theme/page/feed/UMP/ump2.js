@@ -34,6 +34,9 @@ overflow-y: scroll;
       display: flex;
       justify-content: center;
       align-items: center;
+      &.fit-content{
+        width: fit-content;
+      }
       .tab{
         gap: 0px;
         /* width: 0%; */

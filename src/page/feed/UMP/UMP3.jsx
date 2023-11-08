@@ -26,21 +26,15 @@ const UMP3 = () => {
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Body Types</TextCom>
               <div className="container">
                 <div className="row">
-                  <div className="col-md-2"></div>
-                  <div className="col-md-4" style={{marginBottom:'5px'}}>
-                    <UMPTab img={Ectomorph} imgwidth='80' imgheight='80' text='Ectomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)}  fontSize={16}/>
-                  </div>
-                  <div className="col-md-4">
-                  <UMPTab img={Mesomorph} imgwidth='80' imgheight='80' text='Mesomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} fontSize={16} />
+                  <div className="d-flex flex-column justify-content-center align-items-center">
+                    <div className="d-flex justify-content-center align-items-center gap-4">
+                    <UMPTab img={Ectomorph} imgwidth='80' imgheight='80' text='Ectomorph' note='' flexcol className={'physicaltab fit-content'} onClick={() => MakeActive('.physicaltab', 0)}  fontSize={16}/>
+                  <UMPTab img={Mesomorph} imgwidth='80' imgheight='80' text='Mesomorph' note='' flexcol className={'physicaltab fit-content'} onClick={() => MakeActive('.physicaltab', 1)} fontSize={16} />
+                    </div>
 
+                  <UMPTab img={Endomorph} imgwidth='80' imgheight='80' text='Endomorph' note='' flexcol className={'physicaltab fit-content'} onClick={() => MakeActive('.physicaltab', 2)}  fontSize={16}/>
                   </div>
-                  <div className="col-md-2"></div>
-                  <div className="col-md-4"></div>
-                  <div className="col-md-4">
-                  <UMPTab img={Endomorph} imgwidth='80' imgheight='80' text='Endomorph' note='' flexcol className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)}  fontSize={16}/>
 
-                  </div>
-                  <div className="col-md-4"></div>
 
                 </div>
               </div>
