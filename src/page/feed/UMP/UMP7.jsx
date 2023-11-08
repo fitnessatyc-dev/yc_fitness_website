@@ -55,7 +55,7 @@ const UMP7 = () => {
           <div className="col-md-6">
             <div className="preferred">
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Bad habits</TextCom>
-              <UMPTab img={FullBattery} imgwidth='75' imgheight='75' text='Even Throughout the day' note='with minimal equipments' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
+              <UMPTab img={FullBattery} imgwidth='31' imgheight='31' text='Even Throughout the day' note='with minimal equipments' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
               {/* <UMPTab img={HalfBattery} imgwidth='75' imgheight='75' text='I feel a dip in energy around lunch time' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 1)} />
               <UMPTab img={NoBattery} imgwidth='75' imgheight='75' text='I need a nap after meals' note='walking with guidance' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 2)} /> */}
 

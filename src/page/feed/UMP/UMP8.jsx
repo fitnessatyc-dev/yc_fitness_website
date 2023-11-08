@@ -26,10 +26,10 @@ const UMP8 = () => {
           <div className="col-md-6">
             <div className="physical ump8">
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Daily water intake</TextCom>
-              <UMPTab img={UMP81} imgwidth='58' imgheight='58' text='I only have coffee or tea' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
-              <UMPTab img={UMP82} imgwidth='58' imgheight='58' text='About 2 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
-              <UMPTab img={UMP83} imgwidth='58' imgheight='58' text='2 - 6 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)} />
-              <UMPTab img={UMP84} imgwidth='58' imgheight='58' text='More than 6 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 3)} />
+              <UMPTab img={UMP81} imgwidth='31' imgheight='31' text='I only have coffee or tea' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 0)} />
+              <UMPTab img={UMP82} imgwidth='31' imgheight='31' text='About 2 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 1)} />
+              <UMPTab img={UMP83} imgwidth='31' imgheight='31' text='2 - 6 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 2)} />
+              <UMPTab img={UMP84} imgwidth='31' imgheight='31' text='More than 6 glasses' note='' className={'physicaltab'} onClick={() => MakeActive('.physicaltab', 3)} />
 
             </div>
           </div>

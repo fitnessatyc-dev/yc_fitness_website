@@ -182,7 +182,7 @@ const UMP1 = () => {
           </div>
         </div>
       </div>
-      <div className="d-flex justify-content-center align-items-center my-3">
+      <div className="d-flex justify-content-center align-items-center my-4">
         <Link to={'/app/ump-2'}>
           <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
         </Link>
