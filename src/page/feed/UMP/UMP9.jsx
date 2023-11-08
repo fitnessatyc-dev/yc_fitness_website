@@ -104,6 +104,7 @@ const UMP9 = () => {
             <div className="cursor-pointer">
             <RxCross2 size={20}  onClick={()=>setModal(false)} className=""/>
             </div>
+            
           </div>
           <div className="px-4 py-4">
             <div className="d-flex justify-content-center align-items-center mb-3">
