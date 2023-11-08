@@ -44,16 +44,16 @@ const UMP9 = () => {
             <div className="container-fluid">
               <div className="row">
                 <div className="col-md-2"  onClick={() => setModal(true)}>
-                  <UmpNofillTab text={'Kpay'} image={Kbzpay} imgwidth='40' imgheight='40' />
+                  <UmpNofillTab text={'Kpay'} image={Kbzpay} imgwidth='90' imgheight='90' />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'CB pay'} image={CBpay} imgwidth='35' imgheight='35' />
+                  <UmpNofillTab text={'CB pay'} image={CBpay} imgwidth='90' imgheight='90' />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'Wave pay'} image={Wavepay} imgwidth='35' imgheight='35' />
+                  <UmpNofillTab text={'Wave pay'} image={Wavepay} imgwidth='90' imgheight='90' />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'AYA pay'} image={Ayapay} imgwidth='35' imgheight='35' />
+                  <UmpNofillTab text={'AYA pay'} image={Ayapay} imgwidth='90' imgheight='90' />
                 </div>
               </div>
             </div>
@@ -66,14 +66,15 @@ const UMP9 = () => {
             <div className="container-fluid">
               <div className="row">
                 <div className="col-md-2">
-                  <UmpNofillTab text={'KBZ Bank'} image={Kbzbank} imgwidth='45' imgheight='45' />
-                </div>
-                <div className="col-md-2">
-                  <UmpNofillTab text={'CB Bank'} image={CBpay} imgwidth='35' imgheight='35' />
+                  <UmpNofillTab text={'KBZ Bank'} image={Kbzbank} imgwidth='90' imgheight='90' />
 
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'AYA Bank'} image={Ayabank} imgwidth='35' imgheight='35' />
+                  <UmpNofillTab text={'CB Bank'} image={CBpay} imgwidth='90' imgheight='90' />
+
+                </div>
+                <div className="col-md-2">
+                  <UmpNofillTab text={'AYA Bank'} image={Ayabank} imgwidth='90' imgheight='90' />
 
                 </div>
               </div>

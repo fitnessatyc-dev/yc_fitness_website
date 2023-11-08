@@ -22,13 +22,13 @@ overflow-y: scroll;
 }
 &.ump2{
 @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
-  height: 40.5vh;
+  height: 100.5%;
 }
 }
   &.ump3{
     height: 50vh;
 @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
-  height: 35.5vh;
+  height: 100.5%;
 }
     .physicaltab{
       display: flex;
@@ -46,29 +46,29 @@ overflow-y: scroll;
     display: none;
 }
     @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
-  height: 40.5vh;
+  height: 100.5%;
 }
   }
   &.ump5{
     height: 60vh;
     @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
-  height: 40.5vh;
+  height: 100.5%;
 }
   }
   &.ump6{
     @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
-  height: 40.5vh;
+  height: 100.5%;
 }
   }
   &.ump7{
     @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
-  height: 40.5vh;
+  height: 100.5%;
 }
   }
   &.ump8{
     height: 63vh;
     @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
-  height: 40.5vh;
+  height: 98%;
 }
   }
   &.ump8-1 {
