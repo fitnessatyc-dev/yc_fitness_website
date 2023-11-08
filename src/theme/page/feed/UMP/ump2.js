@@ -15,7 +15,7 @@ overflow-y: scroll;
   border-radius: 8px;
   padding: 18px;
   margin-bottom: 10px;
-  height: 50.5vh;
+  height: 60.5vh;
   overflow-y: scroll;
   &::-webkit-scrollbar {
     display: none;
@@ -36,10 +36,10 @@ overflow-y: scroll;
     overflow-y: scroll;
   }
   &.ump5{
-    height: 50vh;
+    height: 60vh;
   }
   &.ump8{
-    height: 58vh;
+    height: 63vh;
   }
   &.ump8-1 {
     height: fit-content;

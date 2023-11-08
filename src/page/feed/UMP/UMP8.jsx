@@ -1,3 +1,4 @@
+import { useEffect,useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { StyledUMP2 } from "../../../theme"
 import { TextCom, PageHeader, ButtonCom, UMPTab, MakeActive } from "../../../component"
@@ -12,7 +13,17 @@ import UMP87 from '../../../../assets/ump8-7.svg'
 
 const UMP8 = () => {
   const navigate = useNavigate()
-
+  const [matches, setMatches] = useState(false);
+  useEffect(()=>{
+    const query = `(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px)`;
+    const media = window.matchMedia(query);
+    if (media.matches !== matches) {
+        setMatches(media.matches);
+    }
+    const listener = () => setMatches(media.matches);
+    window.addEventListener('resize', listener);
+    // return () => window.removeEventListener('resize', listener);
+  },[])
   const goBack =()=>{
     navigate(-1)
   }
@@ -37,7 +48,7 @@ const UMP8 = () => {
             <div className="container-fluid h-100">
               <div className="col-md-12">
                 <div className="preferred ump8-1">
-                  <TextCom color={'#D4AF37'} align={'center'} className={'mb-4'}>Weight</TextCom>
+                  <TextCom color={'#D4AF37'} align={'center'}>Weight</TextCom>
                   <div className="flex-input">
                     <TextCom color={'#D4AF37'}>Current Weight :</TextCom>
                     <div className="input-style">
@@ -63,9 +74,9 @@ const UMP8 = () => {
               <div className="col-md-12">
                 <div className="preferred ump8-2 h-100">
                   <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Your proficient Level</TextCom>
-                  <UMPTab img={UMP85} imgwidth='' imgheight='' text='Beginner' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
-                  <UMPTab img={UMP86} imgwidth='' imgheight='' text='Advanced' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 1)} />
-                  <UMPTab img={UMP87} imgwidth='' imgheight='' text='Professional' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 2)} />
+                  <UMPTab img={UMP85} imgwidth='26' imgheight='26' text='Beginner' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 0)} />
+                  <UMPTab img={UMP86} imgwidth='26' imgheight='26' text='Advanced' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 1)} />
+                  <UMPTab img={UMP87} imgwidth='26' imgheight='26' text='Professional' note='' className={'preferredtab'} onClick={() => MakeActive('.preferredtab', 2)} />
                 </div>
 
               </div>

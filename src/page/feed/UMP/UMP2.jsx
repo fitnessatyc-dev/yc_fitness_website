@@ -26,7 +26,7 @@ return(
       <div className="row">
         <div className="col-md-6">
           <div className="physical">
-            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='18'>Physical Limitations</TextCom>
+            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='16'>Physical Limitations</TextCom>
           <UMPTab img={Disallowed} imgwidth='31' imgheight='31' text='None' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',0)}/>
           <UMPTab img={BackPain} imgwidth='31' imgheight='31' text='Back Pain' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',1)}/>
           <UMPTab img={KneePain} imgwidth='31' imgheight='31' text='Knee Pain' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',2)}/>
@@ -37,7 +37,7 @@ return(
         </div>
         <div className="col-md-6">
           <div className="preferred">
-            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='18'>Preferred Activities</TextCom>
+            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='16'>Preferred Activities</TextCom>
             <UMPTab img={WFH} imgwidth='27' imgheight='27' text='Working out at Home' note='with minimal equipments' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',0)}/>
             <UMPTab img={WFG} imgwidth='27' imgheight='27' text='Working out at Gym' note='with Weights and Machines' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',1)}/>
             <UMPTab img={Running} imgwidth='27' imgheight='27' text='Running' note='Running with guidance' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',2)}/>

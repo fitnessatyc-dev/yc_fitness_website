@@ -1,13 +1,13 @@
 import { StyledUMPTab } from "../theme"
 import { TextCom } from "./TextCom"
-const UMPTab = ({ img, imgwidth, imgheight, text, note,tabClass, flexcol,className,...props }) => {
+const UMPTab = ({ img, imgwidth, imgheight, text, note,tabClass,fontSize, flexcol,className,...props }) => {
   return (
     <StyledUMPTab {...props}>
       <div className={`${className}`}>
       <div className={`tab ${flexcol && 'flexcol'} ${tabClass}`}>
       {img && <img src={img} alt="" width={imgwidth || '30px'} height={imgheight || '30px'} />}  
         <div>
-          <TextCom size={'18'}>{text}</TextCom>
+          <TextCom size={`${fontSize ? fontSize: 18}`}>{text}</TextCom>
           {
             note &&
             <TextCom size={16}>{note}</TextCom>

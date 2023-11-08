@@ -37,7 +37,7 @@ return(
           <div className="preferred ump5">
             <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Energy Level</TextCom>
             <UMPTab img={FullBattery} imgwidth='31' imgheight='31' text='Even Throughout the day' note='with minimal equipments' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',0)}/>
-            <UMPTab img={HalfBattery} imgwidth='31' imgheight='31' text='I feel a dip in energy around lunch time' note='' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',1)}/>
+            <UMPTab img={HalfBattery} imgwidth='31' imgheight='31' text={`I feel a dip in energy`} note={' around lunch time note'} className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',1)}/>
             <UMPTab img={NoBattery} imgwidth='31' imgheight='31' text='I need a nap after meals' note='walking with guidance' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',2)}/>
           
           </div>
