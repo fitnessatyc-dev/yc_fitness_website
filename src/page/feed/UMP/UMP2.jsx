@@ -25,7 +25,7 @@ return(
     <div className="container-fluid">
       <div className="row">
         <div className="col-md-6">
-          <div className="physical">
+          <div className="physical ump2">
             <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='16'>Physical Limitations</TextCom>
           <UMPTab img={Disallowed} imgwidth='31' imgheight='31' text='None' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',0)}/>
           <UMPTab img={BackPain} imgwidth='31' imgheight='31' text='Back Pain' note='' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',1)}/>
@@ -36,7 +36,7 @@ return(
           </div>
         </div>
         <div className="col-md-6">
-          <div className="preferred">
+          <div className="preferred ump2">
             <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='16'>Preferred Activities</TextCom>
             <UMPTab img={WFH} imgwidth='27' imgheight='27' text='Working out at Home' note='with minimal equipments' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',0)}/>
             <UMPTab img={WFG} imgwidth='27' imgheight='27' text='Working out at Gym' note='with Weights and Machines' className={'preferredtab'} onClick={()=> MakeActive('.preferredtab',1)}/>

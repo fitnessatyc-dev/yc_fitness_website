@@ -20,8 +20,16 @@ overflow-y: scroll;
   &::-webkit-scrollbar {
     display: none;
 }
+&.ump2{
+@media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+  height: 40.5vh;
+}
+}
   &.ump3{
     height: 50vh;
+@media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+  height: 35.5vh;
+}
     .physicaltab{
       display: flex;
       justify-content: center;
@@ -34,12 +42,34 @@ overflow-y: scroll;
   }
   &.ump4{
     overflow-y: scroll;
+    &::-webkit-scrollbar {
+    display: none;
+}
+    @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+  height: 40.5vh;
+}
   }
   &.ump5{
     height: 60vh;
+    @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+  height: 40.5vh;
+}
+  }
+  &.ump6{
+    @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+  height: 40.5vh;
+}
+  }
+  &.ump7{
+    @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+  height: 40.5vh;
+}
   }
   &.ump8{
     height: 63vh;
+    @media(min-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px) {
+  height: 40.5vh;
+}
   }
   &.ump8-1 {
     height: fit-content;

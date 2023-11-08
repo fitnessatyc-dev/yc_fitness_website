@@ -24,7 +24,7 @@ const UMP6 = () => {
       <div className="container-fluid">
         <div className="row">
           <div className="col-md-6">
-            <div className="physical">
+            <div className="physical ump6">
 
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>When was the last time you were
                 at your ideal weight?</TextCom>
@@ -54,7 +54,7 @@ const UMP6 = () => {
             </div>
           </div>
           <div className="col-md-6">
-            <div className="preferred ump6-bodypart position-relative">
+            <div className="preferred ump6 ump6-bodypart position-relative">
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Choose body part you want to play</TextCom>
               <div className="position-relative">
               <div className="something">

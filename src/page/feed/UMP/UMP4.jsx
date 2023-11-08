@@ -21,7 +21,7 @@ return(
     <div className="container-fluid">
       <div className="row">
         <div className="col-md-6">
-          <div className="physical">
+          <div className="physical ump4">
             <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Your Typical Day</TextCom>
           <UMPTab img={Attheoffice} imgwidth='' imgheight='' text='At the office' note='Little to no physical activity' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',0)}/>
           <UMPTab img={WalkingDaily} imgwidth='' imgheight='' text='Walking Daily' note='Moderate amount of physical Activity' className={'physicaltab'} onClick={()=> MakeActive('.physicaltab',1)}/>
