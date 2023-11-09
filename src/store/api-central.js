@@ -34,6 +34,9 @@ console.log('api :>> ', api);
   // try {
     let  headers = {
       'Content-Type': 'application/json',
+      "Access-Control-Allow-Origin":'*',
+      "Access-Control-Allow-Headers": "X-Requested-With",
+      "Access-Control-Allow-Methods": "PUT,GET,POST"
     }
     const token = localStorage.getItem('token')
     token && [headers.Authorization = `Bearer ${token}`]
