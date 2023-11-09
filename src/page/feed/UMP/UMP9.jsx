@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { Link } from "react-router-dom"
 import PureModal from 'react-pure-modal';
 import ImageUploading from 'react-images-uploading';
@@ -6,7 +6,7 @@ import 'react-pure-modal/dist/react-pure-modal.min.css';
 import { StyledUMP2 } from "../../../theme"
 import { MdCancel } from 'react-icons/md'
 import{RxCross2} from 'react-icons/rx'
-import { TextCom, PageHeader, ButtonCom, UMPTab, UmpNofillTab, MakeActive } from "../../../component"
+import { TextCom, PageHeader, ButtonCom, UMPTab, UmpNofillTab, MakeActive, CheckMediaWidth } from "../../../component"
 import EWallet from '../../../../assets/e-wallet.svg'
 import BankAccount from '../../../../assets/bank-account.svg'
 import Kbzpay from '../../../../assets/kbzpay.svg'
@@ -20,6 +20,17 @@ import Ayabank from '../../../../assets/ayabank.svg'
 const UMP9 = () => {
   const [modal, setModal] = useState(false);
   const [images, setImages] = useState([]);
+  const [matches, setMatches] = useState(false);
+  useEffect(()=>{
+    const query = `(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px)`;
+    const media = window.matchMedia(query);
+    if (media.matches !== matches) {
+        setMatches(media.matches);
+    }
+    const listener = () => setMatches(media.matches);
+    window.addEventListener('resize', listener);
+    return () => window.removeEventListener('resize', listener);
+  },[])
 
   const maxNumber = 10;
 
@@ -28,6 +39,9 @@ const UMP9 = () => {
     console.log(imageList, addUpdateIndex);
     setImages(imageList);
   };
+  const CheckImageWidth=()=>{
+    return matches ? '40':'70'
+  }
   return (
     <StyledUMP2>
       <div className="mb-4">
@@ -44,16 +58,16 @@ const UMP9 = () => {
             <div className="container-fluid">
               <div className="row">
                 <div className="col-md-2"  onClick={() => setModal(true)}>
-                  <UmpNofillTab text={'Kpay'} image={Kbzpay} imgwidth='70' imgheight='70' />
+                  <UmpNofillTab text={'KBZ pay'} image={Kbzpay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'CB pay'} image={CBpay} imgwidth='70' imgheight='70' />
+                  <UmpNofillTab text={`CB pay`} image={CBpay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'Wave pay'} image={Wavepay} imgwidth='70' imgheight='70' />
+                  <UmpNofillTab text={'Wave pay'} image={Wavepay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'AYA pay'} image={Ayapay} imgwidth='70' imgheight='70' />
+                  <UmpNofillTab text={'AYA pay'} image={Ayapay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
                 </div>
               </div>
             </div>
@@ -66,15 +80,15 @@ const UMP9 = () => {
             <div className="container-fluid">
               <div className="row">
                 <div className="col-md-2">
-                  <UmpNofillTab text={'KBZ Bank'} image={Kbzbank} imgwidth='70' imgheight='70' />
+                  <UmpNofillTab text={'KBZ Bank'} image={Kbzbank} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
 
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'CB Bank'} image={CBpay} imgwidth='70' imgheight='70' />
+                  <UmpNofillTab text={'CB Bank'} image={CBpay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
 
                 </div>
                 <div className="col-md-2">
-                  <UmpNofillTab text={'AYA Bank'} image={Ayabank} imgwidth='70' imgheight='70' />
+                  <UmpNofillTab text={'AYA Bank'} image={Ayabank} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
 
                 </div>
               </div>
