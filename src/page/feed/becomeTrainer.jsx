@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from "react"
+import { useNavigate } from "react-router-dom";
 import InputFiles from 'react-input-files';
 import ImageUploading from 'react-images-uploading';
 import { AiOutlineDownload } from 'react-icons/ai'
@@ -9,6 +10,7 @@ import { StyledBecomeTrainer } from "../../theme/page"
 import { TextCom, ButtonCom, PageHeader } from "../../component"
 
 const BecomeATrainer = () => {
+  const navigate = useNavigate()
   const [popup, setpopup] = useState(false)
   const [images, setImages] = useState([]);
   const [pdf, setPdf] = useState([])
@@ -378,7 +380,7 @@ const BecomeATrainer = () => {
 
 
                   <div className="d-flex justify-content-center align-items-center gap-3">
-                    <ButtonCom className='px-4 py-2'>Submit</ButtonCom>
+                    <ButtonCom className='px-4 py-2' onClick={()=>navigate('/app/upgrade-member-plan',{state:{from:'becomeTrainer'}})}>Submit</ButtonCom>
                     <ButtonCom className='px-4 py-2'>Cancel</ButtonCom>
                   </div>
                 </div>

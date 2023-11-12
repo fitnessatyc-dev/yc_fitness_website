@@ -13,17 +13,7 @@ import UMP87 from '../../../../assets/ump8-7.svg'
 
 const UMP8 = () => {
   const navigate = useNavigate()
-  const [matches, setMatches] = useState(false);
-  useEffect(()=>{
-    const query = `(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px)`;
-    const media = window.matchMedia(query);
-    if (media.matches !== matches) {
-        setMatches(media.matches);
-    }
-    const listener = () => setMatches(media.matches);
-    window.addEventListener('resize', listener);
-    // return () => window.removeEventListener('resize', listener);
-  },[])
+
   const goBack =()=>{
     navigate(-1)
   }

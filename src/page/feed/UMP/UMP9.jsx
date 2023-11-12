@@ -20,17 +20,7 @@ import Ayabank from '../../../../assets/ayabank.svg'
 const UMP9 = () => {
   const [modal, setModal] = useState(false);
   const [images, setImages] = useState([]);
-  const [matches, setMatches] = useState(false);
-  useEffect(()=>{
-    const query = `(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px)`;
-    const media = window.matchMedia(query);
-    if (media.matches !== matches) {
-        setMatches(media.matches);
-    }
-    const listener = () => setMatches(media.matches);
-    window.addEventListener('resize', listener);
-    return () => window.removeEventListener('resize', listener);
-  },[])
+
 
   const maxNumber = 10;
 
@@ -40,7 +30,7 @@ const UMP9 = () => {
     setImages(imageList);
   };
   const CheckImageWidth=()=>{
-    return matches ? '40':'70'
+    return CheckMediaWidth() ? '40':'70'
   }
   return (
     <StyledUMP2>
@@ -207,9 +197,9 @@ const UMP9 = () => {
                       <div className="row">
                         {
                           imageList.map((image, index) => (
-                            <section className='col-md-3 mb-3 img-style'>
+                            <section className='col-md-2 mb-3 img-style'>
                               <div key={index} className="image-item">
-                                <img src={image['data_url']} alt="" className="img-fluid" />
+                                <img src={image['data_url']} alt="" width={40} height={40} className="img-fluid" />
                                 <div className="image-item__btn-wrapper">
                                   <ButtonCom icon={<MdCancel />} bgColor='transparent' className='cross-button' onClick={() => onImageRemove(index)} />
                                   {/* <button onClick={() => onImageUpdate(index)}>Update</button>

@@ -86,6 +86,7 @@ overflow-y: scroll;
       width: fit-content;
       padding: 20px;
       border-radius: 10px;
+      min-width: 100px;
     }
     
   }
@@ -141,6 +142,7 @@ overflow-y: scroll;
       width: 47%;
       margin: auto;
       border-radius: 8px;
+      overflow-x: hidden;
       /* height: 100%; */
       z-index: 3;
     }
@@ -167,6 +169,18 @@ overflow-y: scroll;
     .abs{
       bottom: 23%;
       right: 5%;
+    }
+    .body-responsive{
+      width: 411px;
+      @media(max-width:1223px){
+        scale: 0.8;
+      }
+      @media(max-width:1013px){
+        scale: 0.7;
+      }
+      @media(max-width:904px){
+        scale: 0.6;
+      }
     }
   }
   .modalForm{

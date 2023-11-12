@@ -29,7 +29,6 @@ const FeedRoot = () => {
   const [dimensions, setDimensions] = useState(0);
   const [hideRightSide, setHideRightSide] = useState(false)
   const location = useLocation();
-  const [matches, setMatches] = useState(false);
 
   useEffect(()=>{
     if (location.pathname === '/app/become-a-trainer' 
@@ -50,16 +49,6 @@ const FeedRoot = () => {
     }
   },[location])
 
-useEffect(()=>{
-  const query = `(max-width: ${import.meta.env.VITE_STANDARD_BREAKPOINT}px)`;
-  const media = window.matchMedia(query);
-  if (media.matches !== matches) {
-      setMatches(media.matches);
-  }
-  const listener = () => setMatches(media.matches);
-  window.addEventListener('resize', listener);
-  return () => window.removeEventListener('resize', listener);
-},[])
 
   useLayoutEffect(() => {
     function updateSize() {
@@ -98,8 +87,8 @@ useEffect(()=>{
 
       <div className="container-fluid overflow-hidden">
         <div className="row">
-          <div className={`${matches ? 'col-md-3':'col-md-2'} position-relative`}>
-            <div className="wrap-first-col">
+          <div className={`${CheckMediaWidth() ? 'col-md-3':'col-md-2'} position-relative`}>
+            <div className="wrap-first-col h-100">
               <section className="profile">
                 <div className="d-flex justify-content-left align-items-center gap-3" style={{paddingLeft:'11px'}}>
                   <div className="rounded-circle overflow-hidden">
@@ -114,7 +103,8 @@ useEffect(()=>{
                   </div>
                 </div>
               </section>
-              <section className="menu" style={{ height: `${Number(dimensions) - 173}px ` }}>
+              {/* ${Number(dimensions) - 173}px  */}
+              <section className="menu" style={{ height: `${Number(dimensions) - 173}px` }}>
                 <div className="d-flex flex-column justify-content-center align-items-center mt-3">
                 <div className="d-flex justify-content-start w-100" style={{paddingLeft:'12px'}}>
                 <TextCom color={'#D4AF37'}>Menu</TextCom>
@@ -163,7 +153,7 @@ useEffect(()=>{
 
           {
             !hideRightSide &&
-            <div className={`${matches ? 'col-md-6':'col-md-7'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className={`${CheckMediaWidth() ? 'col-md-6':'col-md-7'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
 
               <Outlet />
 
@@ -171,7 +161,7 @@ useEffect(()=>{
           }
           {
             !hideRightSide &&
-            <div className={`${matches ? 'col-md-3':'col-md-3'}`}>
+            <div className={`${CheckMediaWidth() ? 'col-md-3':'col-md-3'}`}>
               <div className="right-side">
 
                 <section className="training-center-info">
@@ -201,8 +191,8 @@ useEffect(()=>{
                   </div>
 
                 </section>
-
-                <section className="your-body-measurement" style={{ height: `${Number(dimensions) - 270}px ` }}>
+                {/* ${Number(dimensions) - 270}px  */}
+                <section className="your-body-measurement" style={{ height: `${Number(dimensions) - 270}px` }}>
                   <TextCom color={'#D4AF37'} align={'center'} className={'mb-3'}>Your Body Measurements</TextCom>
                   <div className="container-fluid mb-3">
                     <div className="row">
@@ -278,7 +268,7 @@ useEffect(()=>{
           }
           {
             hideRightSide &&
-            <div className={`${matches ? 'col-md-9':'col-md-10'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className={`${CheckMediaWidth() ? 'col-md-9':'col-md-10'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
               <div style={{paddingRight:'10px',height:'100%'}}>
               <Outlet />
               </div>

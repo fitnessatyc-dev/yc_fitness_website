@@ -55,8 +55,11 @@ const UMP6 = () => {
           </div>
           <div className="col-md-6">
             <div className="preferred ump6 ump6-bodypart position-relative">
+              <div className="d-flex flex-column justify-content-center align-items-center">
+
               <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Choose body part you want to play</TextCom>
-              <div className="position-relative">
+              <div className="d-flex justify-content-center align-items-center">
+              <div className="position-relative body-responsive">
               <div className="something">
               <img src={Bodypart} width={400} height={300} className="opacity-0"/>
               </div>
@@ -81,6 +84,8 @@ const UMP6 = () => {
               </div>
               <div className="abs">
               <UMPTab text='Abs' tabClass='px-4 py-2' className='body-part' onClick={()=>MakeActive('.body-part',5,true)}/>
+              </div>
+              </div>
               </div>
               </div>
             </div>

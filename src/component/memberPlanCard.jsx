@@ -5,7 +5,7 @@ import { ButtonCom } from "./ButtonCom"
 import { TextCom } from "./TextCom"
 import { useNavigate } from 'react-router-dom'
 
-const MemberPlanCard = ()=>{
+const MemberPlanCard = ({from})=>{
   const navigate = useNavigate();
   return(
     <StyledMemberPlanCard>
@@ -30,7 +30,7 @@ const MemberPlanCard = ()=>{
     </div>
 
     <div className="d-flex justify-content-center align-items-center my-4">
-    <ButtonCom className='py-2' onClick={()=>navigate('/app/ump-1')} style={{paddingInline:'45px'}}>Upgrade</ButtonCom>
+    <ButtonCom className='py-2' onClick={()=>navigate( from ? '/app/ump-9' :'/app/ump-1')} style={{paddingInline:'45px'}}>Upgrade</ButtonCom>
     </div>
     </div>
     </StyledMemberPlanCard>

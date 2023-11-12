@@ -8,8 +8,8 @@ const UMP1 = () => {
     <StyledUMP1 className="container-fluid">
       <PageHeader />
       <div className="form">
-        <div className={`${CheckMediaWidth ? 'mb-3' : ''}`}>
-        <TextCom align={'center'} color={'#D4AF37'} className={`${CheckMediaWidth ? 'mb-4 mt-4 ' : ''} fw-bold`}  size={20} smallsize={16}>Body Measurement</TextCom>
+        <div className={`${CheckMediaWidth() ? 'mb-3' : 'mb-3'}`}>
+        <TextCom align={'center'} color={'#D4AF37'} className={`mb-4 mt-4 fw-bold`}  size={20} smallsize={16}>Body Measurement</TextCom>
         </div>
         <div className="container">
           <div className="row">

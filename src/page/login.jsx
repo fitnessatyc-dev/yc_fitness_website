@@ -80,7 +80,7 @@ export default function Login() {
                 />
               </div>
               <div className="d-flex justify-content-center align-items-center gap-3">
-                <ButtonCom icon={<TbLogin size={20} />} className={'p-1'} onClick={() => HandleLogin()}>1Login</ButtonCom>
+                <ButtonCom icon={<TbLogin size={20} />} className={'p-1'} onClick={() => HandleLogin()}>Login</ButtonCom>
                 <div className="actionButton">
                   <Link to={'/'}>
                     <ButtonCom icon={<MdCancel />} className={'p-1'}>Cancel</ButtonCom>
