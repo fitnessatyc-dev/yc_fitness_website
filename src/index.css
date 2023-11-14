@@ -10,3 +10,9 @@ p{
 a{
   text-decoration: none;
 }
+.cursor-pointer{
+  cursor: pointer;
+}
+.pr-0{
+  padding-right: 0;
+}

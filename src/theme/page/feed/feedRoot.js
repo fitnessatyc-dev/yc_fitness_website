@@ -26,7 +26,7 @@ overflow-x:hidden;
     padding: 4px 8px;
   }
   input{
-      color: white;
+      color: black;
       border:0;
       background-color: transparent;
       width: 100%;

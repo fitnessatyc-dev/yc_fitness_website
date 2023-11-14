@@ -380,7 +380,7 @@ const BecomeATrainer = () => {
 
 
                   <div className="d-flex justify-content-center align-items-center gap-3">
-                    <ButtonCom className='px-4 py-2' onClick={()=>navigate('/app/upgrade-member-plan',{state:{from:'becomeTrainer'}})}>Submit</ButtonCom>
+                    <ButtonCom className='px-4 py-2' onClick={()=>navigate('/app/ump-9',{state:{from:'becomeTrainer'}})}>Submit</ButtonCom>
                     <ButtonCom className='px-4 py-2'>Cancel</ButtonCom>
                   </div>
                 </div>

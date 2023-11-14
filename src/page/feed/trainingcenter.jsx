@@ -40,13 +40,13 @@ const TrainingCenter = () => {
       <PageHeader />
 
       <div className="container-fluid d-flex justify-content-between align-items-center mb-4">
-        <div className="d-flex justify-content-center align-items-center gap-2">
-          <Link to={'/app/become-a-trainer'} className='d-flex justify-content-center align-items-center gap-3'>
+        <div className="cursor-pointer d-flex justify-content-center align-items-center gap-2 pe-auto">
+          <div className='d-flex justify-content-center align-items-center gap-3' onClick={()=>navigate('/app/upgrade-member-plan',{state:{upgrade:'upgrade'}})}>
             <div className="muscle">
               <img src={Muscle} alt="" className='img-fluid' />
             </div>
             <TextCom color={'#D4AF37'}>Become a Trainer</TextCom>
-          </Link>
+          </div>
         </div>
         <div className="d-flex justify-content-center align-items-center gap-2">
           <Link to={'/app/upgrade-member-plan'} className='d-flex justify-content-center align-items-center gap-3'>
@@ -87,7 +87,7 @@ const TrainingCenter = () => {
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Training</TextCom>
           </div>
 
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3">
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={()=>navigate('/app/add-food')}>
             <div className="workout-function">
               <img src={AddFood} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>

@@ -30,7 +30,7 @@ const MemberPlanCard = ({from})=>{
     </div>
 
     <div className="d-flex justify-content-center align-items-center my-4">
-    <ButtonCom className='py-2' onClick={()=>navigate( from ? '/app/ump-9' :'/app/ump-1')} style={{paddingInline:'45px'}}>Upgrade</ButtonCom>
+    <ButtonCom className='py-2' onClick={()=>navigate( from ? '/app/become-a-trainer' :'/app/ump-1')} style={{paddingInline:'45px'}}>Upgrade</ButtonCom>
     </div>
     </div>
     </StyledMemberPlanCard>

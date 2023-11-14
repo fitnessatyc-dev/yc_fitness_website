@@ -42,6 +42,7 @@ const FeedRoot = () => {
     || location.pathname === '/app/ump-7'
     || location.pathname === '/app/ump-8'
     || location.pathname === '/app/ump-9'
+    || location.pathname === '/app/add-food'
     ) {
       setHideRightSide(true)
     }else{

@@ -8,7 +8,7 @@ import ErrorPage from '../error-page';
 import Register from '../page/register';
 
 import Login from '../page/login';
-import { BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5,UMP6,UMP7,UMP8,UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
+import { Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5,UMP6,UMP7,UMP8,UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
 
 export const router = createBrowserRouter(createRoutesFromElements(
   <>
@@ -130,6 +130,10 @@ export const router = createBrowserRouter(createRoutesFromElements(
         <Route 
         path='workout'
         element={<Workout/>}
+        />
+        <Route 
+        path='add-food'
+        element={<Addfood/>}
         />
         <Route
           path="logout"
