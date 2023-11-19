@@ -6,6 +6,9 @@ export const StyledAddFood = styled.section`
 padding-top: 30px; */
 height: 93.5vh;
 overflow-y: scroll;
+&::-webkit-scrollbar {
+    display: none;
+}
 .trackfood,.log-everything,.main-table{
   background-color: black;
 border-radius: 4px;

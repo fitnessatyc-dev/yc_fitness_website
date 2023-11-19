@@ -1,3 +1,4 @@
+export * from './LeftColumn'
 export * from './ButtonCom'
 export * from './TextCom'
 export * from './pageHeader'

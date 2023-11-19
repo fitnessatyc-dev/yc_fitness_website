@@ -94,7 +94,7 @@ const TrainingCenter = () => {
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Add Food</TextCom>
           </div>
 
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3">
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={()=>navigate('/app/add-water')}>
             <div className="workout-function">
               <LuGlassWater size={`${CheckMediaWidth() ? '40' : '80'}`} />
             </div>

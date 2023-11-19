@@ -1,3 +1,4 @@
+export * from './LeftColumn'
 export * from './Button'
 export * from './Navbar'
 export * from './TextCom'

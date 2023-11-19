@@ -31,7 +31,15 @@ const columns = [
   //   format: (value) => value.toLocaleString('en-US'),
   // }
 ];
-
+const StyledTableContainer = styled(TableContainer)(({theme})=>({
+  maxHeight: 200,
+  border:'1px solid',
+  borderRadius:'6px', 
+  borderColor:'#D4AF37',
+  '&::-webkit-scrollbar': {
+    display: 'none'
+}
+}))
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: 'black',
@@ -225,7 +233,7 @@ const Addfood = () => {
       <div className="row">
       <div className="main-table mt-2">
             <Paper sx={{ width: '100%', overflow: 'hidden'}}>
-              <TableContainer sx={{ maxHeight: 440,border:'1px solid',borderRadius:'6px', borderColor:'#D4AF37' }}>
+              <StyledTableContainer>
                 <Table stickyHeader aria-label="sticky table">
                   <TableHead>
                     <StyledTableRow>
@@ -261,8 +269,8 @@ const Addfood = () => {
                       })}
                   </TableBody>
                 </Table>
-              </TableContainer>
-              <TablePagination
+              </StyledTableContainer>
+              {/* <TablePagination
                 rowsPerPageOptions={[5,10, 25, 100]}
                 component="div"
                 count={rows.length}
@@ -270,7 +278,7 @@ const Addfood = () => {
                 page={page}
                 onPageChange={handleChangePage}
                 onRowsPerPageChange={handleChangeRowsPerPage}
-              />
+              /> */}
             </Paper>
             <div className="d-flex justify-content-end align-items-center">
             <ButtonCom className='saveButton'>
