@@ -4,6 +4,7 @@ export const StyledProfileRoot = styled.section`
 background-color: #323232;
 min-height: 93.5vh;
 overflow-x:hidden;
+overflow-y: scroll;
 &::-webkit-scrollbar {
     display: none;
 }
@@ -71,13 +72,14 @@ overflow-x:hidden;
   }
 }
 .right-side{
-  height: 90.5vh;
+  /* height: 93.5vh; */
   /* position: fixed; */
   overflow-y: scroll;
   &::-webkit-scrollbar {
     display: none;
 }
   .Blogs{
+    /* height: 40vh; */
     background-color: black;
     border-radius: 5px;
     padding: 10px;
@@ -96,6 +98,7 @@ overflow-x:hidden;
   overflow-y: scroll;
     background-color: black;
     border-radius: 5px;
+    height: 100%;
     /* padding: 10px; */
     /* margin-bottom: 10px; */
     &::-webkit-scrollbar {

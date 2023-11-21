@@ -37,16 +37,15 @@ const ProfileRoot = () => {
     updateSize();
     return () => window.removeEventListener("resize", updateSize);
   }, [])
-
-  const FriendInfo = ({img,name,online})=>{
-    return(
+  const FriendInfo = ({ img, name, online }) => {
+    return (
       <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
-      <div className="d-flex justify-content-start align-items-center gap-3">
-        <img src={img} alt="" />
-        <TextCom color={'#D4AF37'}>{name}</TextCom>
+        <div className="d-flex justify-content-start align-items-center gap-3">
+          <img src={img} alt="" />
+          <TextCom color={'#D4AF37'}>{name}</TextCom>
+        </div>
+        <div className={`${online ? 'green' : 'red'}`}></div>
       </div>
-      <div className={`${online ? 'green':'red'}`}></div>
-    </div>
     )
   }
   return (
@@ -113,7 +112,7 @@ const ProfileRoot = () => {
                 </div>
               </section>
               {/* ${Number(dimensions) - 270}px  */}
-              <section className="Friends">
+              <section className="Friends" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 300 : 250}`}px` }}>
                 <div className="d-flex justify-content-between align-items-center mx-3 my-3">
                   <TextCom color={'#D4AF37'} className={'mb-3'} size={'20'}>Friends</TextCom>
                   <div className="d-flex justify-content-center align-items-center mb-3">
@@ -122,8 +121,9 @@ const ProfileRoot = () => {
                   </div>
                 </div>
                 <div className="friend-list">
-                  {FriendInfo({img:AungAung,name:'Aung Aung',online:'online'})}
-                  {FriendInfo({img:AungAung,name:'Aung Aung'})}
+                  {FriendInfo({ img: AungAung, name: 'Aung Aung', online: 'online' })}
+                  {FriendInfo({ img: AungAung, name: 'Aung Aung' })}
+                  {FriendInfo({ img: AungAung, name: 'Aung Aung' })}
                 </div>
                 <div className="break"></div>
                 <div className="d-flex justify-content-between align-items-center mx-3 my-3">
@@ -135,23 +135,23 @@ const ProfileRoot = () => {
                 </div>
                 <div className="group">
                   <div className="groupItem mx-3 mb-3">
-                  <div className="group-circle">
-                  <HiMiniUserGroup size={30}/>
-                  </div>
-                  <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                  <TextCom color={'#D4AF37'} size={'18'}>Diamond Weight Loss</TextCom>
-                  <TextCom color={'#D4AF37'}>Hi all</TextCom>
-                  </div>
+                    <div className="group-circle">
+                      <HiMiniUserGroup size={30} />
+                    </div>
+                    <div className="d-flex justify-content-start align-items-start flex-column gap-1">
+                      <TextCom color={'#D4AF37'} size={'18'}>Diamond Weight Loss</TextCom>
+                      <TextCom color={'#D4AF37'}>Hi all</TextCom>
+                    </div>
                   </div>
 
                   <div className="groupItem mx-3 mb-3">
-                  <div className="group-circle">
-                  <HiMiniUserGroup size={30}/>
-                  </div>
-                  <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                  <TextCom color={'#D4AF37'} size={'18'}>Old Friends</TextCom>
-                  <TextCom color={'#D4AF37'}>Lets Workout</TextCom>
-                  </div>
+                    <div className="group-circle">
+                      <HiMiniUserGroup size={30} />
+                    </div>
+                    <div className="d-flex justify-content-start align-items-start flex-column gap-1">
+                      <TextCom color={'#D4AF37'} size={'18'}>Old Friends</TextCom>
+                      <TextCom color={'#D4AF37'}>Lets Workout</TextCom>
+                    </div>
                   </div>
                 </div>
               </section>

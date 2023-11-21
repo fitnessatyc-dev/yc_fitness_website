@@ -8,8 +8,8 @@ import ErrorPage from '../error-page';
 import Register from '../page/register';
 
 import Login from '../page/login';
-import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5,UMP6,UMP7,UMP8,UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
-import { ProfileRoot,MainProfile } from '../page/profile';
+import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5, UMP6, UMP7, UMP8, UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
+import { ProfileRoot, MainProfile, ProfileFitness } from '../page/profile';
 
 export const router = createBrowserRouter(createRoutesFromElements(
   <>
@@ -84,61 +84,61 @@ export const router = createBrowserRouter(createRoutesFromElements(
           // action={rootAction}
           errorElement={<ErrorPage />}
         />
-        <Route 
-        path='become-a-trainer'
-        element={<BecomeATrainer/>}
+        <Route
+          path='become-a-trainer'
+          element={<BecomeATrainer />}
         />
-        <Route 
-        path='upgrade-member-plan'
-        element={<UpgradeMemberPlan/>}
+        <Route
+          path='upgrade-member-plan'
+          element={<UpgradeMemberPlan />}
         />
-        <Route 
-        path='ump-1'
-        element={<UMP1/>}
+        <Route
+          path='ump-1'
+          element={<UMP1 />}
         />
-        <Route 
-        path='ump-2'
-        element={<UMP2/>}
+        <Route
+          path='ump-2'
+          element={<UMP2 />}
         />
-        <Route 
-        path='ump-3'
-        element={<UMP3/>}
+        <Route
+          path='ump-3'
+          element={<UMP3 />}
         />
-        <Route 
-        path='ump-4'
-        element={<UMP4/>}
+        <Route
+          path='ump-4'
+          element={<UMP4 />}
         />
-        <Route 
-        path='ump-5'
-        element={<UMP5/>}
+        <Route
+          path='ump-5'
+          element={<UMP5 />}
         />
-        <Route 
-        path='ump-6'
-        element={<UMP6/>}
+        <Route
+          path='ump-6'
+          element={<UMP6 />}
         />
-        <Route 
-        path='ump-7'
-        element={<UMP7/>}
+        <Route
+          path='ump-7'
+          element={<UMP7 />}
         />
-        <Route 
-        path='ump-8'
-        element={<UMP8/>}
+        <Route
+          path='ump-8'
+          element={<UMP8 />}
         />
-        <Route 
-        path='ump-9'
-        element={<UMP9/>}
+        <Route
+          path='ump-9'
+          element={<UMP9 />}
         />
-        <Route 
-        path='workout'
-        element={<Workout/>}
+        <Route
+          path='workout'
+          element={<Workout />}
         />
-        <Route 
-        path='add-food'
-        element={<Addfood/>}
+        <Route
+          path='add-food'
+          element={<Addfood />}
         />
-        <Route 
-        path='add-water'
-        element={<AddWater/>}
+        <Route
+          path='add-water'
+          element={<AddWater />}
         />
         <Route
           path="logout"
@@ -150,16 +150,22 @@ export const router = createBrowserRouter(createRoutesFromElements(
       </Route>
     </Route>
     <Route
-    path='/profile'
-    element={<ProfileRoot/>}
-    loader={FeedRootloader}
-    errorElement={<ErrorPage />}
+      path='/profile'
+      element={<ProfileRoot />}
+      loader={FeedRootloader}
+      errorElement={<ErrorPage />}
     >
-<Route errorElement={<ErrorPage />}>
-<Route index element={<MainProfile />} />
+      <Route errorElement={<ErrorPage />}>
+        <Route index element={<MainProfile />} />
 
-
-</Route>
+        <Route
+          path="fitness"
+          element={<ProfileFitness />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+      </Route>
     </Route>
   </>
 )
