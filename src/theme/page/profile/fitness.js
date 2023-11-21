@@ -62,4 +62,22 @@ export const StyledProfileFitness = styled.section`
   padding: 15px;
   border-radius: 10px;
 }
+.info{
+  .main-group{
+    border: 1px solid #D4AF37;
+    border-radius: 10px;
+    padding: 10px;
+    height: 400px;
+  }
+  .workout-information{
+    background-color: #D4AF37;
+    border-radius: 8px;
+  }
+  .circle{
+    width: 100px;
+    height: 100px;
+    border: 5px solid #D4AF37;
+    border-radius: 50%;
+  }
+}
 `

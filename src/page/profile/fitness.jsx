@@ -6,6 +6,18 @@ import { MenuItem, menuItemClasses } from '@mui/base/MenuItem';
 import { MenuButton } from '@mui/base/MenuButton';
 import { Dropdown } from '@mui/base/Dropdown';
 import { BarChart } from '@mui/x-charts/BarChart';
+import Paper from '@mui/material/Paper';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell, { tableCellClasses } from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TablePagination from '@mui/material/TablePagination';
+import TableRow from '@mui/material/TableRow';
+import DatePicker from "react-datepicker";
+
+import "react-datepicker/dist/react-datepicker.css";
+import styled from 'styled-components';
 
 import { FaChevronDown } from "react-icons/fa";
 import { GiCutDiamond } from 'react-icons/gi'
@@ -22,15 +34,96 @@ import ProfileImg from '../../../assets/profileimg.svg'
 import bmiImage from '../../../assets/bmiImage.svg'
 import { TextCom, ButtonCom, CheckMediaWidth } from '../../component'
 
-const ProfileFitness = () => {
+const columns = [
+  { id: 'no', label: 'No' },
+  { id: 'name', label: 'Name', minWidth: 170 },
+  { id: 'cal', label: 'Cals' },
+  { id: 'carb', label: 'Carbs' },
+  { id: 'protein', label: 'Protiens' },
+  { id: 'fat', label: 'Fats' },
+  { id: 'serving', label: 'Serving' }
+  // {
+  //   id: 'population',
+  //   label: 'Population',
+  //   minWidth: 170,
+  //   align: 'right',
+  //   format: (value) => value.toLocaleString('en-US'),
+  // }
+];
+const StyledTableContainer = styled(TableContainer)(({theme})=>({
+  maxHeight: 240,
+  border:'1px solid',
+  borderRadius:'6px', 
+  borderColor:'#D4AF37',
+  '&::-webkit-scrollbar': {
+    display: 'none'
+}
+}))
+const StyledTableCell = styled(TableCell)(({ theme }) => ({
+  [`&.${tableCellClasses.head}`]: {
+    backgroundColor: 'black',
+    color: '#D4AF37',
+  },
+  [`&.${tableCellClasses.body}`]: {
+    fontSize: 14,
+  },
+}));
 
+const StyledTableRow = styled(TableRow)(({ theme }) => ({
+  '&:nth-of-type(odd)': {
+    backgroundColor: '#D4AF37',
+    '&:hover':{
+      backgroundColor:'#D4AF37 !important',
+    },
+  },
+  '&:hover':{
+    backgroundColor:'inherit !important',
+  },
+  '&:nth-of-type(even)': {
+    backgroundColor: '#BA9930',
+    '&:hover':{
+    backgroundColor:'#BA9930 !important',
+  },
+  },
+  // hide last border
+  '&:last-child td, &:last-child th': {
+    border: 0,
+  },
+}));
+
+const ProfileFitness = () => {
+  const [startDate, setStartDate] = useState(new Date());
+  const [endDate, setEndDate] = useState(new Date());
+  const [page, setPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
+
+  const [section, setSection] = useState('workout')
   const createHandleMenuClick = (menuItem) => {
     return () => {
       console.log(`Clicked on ${menuItem}`);
     };
   };
-
-
+  const ChangeSection = (value) => {
+    section !== value && setSection(value)
+  }
+  function createData(no,name, cal, carb, protein,fat,serving) {
+    return { no,name, cal, carb, protein,fat,serving };
+  }
+  const rows = [
+    createData(1,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(2,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(3,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(1,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(2,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(3,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(1,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(2,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(3,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(1,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(2,'A bowl of Rice', '300', '200', '80','40','2'),
+    createData(3,'A bowl of Rice', '300', '200', '80','40','2'),
+    
+  ];
   return (
     <StyledProfileFitness>
       <div className="banner">
@@ -247,34 +340,158 @@ const ProfileFitness = () => {
           </Dropdown>
         </div>
         <div className="d-flex justify-content-center align-items-center">
-        <BarChart
-          series={[{ data: [180, 150, 100, 120, 100,130,140,170,190,200,130,120],color:'#D4AF37', label: 'Your Weight Per Month'}]}
-          xAxis={[{
-            
-             scaleType: 'band', 
-          data: ['Jan', 'Feb', 'Mar', 'Apr', 'May','June','Jul','Aug','Sep','Oct','Nov','Dec'],
-          tickLabelStyle:{
-            fill:'white'
-          }
-        }]}   
-        sx={{
-          '.MuiChartsAxis-line':{
-            stroke:'white'
-          },
-          '.MuiChartsAxis-tick':{
-            stroke:'white'
-          },
-          '.MuiChartsLegend-root':{
-            'text':{
-              color:'#fff',
-              fill:'#fff !important'
+          <BarChart
+            series={[{ data: [180, 150, 100, 120, 100, 130, 140, 170, 190, 200, 130, 120], color: '#D4AF37', label: 'Your Weight Per Month' }]}
+            xAxis={[{
+
+              scaleType: 'band',
+              data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+              tickLabelStyle: {
+                fill: 'white'
+              }
+            }]}
+            sx={{
+              '.MuiChartsAxis-line': {
+                stroke: 'white !important'
+              },
+              '.MuiChartsAxis-tick': {
+                stroke: 'white !important'
+              },
+              '.MuiChartsLegend-root': {
+                'text': {
+                  color: '#fff',
+                  fill: '#fff !important'
+                }
+              }
+            }}
+            height={500}
+            width={600}
+            leftAxis={null}
+          />
+        </div>
+        <div className="info mt-4">
+          <div className="d-flex justify-content-center align-items-center gap-3 mb-3">
+            <ButtonCom className='px-3 py-2' onClick={() => ChangeSection('workout')}>Workout</ButtonCom>
+            <ButtonCom className='px-3 py-2' onClick={() => ChangeSection('meal')}>&nbsp;&nbsp;Meal&nbsp;&nbsp;</ButtonCom>
+            <ButtonCom className='px-3 py-2' onClick={() => ChangeSection('water')}>&nbsp;Water&nbsp;</ButtonCom>
+          </div>
+
+          <div className="main-group">
+            {
+              section === 'workout' &&
+            <div className="workout">
+              <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                <ButtonCom className='px-3 py-2' >Today</ButtonCom>
+                <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom>
+              </div>
+              <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                <TextCom color={'#D4AF37'}>From :</TextCom>
+                <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} />
+                <TextCom color={'#D4AF37'}>To :</TextCom>
+                <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} />
+                <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
+              </div>
+
+              <div className="d-flex justify-content-start align-items-start flex-column gap-2 p-3 workout-information">
+                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                  <TextCom>From Date :</TextCom>
+                  <TextCom> - </TextCom>
+                </div>
+
+                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                  <TextCom>To Date :</TextCom>
+                  <TextCom> - </TextCom>
+                </div>
+
+                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                  <TextCom>Total Workout Minutes :</TextCom>
+                  <TextCom> - </TextCom>
+                </div>
+
+                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                  <TextCom>Total Calories Burnt:</TextCom>
+                  <TextCom> - </TextCom>
+                </div>
+              </div>
+            </div>
             }
-          }
-        }}   
-          height={500}
-          width={600}
-          leftAxis={null}
-        />
+            {
+             section === 'meal' &&
+             <>
+              <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                <ButtonCom className='px-3 py-2' >Today</ButtonCom>
+                <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom>
+              </div>
+              <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                <TextCom color={'#D4AF37'}>From :</TextCom>
+                <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} />
+                <TextCom color={'#D4AF37'}>To :</TextCom>
+                <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} />
+                <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
+              </div>
+
+              <Paper sx={{ width: '100%', overflow: 'hidden'}}>
+              <StyledTableContainer>
+                <Table stickyHeader aria-label="sticky table">
+                  <TableHead>
+                    <StyledTableRow>
+                      {columns.map((column) => (
+                        <StyledTableCell
+                          key={column.id}
+                          align={column.align}
+                          style={{ minWidth: column.minWidth }}
+                        >
+                          {column.label}
+                        </StyledTableCell>
+                      ))}
+                    </StyledTableRow>
+                  </TableHead>
+                  <TableBody>
+                    {rows
+                      .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                      .map((row) => {
+                        return (
+                          <StyledTableRow hover role="checkbox" tabIndex={-1} key={row.code}>
+                            {columns.map((column) => {
+                              const value = row[column.id];
+                              return (
+                                <StyledTableCell key={column.id} align={column.align}>
+                                  {column.format && typeof value === 'number'
+                                    ? column.format(value)
+                                    : value}
+                                </StyledTableCell>
+                              );
+                            })}
+                          </StyledTableRow>
+                        );
+                      })}
+                  </TableBody>
+                </Table>
+              </StyledTableContainer>
+              {/* <TablePagination
+                rowsPerPageOptions={[5,10, 25, 100]}
+                component="div"
+                count={rows.length}
+                rowsPerPage={rowsPerPage}
+                page={page}
+                onPageChange={handleChangePage}
+                onRowsPerPageChange={handleChangeRowsPerPage}
+              /> */}
+            </Paper>
+             </> 
+            }
+            {
+              section === 'water' &&
+              <>
+              <div className="h-100 d-flex justify-content-center align-items-center gap-3">
+              <div className="circle"></div>
+              <TextCom color='#D4AF37'>You Drunk 0/3000 ML of Your Daily Mission.</TextCom>
+
+              </div>
+              </>
+            }
+          </div>
+
         </div>
       </div>
     </StyledProfileFitness>
