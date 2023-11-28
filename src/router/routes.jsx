@@ -10,6 +10,7 @@ import Register from '../page/register';
 import Login from '../page/login';
 import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5, UMP6, UMP7, UMP8, UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
 import { ProfileRoot, MainProfile, ProfileFitness } from '../page/profile';
+import { PostDetail } from '../page/post';
 
 export const router = createBrowserRouter(createRoutesFromElements(
   <>
@@ -164,6 +165,22 @@ export const router = createBrowserRouter(createRoutesFromElements(
           // loader={FeedRootloader}
           // action={rootAction}
           errorElement={<ErrorPage />}
+        />
+      </Route>
+    </Route>
+    <Route
+      path='/post'
+      element={<FeedRoot/>}
+      errorElement={<ErrorPage />}
+    >
+      <Route errorElement={<ErrorPage />}>
+      <Route index element={<FeedHome />} />
+      <Route
+          path="post-detail/:postID"
+          element={<PostDetail />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          // errorElement={<ErrorPage />}
         />
       </Route>
     </Route>

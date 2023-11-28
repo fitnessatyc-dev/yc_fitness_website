@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Gallery } from "react-grid-gallery";
 import { GiCutDiamond, GiWeightLiftingUp } from 'react-icons/gi'
 import { IoArrowRedoOutline } from "react-icons/io5";
 import { CgGym } from "react-icons/cg";
@@ -19,8 +20,51 @@ import ProfileBg from '../../../assets/profilebg.svg'
 import ProfileImg from '../../../assets/profileimg.svg'
 import SquareAungAung from '../../../assets/sqaungaung.svg'
 import Motorcycle from '../../../assets/motorcycle.svg'
+import paris from '../../../assets/paris.jpeg'
 import { CiHeart } from "react-icons/ci";
-import { TextCom, ButtonCom } from '../../component'
+import { TextCom, ButtonCom, VideoPlayer, Post } from '../../component'
+
+const images = [
+  {
+     src: "https://c2.staticflickr.com/9/8817/28973449265_07e3aa5d2e_b.jpg",
+     width: 320,
+     height: 374,
+     caption: "After Rain (Jeshu John - designerspics.com)",
+  },
+  {
+    src: "https://c2.staticflickr.com/9/8817/28973449265_07e3aa5d2e_b.jpg",
+    width: 320,
+    height: 374,
+    caption: "After Rain (Jeshu John - designerspics.com)",
+ },
+//  {
+//   src: "https://c2.staticflickr.com/9/8817/28973449265_07e3aa5d2e_b.jpg",
+//   width: 320,
+//   height: 374,
+//   caption: "After Rain (Jeshu John - designerspics.com)",
+// },
+//   {
+//      src: "https://c2.staticflickr.com/9/8356/28897120681_3b2c0f43e0_b.jpg",
+//      width: 320,
+//      height: 374,
+//     //  tags: [
+//     //     { value: "Ocean", title: "Ocean" },
+//     //     { value: "People", title: "People" },
+//     //  ],
+//      alt: "Boats (Jeshu John - designerspics.com)",
+//   },
+//   {
+//      src: "https://c4.staticflickr.com/9/8887/28897124891_98c4fdd82b_b.jpg",
+//      width: 320,
+//      height: 374,
+    
+//   },
+//   {
+//      src: '../../../assets/paris.jpeg',
+//      width: 320,
+//      height: 374,
+//   }
+];
 
 const MainProfile = () => {
   return (
@@ -100,7 +144,6 @@ const MainProfile = () => {
             <TextCom color={'#D4AF37'}>Aung Aung</TextCom>
           </div>
         </div>
-
         <div className="function d-flex justify-content-start align-items-center gap-2 mb-3">
           {/* <Link to='/profile'> */}
           <ButtonCom icon={<IoMdPhotos size={25} />} className='py-1'>&nbsp;Photos&nbsp;</ButtonCom>
@@ -112,86 +155,12 @@ const MainProfile = () => {
         <div className="post-and-activites">
           <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
 
-          <div className="post">
-            <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
-              <div className='d-flex justify-content-start align-items-center gap-2'>
-                <img src={ProfileImg} alt="" width={50} height={50} />
-                <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                  <div className="d-flex justify-content-start align-items-center gap-1">
-                    <TextCom color={'#D4AF37'} size={20}>Mg Mya</TextCom>
-                    <GiCutDiamond fill="#b9f2ff " />
-                  </div>
-                  <TextCom color={'#D4AF37'} size={16}>24 Sep 2023, 2:31PM</TextCom>
-                </div>
-              </div>
-              <BsThreeDotsVertical fill='#D4AF37' size={25} />
-            </div>
-            <img src={Motorcycle} alt="" className='img-fluid' />
-            <div className="d-flex justify-content-between align-items-center mt-3">
-              <div className='d-flex justify-content-start align-items-center gap-3'>
-                <div className="d-flex justify-content-start align-items-center gap-1">
-
-                  <CiHeart fill='#D4AF37' size={25}  />
-                  <TextCom color={'#D4AF37'}>988</TextCom>
-                </div>
-                <div className="d-flex justify-content-start align-items-center gap-1">
-                  <FiMessageCircle  fill='#D4AF37' size={25} />
-                  <TextCom color={'#D4AF37'}>188</TextCom>
-                </div>
-                <div className="d-flex justify-content-start align-items-center gap-1">
-                  <RiShareForwardLine  fill='#D4AF37' size={25} />
-                  <TextCom color={'#D4AF37'}>2</TextCom>
-                </div>
-              </div>
-              <div>
-                <div className="d-flex justify-content-start align-items-center gap-1">
-                  <FaRegEye  fill='#D4AF37' size={25} />
-                  <TextCom color={'#D4AF37'}>8</TextCom>
-                </div>
-
-              </div>
-            </div>
-          </div>
-          <div className="post ">
-            <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
-              <div className='d-flex justify-content-start align-items-center gap-2'>
-                <img src={ProfileImg} alt="" width={50} height={50} />
-                <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                  <div className="d-flex justify-content-start align-items-center gap-1">
-                    <TextCom color={'#D4AF37'} size={20}>Mg Mya</TextCom>
-                    <GiCutDiamond fill="#b9f2ff " />
-                  </div>
-                  <TextCom color={'#D4AF37'} size={16}>24 Sep 2023, 2:31PM</TextCom>
-                </div>
-              </div>
-              <BsThreeDotsVertical fill='#D4AF37' size={25} />
-            </div>
-            <img src={Motorcycle} alt="" className='img-fluid' />
-            <div className="d-flex justify-content-between align-items-center mt-3">
-              <div className='d-flex justify-content-start align-items-center gap-3'>
-                <div className="d-flex justify-content-start align-items-center gap-1">
-
-                  <CiHeart fill='#D4AF37' size={25}  />
-                  <TextCom color={'#D4AF37'}>988</TextCom>
-                </div>
-                <div className="d-flex justify-content-start align-items-center gap-1">
-                  <FiMessageCircle  fill='#D4AF37' size={25} />
-                  <TextCom color={'#D4AF37'}>188</TextCom>
-                </div>
-                <div className="d-flex justify-content-start align-items-center gap-1">
-                  <RiShareForwardLine  fill='#D4AF37' size={25} />
-                  <TextCom color={'#D4AF37'}>2</TextCom>
-                </div>
-              </div>
-              <div>
-                <div className="d-flex justify-content-start align-items-center gap-1">
-                  <FaRegEye  fill='#D4AF37' size={25} />
-                  <TextCom color={'#D4AF37'}>8</TextCom>
-                </div>
-
-              </div>
-            </div>
-          </div>
+          <Post/>
+          <Post/>
+          <Gallery images={images} enableImageSelection={false} maxRows={2}/>
+          {/* <div className="post">
+        <VideoPlayer/>
+          </div> */}
         </div>
       </div>
     </StyledProfileHome>

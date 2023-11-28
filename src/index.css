@@ -16,3 +16,6 @@ a{
 .pr-0{
   padding-right: 0;
 }
+.c-unset{
+  color: unset;
+}

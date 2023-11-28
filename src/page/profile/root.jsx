@@ -15,6 +15,9 @@ import MyanmarFlag from '../../../assets/myanmarflag.svg'
 import bmiImage from '../../../assets/bmiImage.svg'
 import AungAung from '../../../assets/aungaung.svg'
 import { BiRightArrowAlt } from "react-icons/bi";
+import { PiPaintBrushDuotone } from "react-icons/pi";
+import { ImNewspaper } from "react-icons/im";
+import { AiOutlineHome } from "react-icons/ai";
 {/* <FaCarRear /> */ }
 {/* <IoMusicalNotes /> */ }
 export async function loader() {
@@ -107,12 +110,18 @@ const ProfileRoot = () => {
                     <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
                       <ButtonCom icon={<MdOutlineComputer size={40} />} className='min-w-120'>Tech</ButtonCom>
                     </div>
+                    <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+                      <ButtonCom icon={<PiPaintBrushDuotone size={40} />} className='min-w-120'>Art</ButtonCom>
+                    </div>
+                    <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+                      <ButtonCom icon={<ImNewspaper size={40} />} className='min-w-120'>News</ButtonCom>
+                    </div>
 
                   </div>
                 </div>
               </section>
               {/* ${Number(dimensions) - 270}px  */}
-              <section className="Friends" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 300 : 250}`}px` }}>
+              <section className="Friends" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 350 : 300}`}px` }}>
                 <div className="d-flex justify-content-between align-items-center mx-3 my-3">
                   <TextCom color={'#D4AF37'} className={'mb-3'} size={'20'}>Friends</TextCom>
                   <div className="d-flex justify-content-center align-items-center mb-3">

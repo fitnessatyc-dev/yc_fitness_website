@@ -29,7 +29,12 @@ const FeedRoot = () => {
   const [dimensions, setDimensions] = useState(0);
   const [hideRightSide, setHideRightSide] = useState(false)
   const location = useLocation();
-
+  const DisableRightSideBar = ()=>{
+    if(location.pathname.includes('/post/post-detail')){
+      return true
+    }
+    return false
+  }
   useEffect(()=>{
     if (location.pathname === '/app/become-a-trainer' 
     || location.pathname === '/app/upgrade-member-plan' 
@@ -43,6 +48,7 @@ const FeedRoot = () => {
     || location.pathname === '/app/ump-8'
     || location.pathname === '/app/ump-9'
     || location.pathname === '/app/add-food'
+    || DisableRightSideBar() === true
     ) {
       setHideRightSide(true)
     }else{
