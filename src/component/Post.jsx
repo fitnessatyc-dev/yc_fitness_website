@@ -174,7 +174,7 @@ const Post = ({ sharepost = false }) => {
           </div>
           <div className='image-container' style={{ marginBottom: '10px' }}>
             <div className="d-flex justify-content-center align-items-center h-100">
-              <video src="../../assets/gymvideo.mp4" width={'100%'}></video>
+              <video src="../../assets/gymvideo.mp4" controls width={'100%'}></video>
             </div>
             {/* <p className="legend">Legend 3</p> */}
           </div>
