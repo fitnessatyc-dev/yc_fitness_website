@@ -113,12 +113,14 @@ const MainProfile = () => {
           </div>
           <div className='d-flex justify-content-center align-items-center gap-3'>
             <Link to={'/profile/fitness'}>
-            <ButtonCom icon={<CgGym size={25} />} >Fitness</ButtonCom>
+            <ButtonCom icon={<CgGym size={25} />}  className='p-1'>Fitness</ButtonCom>
             </Link>
             <Link to={'/profile'}>
-            <ButtonCom icon={<BiWorld size={25} />}>Social</ButtonCom>
+            <ButtonCom icon={<BiWorld size={25} />} className='p-1'>Social</ButtonCom>
             </Link>
-            <ButtonCom icon={<IoCartOutline size={25} />}>&nbsp;&nbsp;Shop&nbsp;&nbsp;</ButtonCom>
+            <Link>
+            <ButtonCom icon={<IoCartOutline size={25} />} className='p-1'>&nbsp;&nbsp;Shop&nbsp;&nbsp;</ButtonCom>
+            </Link>
           </div>
         </div>
       </div>
