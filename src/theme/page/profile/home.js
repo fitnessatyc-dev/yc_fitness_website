@@ -9,7 +9,7 @@ export const StyledProfileHome = styled.section`
 }
 .profile-info{
   background-color: black;
-  padding: 15px;
+  padding: 32px;
   padding-top: 25px;
   border-radius: 10px;
   margin-top: -15px;
@@ -22,7 +22,7 @@ export const StyledProfileHome = styled.section`
 }
 .news-feed{
   background-color: black;
-  padding: 15px;
+  padding: 32px;
   border-radius: 10px;
   margin-top: 10px;
   .friends{
@@ -40,7 +40,7 @@ export const StyledProfileHome = styled.section`
 .post{
   width: 100%;
   border: 1px solid #D4AF37;
-  padding:17px;
+  padding:23px;
   border-radius: 10px;
   margin-bottom: 10px;
 }

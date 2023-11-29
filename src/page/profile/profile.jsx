@@ -157,7 +157,7 @@ const MainProfile = () => {
 
           <Post/>
           <Post/>
-          <Gallery images={images} enableImageSelection={false} maxRows={2}/>
+          <Post sharepost={true}/>
           {/* <div className="post">
         <VideoPlayer/>
           </div> */}

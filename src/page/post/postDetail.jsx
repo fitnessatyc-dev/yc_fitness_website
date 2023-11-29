@@ -11,7 +11,7 @@ import { GiCutDiamond } from 'react-icons/gi'
 import { RiShareForwardLine } from "react-icons/ri";
 import { FaRegEye } from "react-icons/fa";
 import { StyledPost, StyledPostDetail } from "../../theme"
-import { TextCom } from "../../component";
+import { CommentSection, TextCom } from "../../component";
 import ProfileImg from '../../../assets/profileimg.svg'
 import Motorcycle from '../../../assets/motorcycle.svg'
 import paris from '../../../assets/paris.jpeg'
@@ -99,6 +99,12 @@ const PostDetail = () => {
               <img src="../../assets/motorcycle.svg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               {/* <p className="legend">Legend 3</p> */}
             </div>
+            <div className='image-container' style={{ height: '600px'}}>
+            <div className="d-flex justify-content-center align-items-center h-100">
+              <video src="../../../assets/gymvideo.mp4" controls width={'100%'}></video>
+            </div>
+            {/* <p className="legend">Legend 3</p> */}
+          </div>
           </Carousel>
           <div className="d-flex justify-content-between align-items-center mt-3">
             <div className='d-flex justify-content-start align-items-center gap-3'>
@@ -127,31 +133,10 @@ const PostDetail = () => {
         <div className="add-comment">
           <div className="d-flex justify-content-between align-items-center gap-2">
             <textarea placeholder="Add a comment..." className="text-area"></textarea>
-            <IoIosSend fill="#6b6a68" size={30} />
+            <IoIosSend fill="#D4AF37" size={30} />
           </div>
 
-          <div className="comment-section d-flex justify-content-start align-items-start gap-3 mt-4">
-            <img src={ProfileImg} alt="" width={50} height={50} />
-            <div className="comment-all">
-              <div className="specfic-comment">
-                <div className="comment-sector">
-                  <TextCom color='#D4AF37' size={18} className={'fw-bold'}>Someone</TextCom>
-                  <TextCom color='#D4AF37' size={16} className={'mx-3'}>Your Pic is Perfect! </TextCom>
-                </div>
-                <div className="function-comment d-flex justify-content-start align-items-start gap-3">
-                  <div className="d-flex justify-content-start align-items-center gap-1">
-
-                    <CiHeart fill='#D4AF37' size={25} />
-                    <TextCom color={'#D4AF37'}>988</TextCom>
-                  </div>
-                  <div className="d-flex justify-content-start align-items-center gap-1 c-unset">
-                    <FiMessageCircle fill='#D4AF37' size={25} />
-                    <TextCom color={'#D4AF37'}>188</TextCom>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <CommentSection/>
         </div>
       </div>
     </StyledPostDetail>

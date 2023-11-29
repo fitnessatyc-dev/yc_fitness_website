@@ -19,3 +19,9 @@ a{
 .c-unset{
   color: unset;
 }
+.h-0{
+  height: 0;
+}
+.overflow-hidden{
+  overflow: hidden;
+}

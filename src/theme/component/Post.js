@@ -26,4 +26,26 @@ export const StyledPost = styled.div`
 .fade:not(.show) {
     opacity: 1 !important;
 }
+.pure-modal-backdrop{
+  background-color: #808080ba;
+  overflow-y: scroll;
+  &::-webkit-scrollbar {
+    display: none;
+}
+.pure-modal{
+  max-width: 100%;
+}
+}
+.modalForm{
+    /* background-color: #D4AF37; */
+    border-radius: 8px;
+    transition: all 0.5s ease;
+    min-width: 500px;
+    overflow-y: scroll;
+    height: fit-content;
+    margin-left: -45px;
+    &::-webkit-scrollbar {
+    display: none;
+}
+}
 `
