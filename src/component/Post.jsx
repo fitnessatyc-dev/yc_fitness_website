@@ -75,19 +75,19 @@ const Post = ({ sharepost = false }) => {
                 onClickItem={() => setModal(true)}
               // renderItem={customeRenderItem}
               >
-                <div className='my-slide image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '900px'}` }}>
+                <div className='my-slide image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '700px'}` }}>
                   <img src="../../assets/paris.jpeg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                   {/* <p className="legend">Legend 1</p> */}
                 </div>
-                <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '900px'}` }}>
+                <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '700px'}` }}>
                   <img src="../../assets/ycbanner.jpeg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                   {/* <p className="legend">Legend 2</p> */}
                 </div>
-                <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '900px'}` }}>
+                <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '700px'}` }}>
                   <img src="../../assets/pushup.jpeg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                   {/* <p className="legend">Legend 3</p> */}
                 </div>
-                <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '900px'}` }}>
+                <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '700px'}` }}>
                   <div className="d-flex justify-content-center align-items-center h-100">
                     <video src="../../assets/gymvideo.mp4" width={'100%'}></video>
                   </div>
