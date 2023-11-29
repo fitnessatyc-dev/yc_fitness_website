@@ -84,7 +84,7 @@ const Post = ({ sharepost = false }) => {
                   {/* <p className="legend">Legend 2</p> */}
                 </div>
                 <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '900px'}` }}>
-                  <img src="../../assets/motorcycle.svg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                  <img src="../../assets/pushup.jpeg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                   {/* <p className="legend">Legend 3</p> */}
                 </div>
                 <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '900px'}` }}>
@@ -169,7 +169,7 @@ const Post = ({ sharepost = false }) => {
             {/* <p className="legend">Legend 2</p> */}
           </div>
           <div className='image-container' style={{ marginBottom: '10px' }}>
-            <img src="../../assets/motorcycle.svg" style={{ width: '100%', maxHeight: '100vh', objectFit: 'contain' }} />
+            <img src="../../assets/pushup.jpeg" style={{ width: '100%', maxHeight: '100vh', objectFit: 'contain' }} />
             {/* <p className="legend">Legend 3</p> */}
           </div>
           <div className='image-container' style={{ marginBottom: '10px' }}>
