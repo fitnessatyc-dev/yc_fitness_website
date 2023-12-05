@@ -69,6 +69,7 @@ const PostAction = () => {
       <PostFuncModal from={modalData.from} data={modalData.data} modal={modalData.show} setModal={setModalData} />
       {/* <SharePreview /> */}
 
+
     </div>
   )
 }
