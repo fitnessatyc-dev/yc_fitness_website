@@ -34,6 +34,7 @@ export const StyledPost = styled.div`
 }
 .pure-modal{
   max-width: 100%;
+  width: auto;
 }
 }
 .modalForm{
@@ -41,11 +42,34 @@ export const StyledPost = styled.div`
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
+    width: 100%;
     overflow-y: scroll;
     height: fit-content;
-    margin-left: -45px;
+    /* margin-left: -45px; */
     &::-webkit-scrollbar {
     display: none;
 }
+.custom-absolute{
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background: red;
 }
+.cross-sign{
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  background-color: #D4AF37;
+  width: fit-content;
+  border-radius: 50%;
+  padding: 2px;
+  z-index: 30;
+  cursor: pointer;
+
+}
+}
+
 `

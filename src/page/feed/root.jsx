@@ -35,7 +35,7 @@ const FeedRoot = () => {
     }
     return false
   }
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     if (location.pathname === '/app/become-a-trainer' 
     || location.pathname === '/app/upgrade-member-plan' 
     || location.pathname === '/app/ump-1'
@@ -48,6 +48,7 @@ const FeedRoot = () => {
     || location.pathname === '/app/ump-8'
     || location.pathname === '/app/ump-9'
     || location.pathname === '/app/add-food'
+    || location.pathname === '/app'
     || DisableRightSideBar() === true
     ) {
       setHideRightSide(true)
