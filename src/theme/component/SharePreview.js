@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledSharePreview = styled.div`
 .modalForm{
-    background-color: red;
+    background-color: black;
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -10,13 +10,83 @@ export const StyledSharePreview = styled.div`
     /* overflow-y: scroll; */
     overflow: hidden;
     padding:20px;
-    height: 62vh;
+    height: 92vh;
     .scrollable{
       overflow-y: scroll;
-    height: 50vh;
+    height: 70vh;
     &::-webkit-scrollbar {
     display: none;
 }
     }
+    .custom-border{
+      border: 1px solid #D4AF37;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    .text-area{
+  width:100%;
+  resize: none;
+  height: 30px;
+   padding: 3px;
+  border: 1px solid #D4AF37;
+  border-radius: 5px;
+  background-color: #f8f8f8;
+
+}
+.custom-select {
+  min-width: 20px;
+  position: relative;
+}
+select {
+  /* appearance: none; */
+  /*  safari  */
+  /* -webkit-appearance: none; */
+  /*  other styles for aesthetics */
+  width: 100%;
+  font-size: 14px;
+  /* padding: 0.675em 6em 0.675em 1em; */
+  background-color: transparent;
+  /* border: 0px; */
+  border: 1px solid #D4AF37;
+  border-radius: 0.25rem;
+  color: white;
+  cursor: pointer;
+}
+
+.custom-select::before,
+.custom-select::after {
+  --size: 0.3rem;
+  content: "";
+  position: absolute;
+  left: 32vw;
+  pointer-events: none;
+}
+
+.custom-select::before {
+  border-left: var(--size) solid transparent;
+  border-right: var(--size) solid transparent;
+  border-bottom: var(--size) solid #D4AF37;
+  top:15%;
+  opacity: 0;
+}
+
+.custom-select::after {
+  border-left: var(--size) solid transparent;
+  border-right: var(--size) solid transparent;
+  border-top: var(--size) solid #D4AF37;
+  top: 45%;
+  opacity: 0;
+
+}
+.CheckBgColor{
+  background-color:#d4af37 ;
+  border-radius: 10px;
+  padding: 5px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 9;
+}
   }
 `

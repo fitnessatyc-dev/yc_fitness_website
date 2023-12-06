@@ -44,6 +44,11 @@ const PostAction = () => {
     data: [],
     show: false
   })
+  const [shareData, setShareData] = useState({
+    from: "",
+    data: [],
+    show: false
+  })
   return (
     <div className="d-flex justify-content-between align-items-center mt-3">
       <div className='d-flex justify-content-start align-items-center gap-3'>
@@ -58,7 +63,7 @@ const PostAction = () => {
           <TextCom color={'#D4AF37'}>188</TextCom>
         </Link>
         <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1">
-          <RiShareForwardLine fill='#D4AF37' size={25} />
+          <RiShareForwardLine fill='#D4AF37' size={25} onClick={() => setShareData({ from: 'sharePost', data: SharedPeople, show: true })} />
           <TextCom color={'#D4AF37'} onClick={() => setModalData({ from: 'shared', data: SharedPeople, show: true })}>2</TextCom>
         </div>
       </div>
@@ -67,7 +72,7 @@ const PostAction = () => {
         <TextCom color={'#D4AF37'} onClick={() => setModalData({ from: 'viewed', data: ViewedPeople, show: true })}>8</TextCom>
       </div>
       <PostFuncModal from={modalData.from} data={modalData.data} modal={modalData.show} setModal={setModalData} />
-      {/* <SharePreview /> */}
+      <SharePreview from={shareData.from} data={shareData.data} modal={shareData.show} setModal={setShareData} />
 
 
     </div>
