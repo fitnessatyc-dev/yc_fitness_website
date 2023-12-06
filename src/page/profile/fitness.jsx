@@ -50,14 +50,14 @@ const columns = [
   //   format: (value) => value.toLocaleString('en-US'),
   // }
 ];
-const StyledTableContainer = styled(TableContainer)(({theme})=>({
+const StyledTableContainer = styled(TableContainer)(({ theme }) => ({
   maxHeight: 240,
-  border:'1px solid',
-  borderRadius:'6px', 
-  borderColor:'#D4AF37',
+  border: '1px solid',
+  borderRadius: '6px',
+  borderColor: '#D4AF37',
   '&::-webkit-scrollbar': {
     display: 'none'
-}
+  }
 }))
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -72,18 +72,18 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
 const StyledTableRow = styled(TableRow)(({ theme }) => ({
   '&:nth-of-type(odd)': {
     backgroundColor: '#D4AF37',
-    '&:hover':{
-      backgroundColor:'#D4AF37 !important',
+    '&:hover': {
+      backgroundColor: '#D4AF37 !important',
     },
   },
-  '&:hover':{
-    backgroundColor:'inherit !important',
+  '&:hover': {
+    backgroundColor: 'inherit !important',
   },
   '&:nth-of-type(even)': {
     backgroundColor: '#BA9930',
-    '&:hover':{
-    backgroundColor:'#BA9930 !important',
-  },
+    '&:hover': {
+      backgroundColor: '#BA9930 !important',
+    },
   },
   // hide last border
   '&:last-child td, &:last-child th': {
@@ -106,23 +106,23 @@ const ProfileFitness = () => {
   const ChangeSection = (value) => {
     section !== value && setSection(value)
   }
-  function createData(no,name, cal, carb, protein,fat,serving) {
-    return { no,name, cal, carb, protein,fat,serving };
+  function createData(no, name, cal, carb, protein, fat, serving) {
+    return { no, name, cal, carb, protein, fat, serving };
   }
   const rows = [
-    createData(1,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(2,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(3,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(1,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(2,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(3,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(1,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(2,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(3,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(1,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(2,'A bowl of Rice', '300', '200', '80','40','2'),
-    createData(3,'A bowl of Rice', '300', '200', '80','40','2'),
-    
+    createData(1, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(2, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(1, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(2, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(1, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(2, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(1, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(2, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+    createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
+
   ];
   return (
     <StyledProfileFitness>
@@ -170,12 +170,14 @@ const ProfileFitness = () => {
           </div>
           <div className='d-flex justify-content-center align-items-center gap-3'>
             <Link to={'/profile/fitness'}>
-              <ButtonCom icon={<CgGym size={25} />} >Fitness</ButtonCom>
+              <ButtonCom icon={<CgGym size={25} />} className='p-1'>Fitness</ButtonCom>
             </Link>
             <Link to={'/profile'}>
-              <ButtonCom icon={<BiWorld size={25} />}>Social</ButtonCom>
+              <ButtonCom icon={<BiWorld size={25} />} className='p-1'>Social</ButtonCom>
             </Link>
-            <ButtonCom icon={<IoCartOutline size={25} />}>&nbsp;&nbsp;Shop&nbsp;&nbsp;</ButtonCom>
+            <Link>
+              <ButtonCom icon={<IoCartOutline size={25} />} className='p-1'>&nbsp;&nbsp;Shop&nbsp;&nbsp;</ButtonCom>
+            </Link>
           </div>
         </div>
       </div>
@@ -379,96 +381,96 @@ const ProfileFitness = () => {
           <div className="main-group">
             {
               section === 'workout' &&
-            <div className="workout">
-              <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                <ButtonCom className='px-3 py-2' >Today</ButtonCom>
-                <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom>
+              <div className="workout">
+                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                  <ButtonCom className='px-3 py-2' >Today</ButtonCom>
+                  <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom>
+                </div>
+                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                  <TextCom color={'#D4AF37'}>From :</TextCom>
+                  <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} />
+                  <TextCom color={'#D4AF37'}>To :</TextCom>
+                  <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} />
+                  <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
+                </div>
+
+                <div className="d-flex justify-content-start align-items-start flex-column gap-2 p-3 workout-information">
+                  <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                    <TextCom>From Date :</TextCom>
+                    <TextCom> - </TextCom>
+                  </div>
+
+                  <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                    <TextCom>To Date :</TextCom>
+                    <TextCom> - </TextCom>
+                  </div>
+
+                  <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                    <TextCom>Total Workout Minutes :</TextCom>
+                    <TextCom> - </TextCom>
+                  </div>
+
+                  <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                    <TextCom>Total Calories Burnt:</TextCom>
+                    <TextCom> - </TextCom>
+                  </div>
+                </div>
               </div>
-              <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                <TextCom color={'#D4AF37'}>From :</TextCom>
-                <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} />
-                <TextCom color={'#D4AF37'}>To :</TextCom>
-                <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} />
-                <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
-              </div>
-
-              <div className="d-flex justify-content-start align-items-start flex-column gap-2 p-3 workout-information">
-                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                  <TextCom>From Date :</TextCom>
-                  <TextCom> - </TextCom>
-                </div>
-
-                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                  <TextCom>To Date :</TextCom>
-                  <TextCom> - </TextCom>
-                </div>
-
-                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                  <TextCom>Total Workout Minutes :</TextCom>
-                  <TextCom> - </TextCom>
-                </div>
-
-                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                  <TextCom>Total Calories Burnt:</TextCom>
-                  <TextCom> - </TextCom>
-                </div>
-              </div>
-            </div>
             }
             {
-             section === 'meal' &&
-             <>
-              <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                <ButtonCom className='px-3 py-2' >Today</ButtonCom>
-                <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom>
-              </div>
-              <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                <TextCom color={'#D4AF37'}>From :</TextCom>
-                <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} />
-                <TextCom color={'#D4AF37'}>To :</TextCom>
-                <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} />
-                <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
-              </div>
+              section === 'meal' &&
+              <>
+                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                  <ButtonCom className='px-3 py-2' >Today</ButtonCom>
+                  <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom>
+                </div>
+                <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
+                  <TextCom color={'#D4AF37'}>From :</TextCom>
+                  <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} />
+                  <TextCom color={'#D4AF37'}>To :</TextCom>
+                  <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} />
+                  <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
+                </div>
 
-              <Paper sx={{ width: '100%', overflow: 'hidden'}}>
-              <StyledTableContainer>
-                <Table stickyHeader aria-label="sticky table">
-                  <TableHead>
-                    <StyledTableRow>
-                      {columns.map((column) => (
-                        <StyledTableCell
-                          key={column.id}
-                          align={column.align}
-                          style={{ minWidth: column.minWidth }}
-                        >
-                          {column.label}
-                        </StyledTableCell>
-                      ))}
-                    </StyledTableRow>
-                  </TableHead>
-                  <TableBody>
-                    {rows
-                      .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                      .map((row) => {
-                        return (
-                          <StyledTableRow hover role="checkbox" tabIndex={-1} key={row.code}>
-                            {columns.map((column) => {
-                              const value = row[column.id];
-                              return (
-                                <StyledTableCell key={column.id} align={column.align}>
-                                  {column.format && typeof value === 'number'
-                                    ? column.format(value)
-                                    : value}
-                                </StyledTableCell>
-                              );
-                            })}
-                          </StyledTableRow>
-                        );
-                      })}
-                  </TableBody>
-                </Table>
-              </StyledTableContainer>
-              {/* <TablePagination
+                <Paper sx={{ width: '100%', overflow: 'hidden' }}>
+                  <StyledTableContainer>
+                    <Table stickyHeader aria-label="sticky table">
+                      <TableHead>
+                        <StyledTableRow>
+                          {columns.map((column) => (
+                            <StyledTableCell
+                              key={column.id}
+                              align={column.align}
+                              style={{ minWidth: column.minWidth }}
+                            >
+                              {column.label}
+                            </StyledTableCell>
+                          ))}
+                        </StyledTableRow>
+                      </TableHead>
+                      <TableBody>
+                        {rows
+                          .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                          .map((row) => {
+                            return (
+                              <StyledTableRow hover role="checkbox" tabIndex={-1} key={row.code}>
+                                {columns.map((column) => {
+                                  const value = row[column.id];
+                                  return (
+                                    <StyledTableCell key={column.id} align={column.align}>
+                                      {column.format && typeof value === 'number'
+                                        ? column.format(value)
+                                        : value}
+                                    </StyledTableCell>
+                                  );
+                                })}
+                              </StyledTableRow>
+                            );
+                          })}
+                      </TableBody>
+                    </Table>
+                  </StyledTableContainer>
+                  {/* <TablePagination
                 rowsPerPageOptions={[5,10, 25, 100]}
                 component="div"
                 count={rows.length}
@@ -477,17 +479,17 @@ const ProfileFitness = () => {
                 onPageChange={handleChangePage}
                 onRowsPerPageChange={handleChangeRowsPerPage}
               /> */}
-            </Paper>
-             </> 
+                </Paper>
+              </>
             }
             {
               section === 'water' &&
               <>
-              <div className="h-100 d-flex justify-content-center align-items-center gap-3">
-              <div className="circle"></div>
-              <TextCom color='#D4AF37'>You Drunk 0/3000 ML of Your Daily Mission.</TextCom>
+                <div className="h-100 d-flex justify-content-center align-items-center gap-3">
+                  <div className="circle"></div>
+                  <TextCom color='#D4AF37'>You Drunk 0/3000 ML of Your Daily Mission.</TextCom>
 
-              </div>
+                </div>
               </>
             }
           </div>

@@ -8,7 +8,7 @@ export const StyledProfileFitness = styled.section`
 }
 .profile-info{
   background-color: black;
-  padding: 15px;
+  padding: 32px;
   padding-top: 25px;
   border-radius: 10px;
   margin-top: -15px;
