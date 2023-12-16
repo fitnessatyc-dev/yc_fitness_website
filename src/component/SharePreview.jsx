@@ -1,6 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
 import { Carousel } from 'react-responsive-carousel';
-import "react-responsive-carousel/lib/styles/carousel.min.css";
 import PureModal from 'react-pure-modal';
 import { RxCross2 } from "react-icons/rx";
 import { StyledSharePreview } from "../theme"
@@ -98,7 +97,7 @@ const SharePreview = ({ modal, from, data, setModal }) => {
               </div>
             </div>
           </div>
-          <div className="w-100 CheckBgColor d-flex justify-content-center align-items-center">
+          <div className="mt-3 CheckBgColor d-flex justify-content-center align-items-center">
             <TextCom size={20}>Share</TextCom>
           </div>
         </div>

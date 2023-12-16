@@ -8,7 +8,7 @@ import ErrorPage from '../error-page';
 import Register from '../page/register';
 
 import Login from '../page/login';
-import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5, UMP6, UMP7, UMP8, UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
+import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, Shop, ShopDetail, ShopItemDetail, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5, UMP6, UMP7, UMP8, UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
 import { ProfileRoot, MainProfile, ProfileFitness } from '../page/profile';
 import { PostDetail } from '../page/post';
 
@@ -78,6 +78,27 @@ export const router = createBrowserRouter(createRoutesFromElements(
     >
       <Route errorElement={<ErrorPage />}>
         <Route index element={<FeedHome />} />
+        <Route
+          path="shop"
+          element={<Shop />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path="shop/:shopID"
+          element={<ShopDetail />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path="shop/:shopID/shop-item-detail/:shopItemID"
+          element={<ShopItemDetail />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
         <Route
           path="training-center"
           element={<TrainingCenter />}
@@ -170,17 +191,17 @@ export const router = createBrowserRouter(createRoutesFromElements(
     </Route>
     <Route
       path='/post'
-      element={<FeedRoot/>}
+      element={<FeedRoot />}
       errorElement={<ErrorPage />}
     >
       <Route errorElement={<ErrorPage />}>
-      <Route index element={<FeedHome />} />
-      <Route
+        <Route index element={<FeedHome />} />
+        <Route
           path="post-detail/:postID"
           element={<PostDetail />}
-          // loader={FeedRootloader}
-          // action={rootAction}
-          // errorElement={<ErrorPage />}
+        // loader={FeedRootloader}
+        // action={rootAction}
+        // errorElement={<ErrorPage />}
         />
       </Route>
     </Route>

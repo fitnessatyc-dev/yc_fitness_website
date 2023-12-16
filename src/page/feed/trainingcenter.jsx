@@ -41,7 +41,7 @@ const TrainingCenter = () => {
 
       <div className="container-fluid d-flex justify-content-between align-items-center mb-4">
         <div className="cursor-pointer d-flex justify-content-center align-items-center gap-2 pe-auto">
-          <div className='d-flex justify-content-center align-items-center gap-3' onClick={()=>navigate('/app/upgrade-member-plan',{state:{upgrade:'upgrade'}})}>
+          <div className='d-flex justify-content-center align-items-center gap-3' onClick={() => navigate('/app/upgrade-member-plan', { state: { upgrade: 'upgrade' } })}>
             <div className="muscle">
               <img src={Muscle} alt="" className='img-fluid' />
             </div>
@@ -73,7 +73,7 @@ const TrainingCenter = () => {
       </div>
       <div className="container-fluid mb-5">
         <div className="d-flex justify-content-start align-items-center gap-5 w-100 mb-4">
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={()=>navigate("/app/workout")}>
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate("/app/workout")}>
             <div className="workout-function">
               <img src={Workout} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
@@ -87,29 +87,29 @@ const TrainingCenter = () => {
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Training</TextCom>
           </div>
 
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={()=>navigate('/app/add-food')}>
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate('/app/add-food')}>
             <div className="workout-function">
               <img src={AddFood} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Add Food</TextCom>
           </div>
 
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={()=>navigate('/app/add-water')}>
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate('/app/add-water')}>
             <div className="workout-function">
-              <LuGlassWater size={`${CheckMediaWidth() ? '40' : '80'}`} />
+              <LuGlassWater stroke='black' size={`${CheckMediaWidth() ? '40' : '80'}`} />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Add Water</TextCom>
           </div>
         </div>
         <div className="d-flex justify-content-between align-items-start gap-3">
-            <div className="workout-video" style={{width:'fit-content'}}>
-              <img src={TrainerProfile} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`}/>
-              <TextCom size={18}>Trainer Profile</TextCom>
-            </div>
-            <div className="workout-video" style={{width:'fit-content'}}>
-              <img src={ChangeMemberPlan} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
-              <TextCom size={18}>Change Member Plan</TextCom>
-            </div>
+          <div className="workout-video" style={{ width: 'fit-content' }}>
+            <img src={TrainerProfile} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
+            <TextCom size={18}>Trainer Profile</TextCom>
+          </div>
+          <div className="workout-video" style={{ width: 'fit-content' }}>
+            <img src={ChangeMemberPlan} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
+            <TextCom size={18}>Change Member Plan</TextCom>
+          </div>
         </div>
 
       </div>
@@ -122,7 +122,7 @@ const TrainingCenter = () => {
               <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
               <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
                 <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} className='img-fluid'/>
+                <AiFillPlayCircle size={40} className='img-fluid' />
               </div>
             </div>
           </div>

@@ -1,12 +1,12 @@
 import { useState, useLayoutEffect } from "react";
-import { NavLink} from "react-router-dom"
-import {  AiOutlineHome, AiOutlineShoppingCart } from "react-icons/ai"
+import { NavLink } from "react-router-dom"
+import { AiOutlineHome, AiOutlineShoppingCart } from "react-icons/ai"
 import { GiCutDiamond, GiWeightLiftingUp } from 'react-icons/gi'
 import { BiMessageRoundedError } from 'react-icons/bi'
 import { HiMiniUserGroup } from 'react-icons/hi2'
 import { RiLogoutCircleRLine } from 'react-icons/ri'
 import { ButtonCom } from "./ButtonCom";
-import {TextCom} from './TextCom'
+import { TextCom } from './TextCom'
 import ProfileImg from '../../assets/profileimg.svg'
 import Paint from '../../assets/paint.svg'
 import { StyledLeftColumn } from "../theme";
@@ -25,20 +25,20 @@ const LefColumn = () => {
     <StyledLeftColumn>
       <div className="wrap-first-col h-100">
         <NavLink to={'/profile'} className='w-100'>
-        <section className="profile">
-          <div className="d-flex justify-content-left align-items-center gap-3" style={{ paddingLeft: '11px' }}>
-            <div className="rounded-circle overflow-hidden">
-              <img src={ProfileImg} alt="" width={75} height={75} />
-            </div>
-            <div className="d-flex flex-column justify-content-left align-items-left">
-              <TextCom color={'#D4AF37'} size='22'>Mg Mya</TextCom>
-              <div className="d-flex justify-content-left align-items-center gap-1">
-                <TextCom color={'#D4AF37'} size='18'>Diamond</TextCom>
-                <GiCutDiamond fill="#b9f2ff " />
+          <section className="profile">
+            <div className="d-flex justify-content-left align-items-center gap-3" style={{ paddingLeft: '11px' }}>
+              <div className="rounded-circle overflow-hidden">
+                <img src={ProfileImg} alt="" width={75} height={75} />
+              </div>
+              <div className="d-flex flex-column justify-content-left align-items-left">
+                <TextCom color={'#D4AF37'} size='22'>Mg Mya</TextCom>
+                <div className="d-flex justify-content-left align-items-center gap-1">
+                  <TextCom color={'#D4AF37'} size='18'>Diamond</TextCom>
+                  <GiCutDiamond fill="#b9f2ff " />
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
         </NavLink>
         {/* ${Number(dimensions) - 173}px  */}
         <section className="menu" style={{ height: `${Number(dimensions) - 173}px` }}>
@@ -57,7 +57,7 @@ const LefColumn = () => {
               </NavLink>
             </div>
             <div className="menu-tab">
-              <NavLink className='w-100'>
+              <NavLink to={'/app/shop'} className='w-100'>
                 <ButtonCom icon={<AiOutlineShoppingCart size={23} />} className='menu-tab p-3'>Shop</ButtonCom>
               </NavLink>
             </div>

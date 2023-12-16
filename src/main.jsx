@@ -5,6 +5,7 @@ import { store, persist } from './store/store';
 import { PersistGate } from 'redux-persist/integration/react';
 import RouteController from './router';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import "react-responsive-carousel/lib/styles/carousel.min.css";
 import './index.css'
 // const theme = createTheme({
 //   palette: {
@@ -16,7 +17,7 @@ import './index.css'
 ReactDOM.createRoot(document.getElementById('root')).render(
 
   <React.StrictMode >
-        {/* <ThemeProvider theme={theme}> */}
+    {/* <ThemeProvider theme={theme}> */}
     <Suspense fallback={''}>
       <Provider store={store}>
         <PersistGate persistor={persist}>
@@ -24,6 +25,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
         </PersistGate>
       </Provider>
     </Suspense>
-          {/* </ThemeProvider> */}
+    {/* </ThemeProvider> */}
   </React.StrictMode>,
 )

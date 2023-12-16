@@ -7,7 +7,7 @@ import { BiMessageRoundedError } from 'react-icons/bi'
 import { HiMiniUserGroup } from 'react-icons/hi2'
 import { RiLogoutCircleRLine } from 'react-icons/ri'
 
-import { LefColumn,ButtonCom, CheckMediaWidth, TextCom } from "../../component";
+import { LefColumn, ButtonCom, CheckMediaWidth, TextCom } from "../../component";
 import { StyledFeedRoot } from "../../theme";
 import MyanmarFlag from '../../../assets/myanmarflag.svg'
 import ProfileImg from '../../../assets/profileimg.svg'
@@ -24,38 +24,44 @@ export async function loader() {
   }
   return null;
 }
-
+const HideRightSideDynamicURL = [
+  '/post/post-detail',
+  '/app/shop'
+]
+const HideRightSideURl = [
+  '/post/post-detail/',
+  '/app/become-a-trainer',
+  '/app/upgrade-member-plan',
+  '/app/ump-1',
+  '/app/ump-2',
+  '/app/ump-3',
+  '/app/ump-4',
+  '/app/ump-5',
+  '/app/ump-6',
+  '/app/ump-7',
+  '/app/ump-8',
+  '/app/ump-9',
+  '/app/add-food',
+  '/app',
+  '/app/shop/',
+  '/app/shop'
+]
 const FeedRoot = () => {
   const [dimensions, setDimensions] = useState(0);
   const [hideRightSide, setHideRightSide] = useState(false)
   const location = useLocation();
-  const DisableRightSideBar = ()=>{
-    if(location.pathname.includes('/post/post-detail')){
-      return true
-    }
-    return false
-  }
-  useLayoutEffect(()=>{
-    if (location.pathname === '/app/become-a-trainer' 
-    || location.pathname === '/app/upgrade-member-plan' 
-    || location.pathname === '/app/ump-1'
-    || location.pathname === '/app/ump-2'
-    || location.pathname === '/app/ump-3'
-    || location.pathname === '/app/ump-4'
-    || location.pathname === '/app/ump-5'
-    || location.pathname === '/app/ump-6'
-    || location.pathname === '/app/ump-7'
-    || location.pathname === '/app/ump-8'
-    || location.pathname === '/app/ump-9'
-    || location.pathname === '/app/add-food'
-    || location.pathname === '/app'
-    || DisableRightSideBar() === true
-    ) {
+  useLayoutEffect(() => {
+    if (HideRightSideURl.includes(location.pathname)) {
       setHideRightSide(true)
-    }else{
+    } else if (HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -1).join('/'))) {
+      setHideRightSide(true)
+    } else if (HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -3).join('/'))) {
+      setHideRightSide(true)
+    }
+    else {
       setHideRightSide(false)
     }
-  },[location])
+  }, [location])
 
 
   useLayoutEffect(() => {
@@ -95,13 +101,13 @@ const FeedRoot = () => {
 
       <div className="container-fluid overflow-hidden">
         <div className="row">
-          <div className={`${CheckMediaWidth() ? 'col-md-3':'col-md-2'} position-relative`}>
-            <LefColumn/>
+          <div className={`${CheckMediaWidth() ? 'col-md-3' : 'col-md-2'} position-relative`}>
+            <LefColumn />
           </div>
 
           {
             !hideRightSide &&
-            <div className={`${CheckMediaWidth() ? 'col-md-6':'col-md-7'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
+            <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-7'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
 
               <Outlet />
 
@@ -109,7 +115,7 @@ const FeedRoot = () => {
           }
           {
             !hideRightSide &&
-            <div className={`${CheckMediaWidth() ? 'col-md-3':'col-md-3'}`}>
+            <div className={`${CheckMediaWidth() ? 'col-md-3' : 'col-md-3'}`}>
               <div className="right-side">
 
                 <section className="training-center-info">
@@ -203,19 +209,21 @@ const FeedRoot = () => {
                       </div>
                     </div>
                   </div>
-                  <TextCom color={'#D4AF37'}>BMI</TextCom>
-                  <img src={bmiImage} alt="" className="img-fluid" />
-                  <div className="straightline" />
-                  <TextCom color={'#D4AF37'}>Your BMI is normal</TextCom>
+                  <div style={{ paddingLeft: '12px' }}>
+                    <TextCom color={'#D4AF37'}>BMI</TextCom>
+                    <img src={bmiImage} alt="" className="img-fluid" />
+                    <div className="straightline" />
+                    <TextCom color={'#D4AF37'}>Your BMI is normal</TextCom>
+                  </div>
                 </section>
               </div>
             </div>
           }
           {
             hideRightSide &&
-            <div className={`${CheckMediaWidth() ? 'col-md-9':'col-md-10'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
-              <div style={{paddingRight:'10px',height:'100%'}}>
-              <Outlet />
+            <div className={`${CheckMediaWidth() ? 'col-md-9' : 'col-md-10'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
+              <div style={{ paddingRight: '10px', height: '100%' }}>
+                <Outlet />
               </div>
 
             </div>

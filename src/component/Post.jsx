@@ -1,8 +1,6 @@
 
 import { useLayoutEffect, useState } from 'react';
 import { Carousel } from 'react-responsive-carousel';
-import "react-responsive-carousel/lib/styles/carousel.min.css";
-// import { Carousel } from 'react-carousel-minimal';
 import { Link, useNavigate } from "react-router-dom"
 import { CiHeart } from "react-icons/ci";
 import PureModal from 'react-pure-modal';
@@ -67,9 +65,9 @@ const PostAction = () => {
           <TextCom color={'#D4AF37'} onClick={() => setModalData({ from: 'shared', data: SharedPeople, show: true })}>2</TextCom>
         </div>
       </div>
-      <div className="cursor-pointer d-flex justify-content-end align-items-center gap-1 w-100">
+      <div className="cursor-pointer d-flex justify-content-end align-items-center gap-1 w-100" onClick={() => setModalData({ from: 'viewed', data: ViewedPeople, show: true })}>
         <FaRegEye fill='#D4AF37' size={25} />
-        <TextCom color={'#D4AF37'} onClick={() => setModalData({ from: 'viewed', data: ViewedPeople, show: true })}>8</TextCom>
+        <TextCom color={'#D4AF37'}>8</TextCom>
       </div>
       <PostFuncModal from={modalData.from} data={modalData.data} modal={modalData.show} setModal={setModalData} />
       <SharePreview from={shareData.from} data={shareData.data} modal={shareData.show} setModal={setShareData} />

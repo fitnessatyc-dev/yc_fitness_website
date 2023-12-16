@@ -1,7 +1,6 @@
 import { useParams } from "react-router-dom"
 import { IoIosSend } from "react-icons/io";
 import { Carousel } from 'react-responsive-carousel';
-import "react-responsive-carousel/lib/styles/carousel.min.css";
 // import { Carousel } from 'react-carousel-minimal';
 import { Link, useNavigate } from "react-router-dom"
 import { CiHeart } from "react-icons/ci";
@@ -99,12 +98,12 @@ const PostDetail = () => {
               <img src="../../assets/pushup.jpeg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               {/* <p className="legend">Legend 3</p> */}
             </div>
-            <div className='image-container' style={{ height: '600px'}}>
-            <div className="d-flex justify-content-center align-items-center h-100">
-              <video src="../../../assets/gymvideo.mp4" controls width={'100%'}></video>
+            <div className='image-container' style={{ height: '600px' }}>
+              <div className="d-flex justify-content-center align-items-center h-100">
+                <video src="../../../assets/gymvideo.mp4" controls width={'100%'}></video>
+              </div>
+              {/* <p className="legend">Legend 3</p> */}
             </div>
-            {/* <p className="legend">Legend 3</p> */}
-          </div>
           </Carousel>
           <div className="d-flex justify-content-between align-items-center mt-3">
             <div className='d-flex justify-content-start align-items-center gap-3'>
@@ -136,7 +135,7 @@ const PostDetail = () => {
             <IoIosSend fill="#D4AF37" size={30} />
           </div>
 
-          <CommentSection/>
+          <CommentSection />
         </div>
       </div>
     </StyledPostDetail>

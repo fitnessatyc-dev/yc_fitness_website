@@ -8,11 +8,11 @@ export const StyledSharePreview = styled.div`
     min-width: 500px;
     max-width: 50vw;
     /* overflow-y: scroll; */
-    overflow: hidden;
-    padding:20px;
+    overflow: auto;
+    padding:37px;
     height: 92vh;
     .scrollable{
-      overflow-y: scroll;
+      overflow: auto;
     height: 70vh;
     &::-webkit-scrollbar {
     display: none;
@@ -25,13 +25,18 @@ export const StyledSharePreview = styled.div`
       margin-top: 10px;
     }
     .text-area{
-  width:100%;
+      width:100%;
   resize: none;
-  height: 30px;
+  height: 40px;
    padding: 3px;
-  border: 1px solid #D4AF37;
+   border: 0;
+   color: white;
+  border-bottom: 1px solid #D4AF37;
   border-radius: 5px;
-  background-color: #f8f8f8;
+  background-color: black;
+  &:focus-visible{
+    outline: none;
+  }
 
 }
 .custom-select {
@@ -83,10 +88,11 @@ select {
   background-color:#d4af37 ;
   border-radius: 10px;
   padding: 5px;
-  position: absolute;
+  /* position: absolute;
   bottom: 0;
-  left: 0;
-  z-index: 9;
+  left: 25px;
+  width: 90%;
+  z-index: 9; */
 }
   }
 `

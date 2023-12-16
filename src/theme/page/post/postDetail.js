@@ -38,11 +38,16 @@ height: 100%;
 .text-area{
   width:100%;
   resize: none;
-  height: 30px;
+  height: 40px;
    padding: 3px;
-  border: 1px solid #D4AF37;
+   border: 0;
+   color: white;
+  border-bottom: 1px solid #D4AF37;
   border-radius: 5px;
-  background-color: #f8f8f8;
+  background-color: black;
+  &:focus-visible{
+    outline: none;
+  }
 
 }
 .comment-sector{

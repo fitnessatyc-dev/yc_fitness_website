@@ -42,14 +42,14 @@ const BecomeATrainer = () => {
     setPdf(pdfs)
   }
   const PDFnamefunction = useMemo(() => {
-    console.log('pdf :>> ', pdf);
     let obj = [];
     for (const key in pdf) {
+      console.log('key:=>', key)
       obj.push(
         <div className="col-md-12">
           <div className="pdf-tab d-flex justify-content-between align-items-center">
 
-            <a download={`${key}-by-YcFitness`} href={pdf[key]}>
+            <a download={`${key}`} href={pdf[key]}>
               <AiOutlineDownload size={20} fill="black" />
             </a>
 
@@ -191,35 +191,35 @@ const BecomeATrainer = () => {
                 <div className="col-md-7">
 
                   <div className="container-fluid">
-                  <div className="flex-input">
-                    <TextCom color={'#D4AF37'}>Age :</TextCom>
-                    <div className="input-style">
-                      <input
-                        type="text"
-                        id="yoe"
-                        name="yoe"
-                      />
+                    <div className="flex-input">
+                      <TextCom color={'#D4AF37'}>Age :</TextCom>
+                      <div className="input-style">
+                        <input
+                          type="text"
+                          id="yoe"
+                          name="yoe"
+                        />
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex-input">
-                    <TextCom color={'#D4AF37'}>Height :</TextCom>
-                    <div className="input-style">
-                      <input
-                        type="text"
-                        id="yoe"
-                        name="yoe"
-                      />
-                      <TextCom color={'#D4AF37'}>ft</TextCom>
-                      <input
-                        type="text"
-                        id="yoe"
-                        name="yoe"
-                      />
-                      <TextCom color={'#D4AF37'}>in</TextCom>
+                    <div className="flex-input">
+                      <TextCom color={'#D4AF37'}>Height :</TextCom>
+                      <div className="input-style">
+                        <input
+                          type="text"
+                          id="yoe"
+                          name="yoe"
+                        />
+                        <TextCom color={'#D4AF37'}>ft</TextCom>
+                        <input
+                          type="text"
+                          id="yoe"
+                          name="yoe"
+                        />
+                        <TextCom color={'#D4AF37'}>in</TextCom>
 
+                      </div>
                     </div>
-                  </div>
                     <div className="row">
                       <div className="col-md-6">
 
@@ -380,7 +380,7 @@ const BecomeATrainer = () => {
 
 
                   <div className="d-flex justify-content-center align-items-center gap-3">
-                    <ButtonCom className='px-4 py-2' onClick={()=>navigate('/app/ump-9',{state:{from:'becomeTrainer'}})}>Submit</ButtonCom>
+                    <ButtonCom className='px-4 py-2' onClick={() => navigate('/app/ump-9', { state: { from: 'becomeTrainer' } })}>Submit</ButtonCom>
                     <ButtonCom className='px-4 py-2'>Cancel</ButtonCom>
                   </div>
                 </div>
