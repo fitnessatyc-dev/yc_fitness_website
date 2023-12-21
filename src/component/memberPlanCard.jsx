@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom'
 
 const MemberPlanCard = ({from})=>{
   const navigate = useNavigate();
+  // console.log('from', from)
   return(
     <StyledMemberPlanCard>
     <TextCom as={'p'} align={'center'} color={'#D4AF37'} size={'20'} className='mb-3 mt-2 fw-bold'>Platinum</TextCom>
@@ -30,7 +31,7 @@ const MemberPlanCard = ({from})=>{
     </div>
 
     <div className="d-flex justify-content-center align-items-center my-4">
-    <ButtonCom className='py-2' onClick={()=>navigate( from ? '/app/become-a-trainer' :'/app/ump-1')} style={{paddingInline:'45px'}}>Upgrade</ButtonCom>
+    <ButtonCom className='py-2' onClick={()=>navigate( from === 'upgrade' ? '/app/become-a-trainer' : from ==='shop'? '/app/ump-9' : '/app/ump-1')} style={{paddingInline:'45px'}}>Upgrade</ButtonCom>
     </div>
     </div>
     </StyledMemberPlanCard>

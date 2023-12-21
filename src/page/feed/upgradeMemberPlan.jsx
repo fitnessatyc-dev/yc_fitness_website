@@ -7,8 +7,9 @@ const UpgradeMemberPlan = () => {
   const [state,setState]=useState()
   const location = useLocation()
   useEffect(()=>{
-    setState(location.state ? true : false)
+    setState(location.state?.from ? location.state.from : false)
   },[])
+  console.log('state', state)
   return (
     <StyledUpgradeMemberPlan className="container-fluid">
       <PageHeader text={'Choose Member Plan'} />

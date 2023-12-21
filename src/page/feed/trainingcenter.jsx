@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
+import { BiRightArrowAlt } from "react-icons/bi";
 
 import { BsFillArrowUpSquareFill } from 'react-icons/bs'
 import { TfiHeadphoneAlt } from 'react-icons/tfi'
@@ -41,7 +42,7 @@ const TrainingCenter = () => {
 
       <div className="container-fluid d-flex justify-content-between align-items-center mb-4">
         <div className="cursor-pointer d-flex justify-content-center align-items-center gap-2 pe-auto">
-          <div className='d-flex justify-content-center align-items-center gap-3' onClick={() => navigate('/app/upgrade-member-plan', { state: { upgrade: 'upgrade' } })}>
+          <div className='d-flex justify-content-center align-items-center gap-3' onClick={() => navigate('/app/upgrade-member-plan', { state: { from: 'upgrade' } })}>
             <div className="muscle">
               <img src={Muscle} alt="" className='img-fluid' />
             </div>
@@ -59,7 +60,11 @@ const TrainingCenter = () => {
       </div>
 
       <div className='container-fluid'>
+        <div className="d-flex justify-content-between align-items-center">
         <TextCom color={'#D4AF37'} size={24} className='mb-4'>Hire a Trainer</TextCom>
+        <BiRightArrowAlt fill="#D4AF37" size={40} className='mb-4' />
+        </div>
+
         <div className="hire-a-trainer mb-4">
           <div className="hire-a-trainer-card">
             <img src={GymvideoImg} width={100} height={100} className='img-fluid' alt="" />

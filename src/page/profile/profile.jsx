@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Gallery } from "react-grid-gallery";
 import { GiCutDiamond, GiWeightLiftingUp } from 'react-icons/gi'
@@ -23,50 +24,30 @@ import Motorcycle from '../../../assets/motorcycle.svg'
 import paris from '../../../assets/paris.jpeg'
 import { CiHeart } from "react-icons/ci";
 import { TextCom, ButtonCom, VideoPlayer, Post } from '../../component'
-
-const images = [
-  {
-     src: "https://c2.staticflickr.com/9/8817/28973449265_07e3aa5d2e_b.jpg",
-     width: 320,
-     height: 374,
-     caption: "After Rain (Jeshu John - designerspics.com)",
-  },
-  {
-    src: "https://c2.staticflickr.com/9/8817/28973449265_07e3aa5d2e_b.jpg",
-    width: 320,
-    height: 374,
-    caption: "After Rain (Jeshu John - designerspics.com)",
- },
-//  {
-//   src: "https://c2.staticflickr.com/9/8817/28973449265_07e3aa5d2e_b.jpg",
-//   width: 320,
-//   height: 374,
-//   caption: "After Rain (Jeshu John - designerspics.com)",
-// },
-//   {
-//      src: "https://c2.staticflickr.com/9/8356/28897120681_3b2c0f43e0_b.jpg",
-//      width: 320,
-//      height: 374,
-//     //  tags: [
-//     //     { value: "Ocean", title: "Ocean" },
-//     //     { value: "People", title: "People" },
-//     //  ],
-//      alt: "Boats (Jeshu John - designerspics.com)",
-//   },
-//   {
-//      src: "https://c4.staticflickr.com/9/8887/28897124891_98c4fdd82b_b.jpg",
-//      width: 320,
-//      height: 374,
-    
-//   },
-//   {
-//      src: '../../../assets/paris.jpeg',
-//      width: 320,
-//      height: 374,
-//   }
-];
+import Swal from 'sweetalert2';
 
 const MainProfile = () => {
+  const [showMenu,setShowMenu] = useState(false)
+
+  const ShowPopup =()=>{
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire({
+          title: "Deleted!",
+          text: "Your Account has been deleted.",
+          icon: "success"
+        });
+      }
+    });
+  }
   return (
     <StyledProfileHome>
       <div className="banner">
@@ -90,7 +71,13 @@ const MainProfile = () => {
             <div className="d-flex justify-content-start align-items-center gap-1">
               <ButtonCom className='px-3'>Edit Profile</ButtonCom>
               <ButtonCom icon={<IoArrowRedoOutline size={23} />} />
-              <BsThreeDotsVertical fill='#D4AF37' size={25} />
+              <div className='parent-setting'>
+              <BsThreeDotsVertical fill='#D4AF37' size={25}/>
+              <div className='setting cursor-pointer'>
+              <TextCom size='16' className={'mx-4 my-1'} onClick={()=>ShowPopup() }>Delete</TextCom>
+
+              </div>
+              </div>
             </div>
           </div>
         </div>
