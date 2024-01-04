@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sendAPI } from '../api-central';
 import { isPendingAction, isFulfilledAction, isRejectedAction } from '../typehandle.action'
+import { PostMemberPlan } from '../memberplan/memberplanSlice';
 const initialState = {
   // user: [],
   // status: 'idle',
@@ -15,6 +16,7 @@ export const userLogin = createAsyncThunk('authSlice/userLogin',async(data,thunk
   return await sendAPI('loginAPI','POST',data).then((res)=>{
     console.log('res from slice:>> ', res);
     if(res.result && res.result.isFullFilled){
+      PostMemberPlan({userIds:res.result.data.user.id})
       localStorage.setItem('token','logged')
     }
     return res.result
@@ -23,7 +25,7 @@ export const userLogin = createAsyncThunk('authSlice/userLogin',async(data,thunk
     return  error
   })
 })
-export const bankInfoAPI = createAsyncThunk('authSlice/userLogin',async(data,thunkAPI)=>{
+export const bankInfoAPI = createAsyncThunk('authSlice/bankInfoAPI',async(data,thunkAPI)=>{
   console.log(data,'data')
   return await sendAPI('bankInfoAPI','POST',data).then((res)=>{
     console.log('res from bankInfo :>> ', res);

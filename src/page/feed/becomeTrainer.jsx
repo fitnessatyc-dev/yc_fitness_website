@@ -8,18 +8,53 @@ import { TfiHeadphoneAlt } from 'react-icons/tfi'
 
 import { StyledBecomeTrainer } from "../../theme/page"
 import { TextCom, ButtonCom, PageHeader } from "../../component"
+import { useDispatch, useSelector } from "react-redux";
+import Swal from "sweetalert2";
+import { trainerRequestUpdate } from "../../store";
 
 const BecomeATrainer = () => {
+  const { data } = useSelector((state) => state.auth.userLogin_data)
   const navigate = useNavigate()
+  const dispatch = useDispatch()
   const [popup, setpopup] = useState(false)
+  const [apiCalling, setapiCalling] = useState(false)
   const [images, setImages] = useState([]);
   const [pdf, setPdf] = useState([])
+  const [formData, setFormData] = useState({
+    year_of_experience: null,
+    join_purpose: null,
+    age: null,
+    gender: data.user.gender,
+    height_ft: null,
+    height_inch: null,
+    weight: null,
+    chest: null,
+    neck: null,
+    hip: null,
+    calf: null,
+    shoulders: null,
+    wrist: null,
+    arms: null,
+    waist: null,
+    thigh: null,
+    trainer_photo_line: null,
+    certificate: 0
+  })
   const maxNumber = 10;
+
+  const ControlValue = (name, value) => {
+    setFormData({ ...formData, [name]: value.length > 0 ? value : null })
+  }
 
   const onChange = (imageList, addUpdateIndex) => {
     // data for submit
     console.log(imageList, addUpdateIndex);
     setImages(imageList);
+    let trainer_photo_line = []
+    imageList.map((item, idx) => {
+      trainer_photo_line.push({ photo: btoa(item) })
+    })
+    ControlValue("trainer_photo_line", trainer_photo_line);
   };
 
   const ChangeBase64 = (files) => {
@@ -31,7 +66,7 @@ const BecomeATrainer = () => {
     fileReader.onload = function (fileLoadedEvent) {
       base64File = fileLoadedEvent.target.result
       console.log('dsf', base64File)
-      setPdf({ ...pdf, [fileToLoad.name]: base64File })
+      setPdf({ [fileToLoad.name]: base64File })
     }
     fileReader.readAsDataURL(fileToLoad);
     // }
@@ -45,10 +80,10 @@ const BecomeATrainer = () => {
     let obj = [];
     for (const key in pdf) {
       console.log('key:=>', key)
+      setFormData({ ...formData, certificate: btoa(pdf[key]) })
       obj.push(
         <div className="col-md-12">
           <div className="pdf-tab d-flex justify-content-between align-items-center">
-
             <a download={`${key}`} href={pdf[key]}>
               <AiOutlineDownload size={20} fill="black" />
             </a>
@@ -61,11 +96,79 @@ const BecomeATrainer = () => {
         </div>
       )
     }
-    return obj
+    return obj[obj.length - 1]
   }, [pdf])
-
+  const ChangeRoute = async () => {
+    setapiCalling(true)
+    const NotHaveNull = Object.values(formData).every(x => x !== null)
+    if (NotHaveNull) {
+      const obj = {
+        trainer_name: data.user.name,
+        phone: data.user.login,
+        gmail: "dummy@gmail.com",
+        year_of_experience: formData.year_of_experience,
+        certificate: formData.certificate,
+        join_purpose: formData.join_purpose,
+        age: formData.age,
+        gender: formData.gender,
+        height_ft: formData.height_ft,
+        height_inch: formData.height_inch,
+        weight: formData.weight,
+        chest: formData.chest,
+        neck: formData.neck,
+        hip: formData.hip,
+        calf: formData.calf,
+        shoulders: formData.shoulders,
+        wrist: formData.wrist,
+        arms: formData.arms,
+        waist: formData.waist,
+        thigh: formData.thigh,
+        state: 'approve',
+        trainer_photo_line: formData.trainer_photo_line
+      }
+      const result = await Promise.all([
+        dispatch(trainerRequestUpdate(obj))
+      ])
+      if (result[0].payload.isFullFilled) {
+        navigate('/app/ump-9', { state: { from: 'becomeTrainer' } })
+      } else {
+        const Toast = Swal.mixin({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+          }
+        });
+        Toast.fire({
+          icon: "error",
+          title: "Something went wrong!"
+        });
+      }
+    } else {
+      const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.onmouseenter = Swal.stopTimer;
+          toast.onmouseleave = Swal.resumeTimer;
+        }
+      });
+      Toast.fire({
+        icon: "error",
+        title: "Please fill all fields!"
+      });
+    }
+    setapiCalling(false)
+  }
   return (
-    <StyledBecomeTrainer className="container-fluid">
+    <StyledBecomeTrainer className={`container-fluid ${apiCalling && 'opacity-7 pointer-none'}`}>
       <PageHeader />
       <div className="container-fluid">
         <div className="main-form-group">
@@ -78,12 +181,12 @@ const BecomeATrainer = () => {
                 <div className="col-md-5 border-color">
                   <div className="flex-input mt-4">
                     <TextCom color={'#D4AF37'}>Name :</TextCom>
-                    <TextCom color={'#D4AF37'}>Mg Mya</TextCom>
+                    <TextCom color={'#D4AF37'}>{data.user.name}</TextCom>
                   </div>
 
                   <div className="flex-input">
                     <TextCom color={'#D4AF37'}>Phone :</TextCom>
-                    <TextCom color={'#D4AF37'}>099732999993</TextCom>
+                    <TextCom color={'#D4AF37'}>{data.user.login}</TextCom>
                   </div>
 
                   <div className="flex-input">
@@ -94,9 +197,10 @@ const BecomeATrainer = () => {
                     <TextCom color={'#D4AF37'}>Year of experience :</TextCom>
                     <div className="input-style">
                       <input
-                        type="text"
+                        type="number"
                         id="yoe"
                         name="yoe"
+                        onChange={(e) => ControlValue("year_of_experience", e.target.value)}
                       />
                     </div>
                   </div>
@@ -146,7 +250,7 @@ const BecomeATrainer = () => {
                             imageList.map((image, index) => (
                               <section className='col-md-3 mb-3 img-style'>
                                 <div key={index} className="image-item">
-                                  <img src={image['data_url']} alt="" className="img-fluid" />
+                                  <img src={image['data_url']} alt="" width={50} height={50} className="img-fluid" />
                                   <div className="image-item__btn-wrapper">
                                     <ButtonCom icon={<MdCancel />} bgColor='transparent' className='cross-button' onClick={() => onImageRemove(index)} />
                                     {/* <button onClick={() => onImageUpdate(index)}>Update</button>
@@ -184,6 +288,8 @@ const BecomeATrainer = () => {
                         type="text"
                         id="yoe"
                         name="yoe"
+                        onChange={(e) => ControlValue("join_purpose", e.target.value)}
+
                       />
                     </div>
                   </div>
@@ -198,6 +304,7 @@ const BecomeATrainer = () => {
                           type="text"
                           id="yoe"
                           name="yoe"
+                          onChange={(e) => ControlValue("age", e.target.value)}
                         />
                       </div>
                     </div>
@@ -209,12 +316,16 @@ const BecomeATrainer = () => {
                           type="text"
                           id="yoe"
                           name="yoe"
+                          onChange={(e) => ControlValue("height_ft", e.target.value)}
+
                         />
                         <TextCom color={'#D4AF37'}>ft</TextCom>
                         <input
                           type="text"
                           id="yoe"
                           name="yoe"
+                          onChange={(e) => ControlValue("height_inch", e.target.value)}
+
                         />
                         <TextCom color={'#D4AF37'}>in</TextCom>
 
@@ -231,6 +342,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("weight", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>Lb</TextCom>
@@ -245,6 +358,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("neck", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -260,6 +375,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("calf", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -275,6 +392,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("wrist", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -289,6 +408,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("waist", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -307,6 +428,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("chest", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -322,6 +445,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("hip", e.target.value)}
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -337,6 +461,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("shoulders", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -352,6 +478,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("arms", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -367,6 +495,8 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                onChange={(e) => ControlValue("thigh", e.target.value)}
+
                               />
                             </div>
                             <TextCom color={'#D4AF37'}>in</TextCom>
@@ -380,7 +510,7 @@ const BecomeATrainer = () => {
 
 
                   <div className="d-flex justify-content-center align-items-center gap-3">
-                    <ButtonCom className='px-4 py-2' onClick={() => navigate('/app/ump-9', { state: { from: 'becomeTrainer' } })}>Submit</ButtonCom>
+                    <ButtonCom className='px-4 py-2' onClick={() => ChangeRoute()}>Submit</ButtonCom>
                     <ButtonCom className='px-4 py-2'>Cancel</ButtonCom>
                   </div>
                 </div>

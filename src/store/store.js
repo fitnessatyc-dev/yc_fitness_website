@@ -6,10 +6,11 @@ import storage from "redux-persist/lib/storage";
 import rocketSlice from "./rocket/rocketSlice";
 import authSlice from "./auth/authSlice";
 import otherSlice from "./other/otherSlice";
-
+import memberplanSlice from "./memberplan/memberplanSlice";
 const reducers = combineReducers({
   other:otherSlice,
   auth: authSlice,
+  memberPlan:memberplanSlice
 }) 
 
   const persistConfig = {

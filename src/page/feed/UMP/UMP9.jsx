@@ -1,39 +1,107 @@
-import { useState,useEffect } from "react";
-import { Link } from "react-router-dom"
+import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import PureModal from 'react-pure-modal';
 import ImageUploading from 'react-images-uploading';
 import 'react-pure-modal/dist/react-pure-modal.min.css';
 import { StyledUMP2 } from "../../../theme"
 import { MdCancel } from 'react-icons/md'
-import{RxCross2} from 'react-icons/rx'
+import { RxCross2 } from 'react-icons/rx'
 import { TextCom, PageHeader, ButtonCom, UMPTab, UmpNofillTab, MakeActive, CheckMediaWidth } from "../../../component"
 import EWallet from '../../../../assets/e-wallet.svg'
 import BankAccount from '../../../../assets/bank-account.svg'
-import Kbzpay from '../../../../assets/kbzpay.svg'
-import CBpay from '../../../../assets/cbpay.svg'
-import Wavepay from '../../../../assets/wavepay.svg'
-import Ayapay from '../../../../assets/ayapay.svg'
-import Kbzbank from '../../../../assets/kbzbank.svg'
-import Ayabank from '../../../../assets/ayabank.svg'
-
+import { useDispatch, useSelector } from "react-redux"
+import { BankInformationList, PostMemberPlan, memberPaymentCreate } from "../../../store"
+import Swal from "sweetalert2"
 
 const UMP9 = () => {
+  const { trainerRequestUpdate_data, PostMemberPlan_data } = useSelector((state) => state.memberPlan)
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const location = useLocation()
   const [modal, setModal] = useState(false);
   const [images, setImages] = useState([]);
+  const [BankInfo, setBankInfo] = useState([])
+  const [choseBankInfo, setChoseBankInfo] = useState();
+  const [formData, setFormData] = useState({
+    client_account_number: "",
+    client_account_holder: "",
+    client_phone: "",
+    amount: ""
+  })
+  const [modalInfo, setModalInfo] = useState()
+  const [apiCalling, setapiCalling] = useState(false)
 
-
-  const maxNumber = 10;
-
+  useEffect(() => {
+    const CallApi = async () => {
+      const result = await Promise.all([
+        dispatch(BankInformationList())
+      ])
+      setBankInfo(result[0].payload)
+      return
+    }
+    CallApi()
+  }, [])
+  const ControlValue = (name, value) => {
+    setFormData({ ...formData, [name]: value.length > 0 ? value : null })
+  }
+  // console.log('location', location)
+  const maxNumber = 2;
+  // console.log('memberPlanClientUpdate_data', memberPlanClientUpdate_data)
   const onChange = (imageList, addUpdateIndex) => {
     // data for submit
-    console.log(imageList, addUpdateIndex);
-    setImages(imageList);
+    // console.log(imageList, addUpdateIndex);
+    // clo
+    setImages([imageList[addUpdateIndex]]);
   };
-  const CheckImageWidth=()=>{
-    return CheckMediaWidth() ? '40':'70'
+  const CheckImageWidth = () => {
+    return CheckMediaWidth() ? '40' : '70'
+  }
+  const finalSubmit = async () => {
+    setapiCalling(true)
+    console.log('choseBankInfo', choseBankInfo)
+    let obj = {
+      bank_id: choseBankInfo.id,
+      bank_name: choseBankInfo.name,
+      client_account_number: formData.client_account_number,
+      client_account_holder: formData.client_account_holder,
+      client_phone: formData.client_phone,
+      request_type: 'plan',
+      member_plan_id: PostMemberPlan_data.member_plan_id,
+      amount: formData.amount,
+      photo: btoa(images[0])
+    }
+    if (location?.state?.from === "becomeTrainer") {
+      obj.trainer_request_id = trainerRequestUpdate_data.data.id
+    }
+    const result = await Promise.all([
+      dispatch(memberPaymentCreate(obj))
+    ])
+    setapiCalling(false)
+    if (result[0].payload.isFullFilled) {
+      Swal.fire({
+        title: "Successfully Sent to our admin",
+        text: "Thanks for upgrading plan",
+        icon: "success",
+        showCancelButton: false,
+        confirmButtonColor: "#3085d6",
+        // cancelButtonColor: "#d33",
+        confirmButtonText: "Ok"
+      }).then((result) => {
+        if (result.isConfirmed) {
+          navigate('/app')
+        }
+      });
+    } else {
+      Swal.fire({
+        title: "Request Fail",
+        text: "Please kindly contact our administrator",
+        icon: "error"
+      });
+    }
+    console.log('result', result)
   }
   return (
-    <StyledUMP2>
+    <StyledUMP2 className={`${apiCalling && 'opacity-7 pointer-none'}`}>
       <div className="mb-4">
         <PageHeader text={'Choose One of The Following'} />
       </div>
@@ -47,18 +115,19 @@ const UMP9 = () => {
             </div>
             <div className="container-fluid">
               <div className="row">
-                <div className="col-md-2"  onClick={() => setModal(true)}>
-                  <UmpNofillTab text={'KBZ pay'} image={Kbzpay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
-                </div>
-                <div className="col-md-2">
-                  <UmpNofillTab text={`CB pay`} image={CBpay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
-                </div>
-                <div className="col-md-2">
-                  <UmpNofillTab text={'Wave pay'} image={Wavepay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
-                </div>
-                <div className="col-md-2">
-                  <UmpNofillTab text={'AYA pay'} image={Ayapay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
-                </div>
+                {
+                  BankInfo.map((item, idx) => {
+                    if (item.payment_type === 'ewallet') {
+                      return (
+                        <div className="col-md-2" key={idx} onClick={() => [setModal(true), setModalInfo(item), setChoseBankInfo(item)]}>
+                          <UmpNofillTab text={item.name} image={item.image_url} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} style={{ aspectRatio: "5/4", objectFit: 'container' }} />
+                        </div>
+                      )
+                    }
+                  })
+                }
+
+
               </div>
             </div>
           </div>
@@ -69,34 +138,27 @@ const UMP9 = () => {
             </div>
             <div className="container-fluid">
               <div className="row">
-                <div className="col-md-2">
-                  <UmpNofillTab text={'KBZ Bank'} image={Kbzbank} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
-
-                </div>
-                <div className="col-md-2">
-                  <UmpNofillTab text={'CB Bank'} image={CBpay} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
-
-                </div>
-                <div className="col-md-2">
-                  <UmpNofillTab text={'AYA Bank'} image={Ayabank} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
-
-                </div>
+                {
+                  BankInfo.map((item, idx) => {
+                    if (item.payment_type !== 'ewallet') {
+                      return (
+                        <div className="col-md-2" key={idx} onClick={() => [setModal(true), setModalInfo(item), setChoseBankInfo(item)]}>
+                          <UmpNofillTab text={item.name} image={item.image_url} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
+                        </div>
+                      )
+                    }
+                  })
+                }
               </div>
             </div>
           </div>
         </div>
       </div>
-      {/* <div className="d-flex justify-content-center align-items-center gap-4">
-    <ButtonCom className='px-5 py-2'>Previous</ButtonCom>
-    <Link to={'/app/ump-9'}>
-    <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
-    </Link>
-    </div> */}
 
       <PureModal
         replace={true}
         isOpen={modal}
-        scrollable={true}
+        scrollable
         onClose={() => {
           setModal(false);
           return true;
@@ -106,130 +168,152 @@ const UMP9 = () => {
           <div className="d-flex justify-content-between align-items-center headerOfmodal">
             <TextCom>Send Payment Details</TextCom>
             <div className="cursor-pointer">
-            <RxCross2 size={20}  onClick={()=>setModal(false)} className=""/>
+              <RxCross2 size={20} onClick={() => setModal(false)} className="" />
             </div>
-            
+
           </div>
           <div className="px-4 py-4">
             <div className="d-flex justify-content-center align-items-center mb-3">
-              <img src={Kbzpay} width={50} height={50} className="img-fluid"/>
+              <img src={modalInfo?.image_url || ''} width={50} height={50} className="img-fluid" />
             </div>
-          <div className="d-flex mb-3 justify-content-between align-items-center">
-            <TextCom>Plan Name:</TextCom>
-            <TextCom>Diamond (1 month)</TextCom>
-          </div>
-          <div className="d-flex mb-3 justify-content-between align-items-center">
-            <TextCom>Cost :</TextCom>
-            <TextCom>40000 MMK</TextCom>
-          </div>
-          <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-            <TextCom>Kpay Phone Number :</TextCom>
-            <div className="input-style border-custom-dark">
-              <input
-                type="text"
-                id="yoe"
-                name="yoe"
-              />
+            <div className="d-flex mb-3 justify-content-between align-items-center">
+              <TextCom>Plan Name:</TextCom>
+              <TextCom>{PostMemberPlan_data?.planName} ({PostMemberPlan_data?.duration})</TextCom>
             </div>
-          </div>
-          <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-            <TextCom>Kpay Name :</TextCom>
-            <div className="input-style border-custom-dark">
-              <input
-                type="text"
-                id="yoe"
-                name="yoe"
-              />
+            <div className="d-flex mb-3 justify-content-between align-items-center">
+              <TextCom>Cost :</TextCom>
+              <TextCom>{PostMemberPlan_data?.cost} MMK</TextCom>
             </div>
-          </div>
-          <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-            <TextCom>Amount :</TextCom>
-            <div className="input-style border-custom-dark">
-              <input
-                type="text"
-                id="yoe"
-                name="yoe"
-              />
+            <div className="flex-input d-flex justify-content-between align-items-center mb-3">
+              <TextCom>Account Number :</TextCom>
+              <div className="input-style border-custom-dark">
+                <input
+                  type="text"
+                  id="yoe"
+                  name="yoe"
+                  onChange={(e) => ControlValue("client_account_number", e.target.value)}
+                />
+              </div>
             </div>
-          </div>
-          <div className="flex-input">
-                  <TextCom>Transaction Screen Shot:</TextCom>
+            <div className="flex-input d-flex justify-content-between align-items-center mb-3">
+              <TextCom>Account Holder Name:</TextCom>
+              <div className="input-style border-custom-dark">
+                <input
+                  type="text"
+                  id="yoe"
+                  name="yoe"
+                  onChange={(e) => ControlValue("client_account_holder", e.target.value)}
 
-                  <ImageUploading
-                    multiple
-                    value={images}
-                    onChange={onChange}
-                    maxNumber={maxNumber}
-                    dataURLKey="data_url"
-                  >
-                    {({
-                      onImageUpload,
-                      isDragging,
-                      dragProps,
-                    }) => (
-                      <div className="upload__image-wrapper">
-                        <ButtonCom
-                          style={isDragging ? { color: 'red' } : undefined}
-                          onClick={onImageUpload}
-                          {...dragProps}
-                          borderColor='black'
+                />
+              </div>
+            </div>
+            <div className="flex-input d-flex justify-content-between align-items-center mb-3">
+              <TextCom>Contact Number :</TextCom>
+              <div className="input-style border-custom-dark">
+                <input
+                  type="text"
+                  id="yoe"
+                  name="yoe"
+                  onChange={(e) => ControlValue("client_phone", e.target.value)}
 
-                        >
-                          Choose Images
-                        </ButtonCom>
-                      </div>
-                    )}
-                  </ImageUploading>
-                </div>
-                <ImageUploading
-                  multiple
-                  value={images}
-                  onChange={onChange}
-                  maxNumber={maxNumber}
-                  dataURLKey="data_url"
-                >
-                  {({
-                    imageList,
-                    onImageUpdate,
-                    onImageRemove,
-                  }) => (
-                    <div className="container">
-                      <div className="row">
-                        {
-                          imageList.map((image, index) => (
-                            <section className='col-md-2 mb-3 img-style'>
-                              <div key={index} className="image-item">
-                                <img src={image['data_url']} alt="" width={40} height={40} className="img-fluid" />
-                                <div className="image-item__btn-wrapper">
-                                  <ButtonCom icon={<MdCancel />} bgColor='transparent' className='cross-button' onClick={() => onImageRemove(index)} />
-                                  {/* <button onClick={() => onImageUpdate(index)}>Update</button>
+                />
+              </div>
+            </div>
+
+            <div className="flex-input d-flex justify-content-between align-items-center mb-3">
+              <TextCom>Amount :</TextCom>
+              <div className="input-style border-custom-dark">
+                <input
+                  type="text"
+                  id="yoe"
+                  name="yoe"
+                  onChange={(e) => ControlValue("amount", e.target.value)}
+
+                />
+              </div>
+            </div>
+            <div className="flex-input">
+              <TextCom>Transaction Screen Shot:</TextCom>
+
+              <ImageUploading
+                multiple
+                value={images}
+                onChange={onChange}
+                maxNumber={maxNumber}
+                dataURLKey="data_url"
+              >
+                {({
+                  onImageUpload,
+                  isDragging,
+                  dragProps,
+                }) => (
+                  <div className="upload__image-wrapper">
+                    <ButtonCom
+                      style={isDragging ? { color: 'red' } : undefined}
+                      onClick={onImageUpload}
+                      {...dragProps}
+                      borderColor='black'
+
+                    >
+                      Choose Images
+                    </ButtonCom>
+                  </div>
+                )}
+              </ImageUploading>
+            </div>
+            <ImageUploading
+              multiple
+              value={images}
+              onChange={onChange}
+              maxNumber={maxNumber}
+              dataURLKey="data_url"
+            >
+              {({
+                imageList,
+                onImageUpdate,
+                onImageRemove,
+              }) => (
+                <div className="container">
+                  <div className="row">
+                    {
+                      imageList.map((image, index) => (
+                        <section className='col-md-2 mb-3 img-style'>
+                          <div key={index} className="image-item">
+                            <img src={image['data_url']} alt="" width={40} height={40} className="img-fluid" />
+                            <div className="image-item__btn-wrapper">
+                              <ButtonCom icon={<MdCancel />} bgColor='transparent' className='cross-button' onClick={() => onImageRemove(index)} />
+                              {/* <button onClick={() => onImageUpdate(index)}>Update</button>
                           <button onClick={() => onImageRemove(index)}>Remove</button> */}
-                                </div>
-                              </div>
-                            </section>
-                          ))
-                        }
+                            </div>
+                          </div>
+                        </section>
+                      ))
+                    }
 
-                      </div>
-                    </div>
-                    // {/* </div> */}
-                  )}
-                </ImageUploading>
-          <div className="last-border">
-          <div className="d-flex mb-3 justify-content-between align-items-center">
-            <TextCom>Kpay Phone Number:</TextCom>
-            <TextCom>09123456789</TextCom>
-          </div>
-          <div className="d-flex mb-3 justify-content-between align-items-center">
-            <TextCom>Kpay Name :</TextCom>
-            <TextCom>YC Fitness</TextCom>
-          </div>
-          </div>
+                  </div>
+                </div>
+                // {/* </div> */}
+              )}
+            </ImageUploading>
+            <div className="last-border">
+              <div className="d-flex mb-3 justify-content-between align-items-center">
+                <TextCom>Our Account Number:</TextCom>
+                <TextCom>{modalInfo?.account_number}</TextCom>
+              </div>
+              <div className="d-flex mb-3 justify-content-between align-items-center">
+                <TextCom>Our Account Name :</TextCom>
+                <TextCom>{modalInfo?.account_holder}</TextCom>
+              </div>
+              <div className="d-flex mb-3 justify-content-between align-items-center">
+                <TextCom>Our Contact Number :</TextCom>
+                <TextCom>{modalInfo?.phone}</TextCom>
+              </div>
+            </div>
 
-          <div className="d-flex justify-content-center align-items-center gap-3">
-            <ButtonCom borderColor='black' className='px-4'>Submit</ButtonCom>
-            <ButtonCom borderColor='black' className='px-4' onClick={()=>setModal(false)}>Reset</ButtonCom>
-          </div>
+            <div className="d-flex justify-content-center align-items-center gap-3">
+              <ButtonCom borderColor='black' className='px-4' onClick={() => finalSubmit()}>Submit</ButtonCom>
+              <ButtonCom borderColor='black' className='px-4' onClick={() => setModal(false)}>Reset</ButtonCom>
+            </div>
           </div>
         </div>
 

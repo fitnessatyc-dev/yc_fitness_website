@@ -1,9 +1,59 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { PageHeader, TextCom, ButtonCom, CheckMediaWidth } from "../../../component"
 import { StyledUMP1 } from "../../../theme"
+import { useState } from "react"
+import Swal from "sweetalert2"
+import { useDispatch, useSelector } from "react-redux"
+import { PostMemberPlan } from "../../../store"
 
 const UMP1 = () => {
+  const {userLogin_data} = useSelector((state)=>state.auth)
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
+  const [data,setData]= useState({
+    height_ft : null,
+    height_in:null,
+    age:null,
+    gender:"male",
+    neck:null,
+    waist:null,
+    shoulders:null,
+    thigh:null,
+    calf:null,
+    arms:null,
+    chest:null,
+    wrist:null,
+    hip:null
+  })
 
+  const ControlValue = (name,value)=>{
+    
+    setData({...data,[name]: value.length>0?value:null})
+  }
+  console.log('data', data)
+  const ChangeRoute = ()=>{
+    const NotHaveNull = Object.values(data).every(x=> x!==null)
+  if(NotHaveNull){
+    dispatch(PostMemberPlan(data))
+    navigate('/app/ump-2')
+  }else{
+    const Toast = Swal.mixin({
+      toast: true,
+      position: "top-end",
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.onmouseenter = Swal.stopTimer;
+        toast.onmouseleave = Swal.resumeTimer;
+      }
+    });
+    Toast.fire({
+      icon: "error",
+      title: "Please Fill All Fields!"
+    });
+  }
+  }
   return (
     <StyledUMP1 className="container-fluid">
       <PageHeader />
@@ -22,12 +72,15 @@ const UMP1 = () => {
                     type="text"
                     id="yoe"
                     name="yoe"
+                    onChange={(e)=>ControlValue('height_ft',e.target.value)}
                   />
                   <TextCom color={'#D4AF37'}>ft</TextCom>
                   <input
                     type="text"
                     id="yoe"
                     name="yoe"
+                    onChange={(e)=>ControlValue('height_in',e.target.value)}
+
                   />
                   <TextCom color={'#D4AF37'}>in</TextCom>
                 </div>
@@ -39,12 +92,14 @@ const UMP1 = () => {
                     type="text"
                     id="yoe"
                     name="yoe"
+                    onChange={(e)=>ControlValue('age',e.target.value)}
+
                   />
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2 custom-select">
                 <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Gender :</TextCom>
-                <select name="gender" id="gender">
+                <select name="gender" id="gender" onChange={(e)=>ControlValue('gender',e.target.value)}>
                   <option value="male">Male</option>
                   <option value="female">Female</option>
                 </select>
@@ -58,6 +113,7 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('neck',e.target.value)}
                     />
                   </div>
                   <TextCom color={'#D4AF37'}  size={20} smallsize={16}>in</TextCom>
@@ -72,6 +128,8 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('waist',e.target.value)}
+                      
                     />
                   </div>
                   <TextCom color={'#D4AF37'}>in</TextCom>
@@ -86,6 +144,8 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('shoulders',e.target.value)}
+
                     />
                   </div>
                   <TextCom color={'#D4AF37'}>in</TextCom>
@@ -103,6 +163,8 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('thigh',e.target.value)}
+
                     />
                   </div>
                   <TextCom color={'#D4AF37'}>in</TextCom>
@@ -117,6 +179,8 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('calf',e.target.value)}
+
                     />
                   </div>
                   <TextCom color={'#D4AF37'}>in</TextCom>
@@ -131,6 +195,8 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('arms',e.target.value)}
+
                     />
                   </div>
                   <TextCom color={'#D4AF37'}>in</TextCom>
@@ -145,6 +211,8 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('chest',e.target.value)}
+
                     />
                   </div>
                   <TextCom color={'#D4AF37'}>in</TextCom>
@@ -159,6 +227,8 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('hip',e.target.value)}
+
                     />
                   </div>
                   <TextCom color={'#D4AF37'}>in</TextCom>
@@ -173,6 +243,8 @@ const UMP1 = () => {
                       type="text"
                       id="yoe"
                       name="yoe"
+                      onChange={(e)=>ControlValue('wrist',e.target.value)}
+
                     />
                   </div>
                   <TextCom color={'#D4AF37'}>in</TextCom>
@@ -183,9 +255,9 @@ const UMP1 = () => {
         </div>
       </div>
       <div className="d-flex justify-content-center align-items-center my-4">
-        <Link to={'/app/ump-2'}>
+        <div onClick={()=>ChangeRoute()}>
           <ButtonCom className='px-5 py-2'>&nbsp;&nbsp;Next&nbsp;&nbsp;</ButtonCom>
-        </Link>
+        </div>
       </div>
     </StyledUMP1>
   )
