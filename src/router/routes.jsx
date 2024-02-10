@@ -11,6 +11,7 @@ import Login from '../page/login';
 import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, Shop, ShopDetail, ShopItemDetail, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5, UMP6, UMP7, UMP8, UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
 import { ProfileRoot, MainProfile, ProfileFitness } from '../page/profile';
 import { PostDetail } from '../page/post';
+import ForgotPassword from '../page/forgotPassword';
 
 export const router = createBrowserRouter(createRoutesFromElements(
   <>
@@ -32,6 +33,10 @@ export const router = createBrowserRouter(createRoutesFromElements(
         <Route
           path="login"
           element={< Login />}
+        />
+        <Route
+          path="forgot-password"
+          element={< ForgotPassword />}
         />
         {/* <Route
         path="bank-info"
@@ -86,14 +91,14 @@ export const router = createBrowserRouter(createRoutesFromElements(
           errorElement={<ErrorPage />}
         />
         <Route
-          path="shop/:shopID"
+          path="shop/:partnerID/:shopID"
           element={<ShopDetail />}
           // loader={FeedRootloader}
           // action={rootAction}
           errorElement={<ErrorPage />}
         />
         <Route
-          path="shop/:shopID/shop-item-detail/:shopItemID"
+          path="shop/:partnerID/:shopID/shop-item-detail/:shopItemID"
           element={<ShopItemDetail />}
           // loader={FeedRootloader}
           // action={rootAction}

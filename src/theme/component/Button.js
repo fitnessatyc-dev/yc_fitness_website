@@ -4,9 +4,9 @@ export const StyledButtonCom = styled.button`
 border-radius : 4px;
 border :none;
 font-family:Inter;
-background-color: ${props =>props?.bgColor ? props?.bgColor : '#D4AF37'};
+background-color: ${props => props?.bgcolor ? props?.bgcolor : '#D4AF37'};
 /* border-radius: 50%; */
-border:${props =>props?.borderColor ? ` 1px solid ${props?.borderColor} `: null};
+border:${props => props?.bordercolor ? ` 1px solid ${props?.bordercolor} ` : null};
 &.circle{
   border-radius: 50%;
   width: 30px;

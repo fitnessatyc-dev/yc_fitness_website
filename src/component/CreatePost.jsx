@@ -18,12 +18,12 @@ const CreatePost = ({ modal, from, data, setModal }) => {
   const [uploadFile, setuploadFile] = useState([])
 
   const UploadFunc = async (toload, cb) => {
-    new Promise((resolve, reject) => {
+    await new Promise((resolve, reject) => {
       let fileReader = new FileReader()
       fileReader.readAsDataURL(toload);
       fileReader.onload = async function (fileLoadedEvent) {
         let base64File = fileLoadedEvent.target.result
-        cb({ [toload.name]: base64File })
+        await cb({ [toload.name]: base64File })
         // setuploadFile({ ...uploadFile, [toload.name]: base64File })
         console.log('object');
       }

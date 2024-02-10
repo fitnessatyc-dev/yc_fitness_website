@@ -9,9 +9,12 @@ import { ButtonCom } from "./ButtonCom";
 import { TextCom } from './TextCom'
 import ProfileImg from '../../assets/profileimg.svg'
 import Paint from '../../assets/paint.svg'
+import { AiFillGold } from "react-icons/ai";
 import { StyledLeftColumn } from "../theme";
+import { useSelector } from "react-redux";
 
 const LefColumn = () => {
+  const userData = useSelector((state) => state.auth.user_data);
   const [dimensions, setDimensions] = useState(0);
   useLayoutEffect(() => {
     function updateSize() {
@@ -21,6 +24,26 @@ const LefColumn = () => {
     updateSize();
     return () => window.removeEventListener("resize", updateSize);
   }, [])
+  const CheckRole = _ => {
+    const role = userData?.member_plan_id?.member_type;
+    console.log('role', role)
+    if (!role) return <></>;
+    if (role === 'Gold') {
+      return (
+        <>
+          <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+          <AiFillGold fill="#ffd500 " />
+        </>
+      )
+    } else if (role === 'Diamond') {
+      return (
+        <>
+          <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+          <GiCutDiamond fill="#ffd500 " />
+        </>
+      )
+    }
+  }
   return (
     <StyledLeftColumn>
       <div className="wrap-first-col h-100">
@@ -28,13 +51,12 @@ const LefColumn = () => {
           <section className="profile">
             <div className="d-flex justify-content-left align-items-center gap-3" style={{ paddingLeft: '11px' }}>
               <div className="rounded-circle overflow-hidden">
-                <img src={ProfileImg} alt="" width={75} height={75} />
+                <img src={userData?.image_1920} alt="" width={75} height={75} />
               </div>
               <div className="d-flex flex-column justify-content-left align-items-left">
-                <TextCom color={'#D4AF37'} size='22'>Mg Mya</TextCom>
+                <TextCom color={'#D4AF37'} size='22'>{userData?.name}</TextCom>
                 <div className="d-flex justify-content-left align-items-center gap-1">
-                  <TextCom color={'#D4AF37'} size='18'>Diamond</TextCom>
-                  <GiCutDiamond fill="#b9f2ff " />
+                  {CheckRole()}
                 </div>
               </div>
             </div>

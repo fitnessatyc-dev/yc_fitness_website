@@ -6,6 +6,7 @@ import { GiCutDiamond, GiWeightLiftingUp } from 'react-icons/gi'
 import { BiMessageRoundedError } from 'react-icons/bi'
 import { HiMiniUserGroup } from 'react-icons/hi2'
 import { RiLogoutCircleRLine } from 'react-icons/ri'
+import { AiFillGold } from "react-icons/ai";
 
 import { LefColumn, ButtonCom, CheckMediaWidth, TextCom } from "../../component";
 import { StyledFeedRoot } from "../../theme";
@@ -13,6 +14,7 @@ import MyanmarFlag from '../../../assets/myanmarflag.svg'
 import ProfileImg from '../../../assets/profileimg.svg'
 import Paint from '../../../assets/paint.svg'
 import bmiImage from '../../../assets/bmiImage.svg'
+import { useSelector } from "react-redux"
 
 
 
@@ -47,23 +49,19 @@ const HideRightSideURl = [
   '/app/shop'
 ]
 const FeedRoot = () => {
+  const userData = useSelector((state) => state.auth.user_data)
+  const userLoginData = useSelector((state) => state.auth.userLogin_data.data.user)
   const [dimensions, setDimensions] = useState(0);
   const [hideRightSide, setHideRightSide] = useState(false)
   const location = useLocation();
   useLayoutEffect(() => {
-    if (HideRightSideURl.includes(location.pathname)) {
-      setHideRightSide(true)
-    } else if (HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -1).join('/'))) {
-      setHideRightSide(true)
-    } else if (HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -3).join('/'))) {
+    if (HideRightSideURl.includes(location.pathname) || HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -1).join('/')) || HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -3).join('/')) || HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -2).join('/')) || HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -4).join('/'))) {
       setHideRightSide(true)
     }
     else {
       setHideRightSide(false)
     }
   }, [location])
-
-
   useLayoutEffect(() => {
     function updateSize() {
       setDimensions(window.innerHeight);
@@ -72,7 +70,26 @@ const FeedRoot = () => {
     updateSize();
     return () => window.removeEventListener("resize", updateSize);
   }, [])
-
+  const CheckRole = _ => {
+    const role = userData?.member_plan_id?.member_type;
+    console.log('role', role)
+    if (!role) return <></>;
+    if (role === 'Gold') {
+      return (
+        <>
+          <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+          <AiFillGold fill="#ffd500 " />
+        </>
+      )
+    } else if (role === 'Diamond') {
+      return (
+        <>
+          <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+          <GiCutDiamond fill="#ffd500 " />
+        </>
+      )
+    }
+  }
   return (
     <StyledFeedRoot>
       <div className={`navbar`}>
@@ -104,7 +121,6 @@ const FeedRoot = () => {
           <div className={`${CheckMediaWidth() ? 'col-md-3' : 'col-md-2'} position-relative`}>
             <LefColumn />
           </div>
-
           {
             !hideRightSide &&
             <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-7'} outlet`} style={{ height: `${Number(dimensions) - 70}px` }}>
@@ -132,13 +148,13 @@ const FeedRoot = () => {
                       </div>
                       <div className="col-md-6">
                         <div className="d-flex justify-content-left align-items-center gap-2 mb-2">
-                          <TextCom color={'#D4AF37'}>Diamond</TextCom>
-                          <GiCutDiamond fill="#b9f2ff" />
+                          {CheckRole()}
+
                           <AiOutlineQuestionCircle fill="#D4AF37" />
                         </div>
-                        <TextCom color={'#D4AF37'} className={'mb-2'}>27.11.2023</TextCom>
-                        <TextCom color={'#D4AF37'} className={'mb-2'}>Weight Loss</TextCom>
-                        <TextCom color={'#D4AF37'} className={'mb-2'}>Professional</TextCom>
+                        <TextCom color={'#D4AF37'} className={'mb-2'}>{userLoginData.member_info?.expired_date?.split(' ')[0]}</TextCom>
+                        <TextCom color={'#D4AF37'} className={'mb-2'}>{userLoginData.main_goal_body_type}</TextCom>
+                        <TextCom color={'#D4AF37'} className={'mb-2'}>{userLoginData.proficient_level}</TextCom>
 
                       </div>
                     </div>
@@ -153,34 +169,34 @@ const FeedRoot = () => {
                       <div className="mb-4">
                         <div className="d-flex justify-content-start align-items-center gap-4">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Age:</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>27</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.age}</TextCom>
                         </div>
                         <div className="d-flex justify-content-start align-items-center gap-4">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Height :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>5 ft 10 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.height_ft} ft {userData?.height_in} in</TextCom>
                         </div>
                       </div>
 
                       <div className="col-md-6 border-color">
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Weight :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>180lb</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.weight} lb</TextCom>
                         </div>
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Neck :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.neck} in</TextCom>
                         </div>
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Calf :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.calf} in</TextCom>
                         </div>
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Wrist :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.wrist} in</TextCom>
                         </div>
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Waist :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.waist} in</TextCom>
                         </div>
 
                       </div>
@@ -188,23 +204,23 @@ const FeedRoot = () => {
                       <div className="col-md-6">
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Chest :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.chest} in</TextCom>
                         </div>
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Hip :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.hip} in</TextCom>
                         </div>
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Shoulders :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.shoulders} in</TextCom>
                         </div>
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Arms :</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.arms} in</TextCom>
                         </div>
                         <div className="user-info">
                           <TextCom color={'#D4AF37'} className={'mb-1'}>Thigh</TextCom>
-                          <TextCom color={'#D4AF37'} className={'mb-1'}>1 in</TextCom>
+                          <TextCom color={'#D4AF37'} className={'mb-1'}>{userData?.thigh} in</TextCom>
                         </div>
                       </div>
                     </div>
@@ -225,10 +241,8 @@ const FeedRoot = () => {
               <div style={{ paddingRight: '10px', height: '100%' }}>
                 <Outlet />
               </div>
-
             </div>
           }
-
         </div>
       </div>
     </StyledFeedRoot>

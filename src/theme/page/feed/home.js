@@ -29,7 +29,7 @@ export const StyledMainHome = styled.div`
   margin-bottom: 10px;
 }
 .custom-borderbottom{
-  width: 100%;
+  width: 70%;
   border-bottom: 1px solid #D4AF37;
 }
 `

@@ -38,4 +38,66 @@ export const StyledShop = styled.div`
   color: black;
 }
 }
+
+.modalForm{
+    background-color: #D4AF37;
+    border-radius: 8px;
+    transition: all 0.5s ease;
+    min-width: 500px;
+    overflow-y: scroll;
+    height: fit-content;
+    padding: 20px;
+    &::-webkit-scrollbar {
+    display: none;
+}
+.input-style{
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center;
+    align-items: end;
+    gap: 10px;
+    width: 40%;
+    border-bottom: 1px solid #D4AF37;
+    &.border-custom-dark{
+      border:1px solid black;
+      border-radius: 5px;
+    }
+    /* margin-bottom: 30px;
+    padding-bottom:10px; */
+    input{
+      color: white;
+      border:0;
+      background-color: transparent;
+      width: 100%;
+      &:focus-visible{
+        outline: none !important;
+      }
+      &::placeholder{
+        color: #D4AF37 !important;
+        opacity: 1 !important;
+      }
+    }
+  }
+  .image-item{
+  background-color:  #D4AF37;
+  border: 1px solid black;
+  width: fit-content;
+  padding: 10px;
+  border-radius: 8px;
+  position: relative;
+  .cross-button{
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2;
+    border: none;
+  }
+}
+.img-style{
+  padding-inline:4px;
+}
+  }
+  .pure-modal-backdrop{
+    left:-16%;
+  }
 `

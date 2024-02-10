@@ -22,6 +22,7 @@ export const StyledShopDetail = styled.div`
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 12px;
+    height: 94%;
   }
 }
 .addFullStar {
@@ -30,6 +31,7 @@ export const StyledShopDetail = styled.div`
 .pure-modal-backdrop{
 left: -55px;
 }
+
 .modalForm{
     background-color: #D4AF37;
     border-radius: 8px;
@@ -76,6 +78,10 @@ left: -55px;
   padding: 10px;
   border-radius: 8px;
   position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   .cross-button{
     position: absolute;
     right: 0;

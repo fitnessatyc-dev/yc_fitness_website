@@ -32,7 +32,8 @@ import { StyledProfileFitness, StyledProfileHome } from '../../theme'
 import ProfileBg from '../../../assets/profilebg.svg'
 import ProfileImg from '../../../assets/profileimg.svg'
 import bmiImage from '../../../assets/bmiImage.svg'
-import { TextCom, ButtonCom, CheckMediaWidth } from '../../component'
+import { TextCom, ButtonCom, CheckMediaWidth, ProfileBlock } from '../../component'
+import { useSelector } from 'react-redux';
 
 const columns = [
   { id: 'no', label: 'No' },
@@ -92,6 +93,7 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 const ProfileFitness = () => {
+  const userLoginData = useSelector((state) => state.auth.userLogin_data.data.user)
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
   const [page, setPage] = useState(0);
@@ -126,62 +128,7 @@ const ProfileFitness = () => {
   ];
   return (
     <StyledProfileFitness>
-      <div className="banner">
-        <img src={ProfileBg} alt="" className='w-100' />
-      </div>
-      <div className="profile-info mb-2">
-        <div className="d-flex justify-content-start align-items-center gap-4 mb-3">
-          <div className="profile-img">
-            <img src={ProfileImg} alt="" width={100} height={100} />
-          </div>
-          <div>
-            <div className="d-flex justify-content-start align-items-center gap-1">
-              <TextCom color={'#D4AF37'} size={20} className={'fw-bold'}>Mg Mya</TextCom>
-              <GiCutDiamond fill="#b9f2ff " />
-              <HiPencil fill='#D4AF37' />
-            </div>
-            <div className="d-flex justify-content-start align-items-center gap-1 mb-3">
-              <TextCom color={'#D4AF37'} size='16'>Bio</TextCom>
-              <HiPencil fill='#D4AF37' />
-            </div>
-            <div className="d-flex justify-content-start align-items-center gap-1">
-              <ButtonCom className='px-3'>Edit Profile</ButtonCom>
-              <ButtonCom icon={<IoArrowRedoOutline size={23} />} />
-              <BsThreeDotsVertical fill='#D4AF37' size={25} />
-            </div>
-          </div>
-        </div>
-
-        <div className="d-flex justify-content-between align-items-center">
-          <div className='d-flex justify-content-left align-items-center gap-5'>
-            <div className="d-flex justify-content-left align-items-center flex-column">
-
-              <TextCom color={'#D4AF37'} size={23}>298 K</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Friend</TextCom>
-            </div>
-            <div className="d-flex justify-content-left align-items-center flex-column">
-              <TextCom color={'#D4AF37'} size={23}>100</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Posts</TextCom>
-            </div>
-            <div className="d-flex justify-content-left align-items-center flex-column">
-              <TextCom color={'#D4AF37'} size={23}>20</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Shop Posts</TextCom>
-            </div>
-          </div>
-          <div className='d-flex justify-content-center align-items-center gap-3'>
-            <Link to={'/profile/fitness'}>
-              <ButtonCom icon={<CgGym size={25} />} className='p-1'>Fitness</ButtonCom>
-            </Link>
-            <Link to={'/profile'}>
-              <ButtonCom icon={<BiWorld size={25} />} className='p-1'>Social</ButtonCom>
-            </Link>
-            <Link>
-              <ButtonCom icon={<IoCartOutline size={25} />} className='p-1'>&nbsp;&nbsp;Shop&nbsp;&nbsp;</ButtonCom>
-            </Link>
-          </div>
-        </div>
-      </div>
-
+      <ProfileBlock />
       <div className="container-fluid px-0">
         <div className="row">
           <div className="col-md-6">
@@ -286,7 +233,7 @@ const ProfileFitness = () => {
 
                           </div>
                           <div className="col-md-6">
-                            <div className="d-flex justify-content-left align-items-center gap-2 mb-2">
+                            <div className="d-flex justify-content-left align-items-center gap-2 mb-4">
                               <TextCom color={'#D4AF37'}>Diamond</TextCom>
                               <GiCutDiamond fill="#b9f2ff" />
                               <AiOutlineQuestionCircle fill="#D4AF37" />

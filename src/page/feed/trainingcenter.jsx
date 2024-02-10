@@ -27,11 +27,21 @@ const TrainingCenter = () => {
   const selector = useSelector((state) => state.auth)
 
   useEffect(() => {
-    console.log('selector :>> ', selector);
+    let aldyfetch = false;
     if (selector.userOtp_data) {
-      console.log('object :>> ', dispatch(GetUser(selector.userOtp_data.data.user.id)));
+      // console.log('object :>> ', dispatch(GetUser(selector.userOtp_data.data.user.id)));
     }
-    console.log('bankInfo', dispatch(bankInfoAPI()))
+    async function callBankInfo() {
+      await dispatch(bankInfoAPI());
+    }
+    if (!aldyfetch) {
+      callBankInfo()
+    }
+
+    return () => {
+      aldyfetch = true;
+    }
+    // console.log('bankInfo', )
   }, [])
 
 
@@ -61,8 +71,8 @@ const TrainingCenter = () => {
 
       <div className='container-fluid'>
         <div className="d-flex justify-content-between align-items-center">
-        <TextCom color={'#D4AF37'} size={24} className='mb-4'>Hire a Trainer</TextCom>
-        <BiRightArrowAlt fill="#D4AF37" size={40} className='mb-4' />
+          <TextCom color={'#D4AF37'} size={24} className='mb-4'>Hire a Trainer</TextCom>
+          <BiRightArrowAlt fill="#D4AF37" size={40} className='mb-4' />
         </div>
 
         <div className="hire-a-trainer mb-4">

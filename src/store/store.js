@@ -1,5 +1,5 @@
-import { configureStore,combineReducers } from "@reduxjs/toolkit";
-import { persistReducer,persistStore } from "redux-persist";
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import { persistReducer, persistStore } from "redux-persist";
 import thunk from "redux-thunk";
 import storage from "redux-persist/lib/storage";
 
@@ -7,18 +7,20 @@ import rocketSlice from "./rocket/rocketSlice";
 import authSlice from "./auth/authSlice";
 import otherSlice from "./other/otherSlice";
 import memberplanSlice from "./memberplan/memberplanSlice";
+import shopSlice from "./shop/shopSlice"
 const reducers = combineReducers({
-  other:otherSlice,
+  other: otherSlice,
   auth: authSlice,
-  memberPlan:memberplanSlice
-}) 
+  memberPlan: memberplanSlice,
+  shopSlice: shopSlice
+})
 
-  const persistConfig = {
-    key: 'root',
-    devTools: 'dev',
-    storage: storage,
+const persistConfig = {
+  key: 'root',
+  devTools: 'dev',
+  storage: storage,
 }
-const persistedReducer = persistReducer(persistConfig,reducers)
+const persistedReducer = persistReducer(persistConfig, reducers)
 
 const rootStore = configureStore({
   reducer: persistedReducer,

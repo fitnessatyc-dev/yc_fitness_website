@@ -52,7 +52,7 @@ const BecomeATrainer = () => {
     setImages(imageList);
     let trainer_photo_line = []
     imageList.map((item, idx) => {
-      trainer_photo_line.push({ photo: btoa(item) })
+      trainer_photo_line.push({ photo: item.split(',')[1] })
     })
     ControlValue("trainer_photo_line", trainer_photo_line);
   };
@@ -80,7 +80,7 @@ const BecomeATrainer = () => {
     let obj = [];
     for (const key in pdf) {
       console.log('key:=>', key)
-      setFormData({ ...formData, certificate: btoa(pdf[key]) })
+      setFormData({ ...formData, certificate: pdf[key].split(',')[1] })
       obj.push(
         <div className="col-md-12">
           <div className="pdf-tab d-flex justify-content-between align-items-center">

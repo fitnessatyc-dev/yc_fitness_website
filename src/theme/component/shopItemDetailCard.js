@@ -18,7 +18,21 @@ export const StyledShopItemDetailCard = styled.div`
 
   }
 }
+.text-area{
+  width:100%;
+  resize: none;
+  height: 40px;
+   padding: 3px;
+   border: 0;
+   color: white;
+  border-bottom: 1px solid #D4AF37;
+  border-radius: 5px;
+  background-color: black;
+  &:focus-visible{
+    outline: none;
+  }
 
+}
 .carousel .slide{
 
   .image-container{
@@ -82,4 +96,25 @@ export const StyledShopItemDetailCard = styled.div`
 
 }
 }
+.three-dot-hover{
+    position: relative;
+    .setting{
+      position: absolute;
+      left: -40px;
+      background-color: #D4AF37;
+      height: 0;
+      overflow: hidden;
+      padding: 0px;
+      border-radius: 8px;
+      transition: all 0.7s ease;
+    }
+    /* transition: all 0.7s ease; */
+
+    &:hover{
+      .setting{
+        height: 70px;
+        
+      }
+    }
+  }
 `

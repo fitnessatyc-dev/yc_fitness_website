@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Form, Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { Form, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { BsFillTelephoneFill, BsKeyFill } from 'react-icons/bs'
 import { TbLogin } from 'react-icons/tb'
@@ -7,21 +7,27 @@ import { MdCancel } from 'react-icons/md'
 
 import YCBanner from '../../assets/ycbanner.jpeg'
 import { StyledLogin } from '../theme';
-import { userLogin } from '../store';
+import { GetUser, userLogin } from '../store';
 import { TextCom, ButtonCom } from '../component';
 
 export default function Login() {
   const dispatch = useDispatch();
+  const location = useLocation();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     phone: "",
     password: ""
   })
-  const [apiCall,setapiCall] = useState(false)
+  const [apiCall, setapiCall] = useState(false)
   const [result, setResult] = useState({
     status: null, showHide: false, message: null
   })
 
+  useLayoutEffect(() => {
+    if (location?.state) {
+      setResult({ status: true, showHide: true, message: location?.state })
+    }
+  }, [location])
   const HandleInputChange = (e) => {
     const data = e.target
     setFormData({ ...formData, [data.name]: data.value })
@@ -32,11 +38,13 @@ export default function Login() {
     const res = await dispatch(userLogin(formData))
     console.log('res :>> ', res);
     setapiCall(false)
-    if(res.payload === undefined || !res.payload.isFullFilled){
+    if (res.payload === undefined || res.payload.success === false) {
       setResult({ status: false, showHide: true, message: 'Username or Password was wrong!' })
-    }else {
+    } else {
+      console.log('res.payload.data', res.payload.data)
+      await dispatch(GetUser(res.payload.data.user.id))
       setResult({ status: true, showHide: true, message: 'Login SuccessFull!' })
-      navigate('/app',{state:{message:`${formData.phone} Logged In`}})
+      navigate('/app', { state: { message: `${formData.phone} Logged In` } })
     }
     setTimeout(() => {
       setResult({ status: null, showHide: false, message: null })
@@ -79,6 +87,9 @@ export default function Login() {
                   onChange={(e) => HandleInputChange(e)}
                 />
               </div>
+              <Link to={'/forgot-password'} className="d-flex justify-content-start cursor-pointer mb-2">
+                <TextCom color='#D4AF37'> <u>Forgot Password ?</u> </TextCom>
+              </Link>
               <div className="d-flex justify-content-center align-items-center gap-3">
                 <ButtonCom icon={<TbLogin size={20} />} className={'p-1'} onClick={() => HandleLogin()}>Login</ButtonCom>
                 <div className="actionButton">

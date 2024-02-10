@@ -1,117 +1,18 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Gallery } from "react-grid-gallery";
-import { GiCutDiamond, GiWeightLiftingUp } from 'react-icons/gi'
-import { IoArrowRedoOutline } from "react-icons/io5";
-import { CgGym } from "react-icons/cg";
 import { BsFillPeopleFill } from "react-icons/bs";
 import { BiRightArrowAlt } from "react-icons/bi";
-import { BiWorld } from "react-icons/bi";
-import { IoCartOutline } from "react-icons/io5";
 import { FaThumbsUp } from "react-icons/fa6";
 import { MdBlock } from "react-icons/md";
-import { FiMessageCircle } from "react-icons/fi";
 import { IoMdPhotos } from "react-icons/io";
-import { BsThreeDotsVertical } from "react-icons/bs";
-import { RiShareForwardLine } from "react-icons/ri";
-import { HiPencil } from "react-icons/hi";
-import { FaRegEye } from "react-icons/fa";
 import { StyledProfileHome } from '../../theme'
-import ProfileBg from '../../../assets/profilebg.svg'
-import ProfileImg from '../../../assets/profileimg.svg'
 import SquareAungAung from '../../../assets/sqaungaung.svg'
-import Motorcycle from '../../../assets/motorcycle.svg'
-import paris from '../../../assets/paris.jpeg'
-import { CiHeart } from "react-icons/ci";
-import { TextCom, ButtonCom, VideoPlayer, Post } from '../../component'
-import Swal from 'sweetalert2';
+
+import { TextCom, ButtonCom, Post, ProfileBlock } from '../../component'
 
 const MainProfile = () => {
-  const [showMenu,setShowMenu] = useState(false)
-
-  const ShowPopup =()=>{
-    Swal.fire({
-      title: "Are you sure?",
-      text: "You won't be able to revert this!",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#3085d6",
-      cancelButtonColor: "#d33",
-      confirmButtonText: "Yes, delete it!"
-    }).then((result) => {
-      if (result.isConfirmed) {
-        Swal.fire({
-          title: "Deleted!",
-          text: "Your Account has been deleted.",
-          icon: "success"
-        });
-      }
-    });
-  }
   return (
     <StyledProfileHome>
-      <div className="banner">
-        <img src={ProfileBg} alt="" className='w-100' />
-      </div>
-      <div className="profile-info">
-        <div className="d-flex justify-content-start align-items-center gap-4 mb-3">
-          <div className="profile-img">
-            <img src={ProfileImg} alt="" width={100} height={100} />
-          </div>
-          <div>
-            <div className="d-flex justify-content-start align-items-center gap-1">
-              <TextCom color={'#D4AF37'} size={20} className={'fw-bold'}>Mg Mya</TextCom>
-              <GiCutDiamond fill="#b9f2ff " />
-              <HiPencil fill='#D4AF37' />
-            </div>
-            <div className="d-flex justify-content-start align-items-center gap-1 mb-3">
-              <TextCom color={'#D4AF37'} size='16'>Bio</TextCom>
-              <HiPencil fill='#D4AF37' />
-            </div>
-            <div className="d-flex justify-content-start align-items-center gap-1">
-              <ButtonCom className='px-3'>Edit Profile</ButtonCom>
-              <ButtonCom icon={<IoArrowRedoOutline size={23} />} />
-              <div className='parent-setting'>
-              <BsThreeDotsVertical fill='#D4AF37' size={25}/>
-              <div className='setting cursor-pointer'>
-              <TextCom size='16' className={'mx-4 my-1'} onClick={()=>ShowPopup() }>Delete</TextCom>
-
-              </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="d-flex justify-content-between align-items-center">
-          <div className='d-flex justify-content-left align-items-center gap-5'>
-            <div className="d-flex justify-content-left align-items-center flex-column">
-
-              <TextCom color={'#D4AF37'} size={23}>298 K</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Friend</TextCom>
-            </div>
-            <div className="d-flex justify-content-left align-items-center flex-column">
-              <TextCom color={'#D4AF37'} size={23}>100</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Posts</TextCom>
-            </div>
-            <div className="d-flex justify-content-left align-items-center flex-column">
-              <TextCom color={'#D4AF37'} size={23}>20</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Shop Posts</TextCom>
-            </div>
-          </div>
-          <div className='d-flex justify-content-center align-items-center gap-3'>
-            <Link to={'/profile/fitness'}>
-            <ButtonCom icon={<CgGym size={25} />}  className='p-1'>Fitness</ButtonCom>
-            </Link>
-            <Link to={'/profile'}>
-            <ButtonCom icon={<BiWorld size={25} />} className='p-1'>Social</ButtonCom>
-            </Link>
-            <Link>
-            <ButtonCom icon={<IoCartOutline size={25} />} className='p-1'>&nbsp;&nbsp;Shop&nbsp;&nbsp;</ButtonCom>
-            </Link>
-          </div>
-        </div>
-      </div>
-
+      <ProfileBlock />
       <div className="news-feed">
         <div className="d-flex justify-content-between align-items-center">
           <div className="d-flex justify-content-center gap-3 align-items-center mb-3">
@@ -144,14 +45,12 @@ const MainProfile = () => {
         <div className="post-and-activites">
           <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
 
-          <Post/>
-          <Post/>
-          <Post sharepost={true}/>
-          {/* <div className="post">
-        <VideoPlayer/>
-          </div> */}
+          <Post />
+          <Post />
+          <Post sharepost={true} />
         </div>
       </div>
+
     </StyledProfileHome>
   )
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from "react"
+import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom"
 import { CreatePost, Post, RightSideChatActivity } from "../../component";
 import { StyledMainHome } from "../../theme";
@@ -15,7 +16,9 @@ import { BiRightArrowAlt } from "react-icons/bi";
 import { PiPaintBrushDuotone } from "react-icons/pi";
 import { ImNewspaper } from "react-icons/im";
 import ProfileImg from '../../../assets/profileimg.svg'
+
 const FeedHome = () => {
+  const userData = useSelector((state) => state.auth.user_data);
   const [dimensions, setDimensions] = useState(0);
   const location = useLocation()
   const [popup, setpopup] = useState(false)
@@ -50,13 +53,15 @@ const FeedHome = () => {
         <div className="row">
           <div className="col-md-8 px-0">
             <div className="cursor-pointer d-flex justify-content-between align-items-center gap-2 addPost" onClick={() => setCreatePost(true)}>
-              <img src={ProfileImg} alt="" width={60} height={60} />
+              <div className="rounded-circle overflow-hidden" style={{ width: '75px' }}>
+                <img src={userData?.image_1920} alt="" width={75} height={75} />
+              </div>
               <div className="custom-borderbottom">
                 <TextCom color={'#D4AF37'} size={22} align={'center'} className='mb-1'> What's up today?</TextCom>
               </div>
               <LuImagePlus stroke="#D4AF37" size={35} />
             </div>
-            <div className="Post">
+            <div className="Post" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 140 : 170}`}px` }}>
               {
                 popup &&
                 <div className="alert alert-warning alert-dismissible fade show" role="alert">
