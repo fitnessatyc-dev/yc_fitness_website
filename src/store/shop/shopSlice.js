@@ -48,7 +48,12 @@ export const reactedList = createAsyncThunk('shopSlice/reactedList', async (data
 })
 
 export const mainCommentCreate = createAsyncThunk('shopSlice/mainCommentCreate', async (data) => {
-  return await sendAPI('mainCommentCreate', 'POST', data).then((res) => {
+  return await sendAPI('commentCreate', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+export const subCommentCreate = createAsyncThunk('shopSlice/subCommentCreate', async (data) => {
+  return await sendAPI('commentCreate', 'POST', data).then((res) => {
     return res.result
   })
 })
@@ -75,7 +80,7 @@ export const deleteShop = createAsyncThunk('shopSlice/deleteShop', async (data) 
   })
 })
 export const createPost = createAsyncThunk('shopSlice/createShop', async (data) => {
-  return await sendAPI('createPostAPI', 'POST', data).then((res) => {
+  return await sendAPI('createShopPostAPI', 'POST', data).then((res) => {
     return res.result
   })
 })
@@ -88,6 +93,17 @@ export const deletePost = createAsyncThunk('shopSlice/deletePost', async (data) 
 export const editPost = createAsyncThunk('shopSlice/editPost', async (data) => {
   const { shopID, ...props } = data
   return await sendAPI('editPostAPI', 'POST', props, `/${shopID}/update`).then((res) => {
+    return res.result
+  })
+})
+export const deleteShopComment = createAsyncThunk('shopSlice/deleteShopComment', async (data) => {
+  return await sendAPI('deleteUpdateShopComment', 'POST', null, `/${data}/delete`).then((res) => {
+    return res.result
+  })
+})
+export const updateShopComment = createAsyncThunk('shopSlice/updateShopComment', async (data) => {
+  const { shopPostID, ...props } = data
+  return await sendAPI('deleteUpdateShopComment', 'POST', props, `/${shopPostID}/update`).then((res) => {
     return res.result
   })
 })

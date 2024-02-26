@@ -45,9 +45,9 @@ const MainProfile = () => {
         <div className="post-and-activites">
           <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
 
+          {/* <Post />
           <Post />
-          <Post />
-          <Post sharepost={true} />
+          <Post sharepost={true} /> */}
         </div>
       </div>
 

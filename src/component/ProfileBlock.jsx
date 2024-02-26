@@ -183,7 +183,7 @@ const ProfileBlock = () => {
       <div className="profile-info">
         <div className="d-flex justify-content-start align-items-center gap-4 mb-3">
           <div className="profile-img cursor-pointer">
-            <img src={ProfileImg} alt="" width={100} height={100} />
+            <img src={userData?.image_1920} alt="" width={100} height={100} />
             <div className="overlay-profileimg">
               <InputFiles tabindex='1' accept='.jpg,.jpeg,.png' style={{ width: '100%', height: '100%' }} onChange={files => [ChangeBase64(files, 'cover_photo'), console.log('fueils', files)]}>
                 <div className="content d-flex justify-content-center align-items-center h-100">

@@ -68,7 +68,7 @@ const UMP9 = () => {
       request_type: 'plan',
       member_plan_id: PostMemberPlan_data.member_plan_id,
       amount: formData.amount,
-      photo: images[0].split(',')[1]
+      photo: images[0]?.data_url?.split(',')[1]
     }
     if (location?.state?.from === "becomeTrainer") {
       obj.trainer_request_id = trainerRequestUpdate_data.data.id

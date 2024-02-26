@@ -120,10 +120,10 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
             <FiMessageCircle size={25} />
             <TextCom>{comment_count}</TextCom>
           </Link>
-          <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1">
+          {/* <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1">
             <RiShareForwardLine size={25} onClick={() => setShareData({ from: 'sharePost', data: SharedPeople, show: true })} />
             <TextCom onClick={() => setModalData({ from: 'shared', data: SharedPeople, show: true })}>{share_count}</TextCom>
-          </div>
+          </div> */}
         </div>
         <div className="cursor-pointer three-dot-hover">
           <BsThreeDotsVertical size={25} />
@@ -275,31 +275,7 @@ const ShopItemDetailCard = ({ data }) => {
     const result = await dispatch(commentList(obj))
     let resultObj = []
     const data = result.payload?.data?.results;
-    if (data) {
-      for (let val of data) {
-        let value = {
-          id: val.id,
-          image: val.partner_id.image_1920,
-          name: val.partner_id.name,
-          comment: val.name
-        }
-        if (val.child_comment_line.length > 0) {
-          let childObj = [];
-          for (let child of val.child_comment_line) {
-            let childarr = {
-              child_comment_id: child.id,
-              image: child.partner_id.image_1920,
-              name: child.partner_id.name,
-              comment: child.name
-            }
-            childObj.push(childarr);
-          }
-          value.childObj = childObj
-        }
-        resultObj.push(value)
-      }
-    }
-    setListComment(resultObj)
+    setListComment(data)
     console.log('commentList', resultObj)
   }
   useEffect(() => {
@@ -334,6 +310,8 @@ const ShopItemDetailCard = ({ data }) => {
       shop_post_id: data.id
     }
     const result = await dispatch(mainCommentCreate(obj));
+    setmainComment('');
+    CallListComment()
   }
 
 
@@ -374,13 +352,13 @@ const ShopItemDetailCard = ({ data }) => {
               </Carousel>
             </div>
             <PostAction react_count={data.react_count} comment_count={data.comment_count} share_count={data.share_count} shop_post_id={data.id} />
-            <div className="add-comment mt-3 mx-3">
+            <div className="add-comment mt-3 mx-3 mb-3">
               <div className="d-flex justify-content-between align-items-center gap-2">
-                <textarea placeholder="Add a comment..." className="text-area" onChange={(e) => setmainComment(e.target.value)} />
-                <IoIosSend fill="#D4AF37" size={30} onClick={() => sendMainComment()} />
+                <textarea placeholder="Add a comment..." className="text-area" value={mainCommet} onChange={(e) => setmainComment(e.target.value)} />
+                <IoIosSend fill="#D4AF37" size={30} onClick={() => sendMainComment()} className='cursor-pointer' />
               </div>
 
-              <CommentSection listComment={listComment} />
+              <CommentSection listComment={listComment} callList={CallListComment} />
             </div>
           </div>
         </div>

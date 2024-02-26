@@ -12,17 +12,20 @@ import { FaRegSave } from "react-icons/fa";
 import { StyledAddFood } from "../../theme"
 import { PageHeader, TextCom, ButtonCom, FoodBox } from "../../component"
 import TrackFood from '../../../assets/trackfood.svg'
-import { useEffect, useLayoutEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react"
+import { useDispatch, useSelector } from 'react-redux';
+import { getDailyMealInfo, getMealInformation, setCreatePersonalMeal } from '../../store';
+import { cutString, formatDate } from '../../utils';
 
 const columns = [
   { id: 'no', label: 'No' },
   { id: 'name', label: 'Name', minWidth: 170 },
   { id: 'cal', label: 'Cals' },
   { id: 'carb', label: 'Carbs' },
-  { id: 'protein', label: 'Protiens' },
+  { id: 'protein', label: 'Proteins' },
   { id: 'fat', label: 'Fats' },
   { id: 'serving', label: 'Serving' },
-  {id:'func',lable:""}
+  { id: 'func', lable: "" }
   // {
   //   id: 'population',
   //   label: 'Population',
@@ -31,14 +34,14 @@ const columns = [
   //   format: (value) => value.toLocaleString('en-US'),
   // }
 ];
-const StyledTableContainer = styled(TableContainer)(({theme})=>({
-  maxHeight: 200,
-  border:'1px solid',
-  borderRadius:'6px', 
-  borderColor:'#D4AF37',
+const StyledTableContainer = styled(TableContainer)(({ theme }) => ({
+  maxHeight: 400,
+  border: '1px solid',
+  borderRadius: '6px',
+  borderColor: '#D4AF37',
   '&::-webkit-scrollbar': {
     display: 'none'
-}
+  }
 }))
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -53,18 +56,18 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
 const StyledTableRow = styled(TableRow)(({ theme }) => ({
   '&:nth-of-type(odd)': {
     backgroundColor: '#D4AF37',
-    '&:hover':{
-      backgroundColor:'#D4AF37 !important',
+    '&:hover': {
+      backgroundColor: '#D4AF37 !important',
     },
   },
-  '&:hover':{
-    backgroundColor:'inherit !important',
+  '&:hover': {
+    backgroundColor: 'inherit !important',
   },
   '&:nth-of-type(even)': {
     backgroundColor: '#BA9930',
-    '&:hover':{
-    backgroundColor:'#BA9930 !important',
-  },
+    '&:hover': {
+      backgroundColor: '#BA9930 !important',
+    },
   },
   // hide last border
   '&:last-child td, &:last-child th': {
@@ -73,33 +76,76 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 const Addfood = () => {
-  const [ismounted, setisMount] = useState(false)
+  const userData = useSelector((state) => state.auth.user_data);
+  const dispatch = useDispatch()
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [getAllData, setAllData] = useState([])
+  const [chooseData, setChooseData] = useState([])
+  const [dailyEaten, setDailyEaten] = useState([])
+  const [finalCalories, setCaloreis] = useState(0);
+  const [finalCarb, setCarb] = useState(0);
+  const [finalProtein, setProtein] = useState(0);
+  const [finalFat, setFat] = useState(0);
+
+  const CallApi = async () => {
+    const result = await dispatch(getMealInformation());
+    const resDailyEaten = await dispatch(getDailyMealInfo(formatDate()))
+
+    setDailyEaten(resDailyEaten.payload.data.results)
+    console.log(result, 'res');
+    setAllData(result.payload.data.results)
+  }
+
+  useLayoutEffect(() => {
+    let cal = 0;
+    let carb = 0;
+    let protein = 0;
+    let fat = 0;
+
+    dailyEaten.map((item, idx) => {
+      cal += item.count * item.meal_id.cal;
+      carb += item.count * item.meal_id.carb;
+      protein += item.count * item.meal_id.protein;
+      fat += item.count * item.meal_id.fat;
+    })
+    console.log('dail', protein)
+    chooseData.map((item, idx) => {
+      cal += item.quantity * item.cal;
+      carb += item.quantity * item.carb;
+      protein += item.quantity * item.protein;
+      fat += item.quantity * item.fat;
+    })
+    setCaloreis(cal)
+    setCarb(carb)
+    setProtein(protein)
+    setFat(fat)
+  }, [dailyEaten, chooseData])
   useEffect(() => {
+    CallApi()
     const HeightCal = () => {
       const trackfoodHeight = document.querySelector('.trackfood')
       const LogEverything = document.querySelector('.log-everything')
       const TheList = document.querySelector('.the-list')
       const Maintable = document.querySelector('.main-table')
       const AddFoodPage = document.querySelector('.AddFoodPage')
-      LogEverything.style.height = trackfoodHeight.clientHeight + 'px'
-      TheList.style.height = trackfoodHeight.clientHeight - 90 + 'px'
-      if( AddFoodPage.clientHeight >700){
-        Maintable.style.height = AddFoodPage.clientHeight - trackfoodHeight.clientHeight +'px'
-      }else{
-        Maintable.style.height = 'auto'
+      if (trackfoodHeight) {
+        LogEverything.style.height = trackfoodHeight?.clientHeight + 'px'
+        TheList.style.height = trackfoodHeight?.clientHeight - 90 + 'px'
+        if (AddFoodPage.clientHeight > 700) {
+          Maintable.style.height = AddFoodPage.clientHeight - trackfoodHeight?.clientHeight + 'px'
+        } else {
+          Maintable.style.height = 'auto'
 
+        }
       }
-
       console.log('done')
-      // setisMount((prev) => !prev)
     }
     const RunCode = setInterval(HeightCal, 300)
     window.addEventListener('load', HeightCal())
-    setTimeout(()=>{
+    setTimeout(() => {
       clearInterval(RunCode)
-    },1000)
+    }, 1000)
     return () => {
       // clearInterval(RunCode)
       window.removeEventListener('load', HeightCal())
@@ -107,58 +153,31 @@ const Addfood = () => {
     }
 
   }, [])
-  const CheckHeight = useMemo(() => {
-    console.log('chekHeight');
-    window.addEventListener('resize', () => {
-      const trackfoodHeight = document.querySelector('.trackfood')
-      const LogEverything = document.querySelector('.log-everything')
-      const TheList = document.querySelector('.the-list')
-      const Maintable = document.querySelector('.main-table')
-      const AddFoodPage = document.querySelector('.AddFoodPage')
-      LogEverything.style.height = trackfoodHeight.clientHeight + 'px'
-      TheList.style.height = trackfoodHeight.clientHeight - 90 + 'px'
-      if( AddFoodPage.clientHeight >800){
-        Maintable.style.height = AddFoodPage.clientHeight - trackfoodHeight.clientHeight +'px'
-      }else{
-        Maintable.style.height = 'auto'
 
-      }
-    })
-  }, [ismounted])
+  const quantityButton = (val, index) => {
+    let qty = chooseData[index].quantity;
+    const addFunc = (from) => {
 
-  function createData(no,name, cal, carb, protein,fat,serving,func) {
-    return { no,name, cal, carb, protein,fat,serving,func };
-  }
-  const quantityButton = ()=>{
-    return(
+      const calculate = from === 'plus' ? chooseData[index].quantity + 1 : chooseData[index].quantity - 1;
+      chooseData[index].quantity = calculate >= 1 ? calculate : 1;
+      qty = chooseData[index].quantity
+      setChooseData([...chooseData])
+    }
+    return (
       <div className='d-flex quantityButton justify-content-center align-items-center gap-2'>
-        <ButtonCom bgColor='transparent' className='bd-r'> - </ButtonCom>
-        <TextCom>2</TextCom>
-        <ButtonCom bgColor='transparent' className='bd-l'> + </ButtonCom>
+        <ButtonCom bgColor='transparent' className='bd-r' onClick={() => addFunc('minus')}> - </ButtonCom>
+        <TextCom>{qty}</TextCom>
+        <ButtonCom bgColor='transparent' className='bd-l' onClick={() => addFunc('plus')}> + </ButtonCom>
       </div>
     )
   }
-  const deleteButton = ()=>{
-    return(
-      <ButtonCom bgColor='transparent' className='bd-r deleteButton'> Delete </ButtonCom>
-      
-    )
+  const deleteButton = (index, row) => {
+    const data = chooseData.filter((item, i) => i !== index);
+
+    setAllData([...getAllData, row])
+    setChooseData([...data])
+
   }
-  const rows = [
-    createData(1,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(2,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(3,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(1,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(2,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(3,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(1,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(2,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(3,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(1,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(2,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    createData(3,'A bowl of Rice', '300', '200', '80','40',quantityButton(),deleteButton()),
-    
-  ];
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
@@ -167,6 +186,36 @@ const Addfood = () => {
     setRowsPerPage(+event.target.value);
     setPage(0);
   };
+  const chooseDatafunc = (item, index) => {
+    let obj = [];
+    getAllData.map((ext) => {
+      if (ext.id !== item.id) {
+        obj.push(ext);
+      }
+    })
+    const newData = { ...item, quantity: 1 }
+    setAllData(obj);
+    setChooseData([...chooseData, newData])
+    // console.log(chooseData, 'chooseData');
+  }
+
+  const FoodSave = async () => {
+    console.log(chooseData, 'chooseData');
+    let meal_info_line = []
+
+    chooseData.map((item) => {
+      meal_info_line.push({
+        meal_id: item.id,
+        count: item.quantity
+      })
+    })
+    let obj = { partner_id: userData.partner_id, meal_info_line }
+
+    const res = await dispatch(setCreatePersonalMeal(obj))
+    CallApi()
+    setChooseData([])
+  }
+
   return (
     <StyledAddFood className="container-fluid AddFoodPage">
       <div className="row">
@@ -176,7 +225,7 @@ const Addfood = () => {
             <div className="d-flex justify-content-center align-items-center w-100 my-5 position-relative">
               <img src={TrackFood} alt="" className="img-fluid" />
               <div className="d-flex justify-content-center align-items-center flex-column gap-2 main-calc-calories">
-                <TextCom color={'#D4AF37'} size={24}>1000</TextCom>
+                <TextCom color={'#D4AF37'} size={24}>{finalCalories}</TextCom>
                 <TextCom color={'#D4AF37'} size={18}>of 2500 calories</TextCom>
               </div>
             </div>
@@ -188,21 +237,21 @@ const Addfood = () => {
                   <div className="baseline">
                     <div className="animation-line"></div>
                   </div>
-                  <TextCom color={'#D4AF37'}>525g</TextCom>
+                  <TextCom color={'#D4AF37'}>{finalCarb} g</TextCom>
                 </div>
                 <div className="d-flex justify-content-center align-items-center flex-column protein">
                   <TextCom color={'#D4AF37'} size={20}>Protein</TextCom>
                   <div className="baseline">
                     <div className="animation-line"></div>
                   </div>
-                  <TextCom color={'#D4AF37'}>25g</TextCom>
+                  <TextCom color={'#D4AF37'}>{finalProtein}g</TextCom>
                 </div>
                 <div className="d-flex justify-content-center align-items-center flex-column fats">
                   <TextCom color={'#D4AF37'} size={20}>Fats</TextCom>
                   <div className="baseline">
                     <div className="animation-line"></div>
                   </div>
-                  <TextCom color={'#D4AF37'}>300g</TextCom>
+                  <TextCom color={'#D4AF37'}>{finalFat}g</TextCom>
                 </div>
               </div>
             </div>
@@ -222,55 +271,112 @@ const Addfood = () => {
                 />
                 <ButtonCom icon={<AiOutlineSearch fill="" size={30} />} className={'transparent'} />
               </div>
-              <FoodBox />
-              <FoodBox />
-              <FoodBox />
-              <FoodBox />
+              {
+                getAllData.map((item, index) => (
+                  <FoodBox item={item} itx={index} submitBtn={chooseDatafunc} key={index} />
+                ))
+              }
             </div>
           </div>
         </div>
       </div>
       <div className="row">
-      <div className="main-table mt-2">
-            <Paper sx={{ width: '100%', overflow: 'hidden'}}>
-              <StyledTableContainer>
-                <Table stickyHeader aria-label="sticky table">
-                  <TableHead>
-                    <StyledTableRow>
-                      {columns.map((column) => (
-                        <StyledTableCell
-                          key={column.id}
-                          align={column.align}
-                          style={{ minWidth: column.minWidth }}
-                        >
-                          {column.label}
+        <div className="main-table mt-2">
+          <Paper sx={{ width: '100%', overflow: 'hidden' }}>
+            <StyledTableContainer>
+              <Table stickyHeader aria-label="sticky table">
+                <TableHead>
+                  <StyledTableRow>
+                    {columns.map((column) => (
+                      <StyledTableCell
+                        key={column.id}
+                        align={column.align}
+                        style={{ minWidth: column.minWidth }}
+                      >
+                        {column.label}
+                      </StyledTableCell>
+                    ))}
+                  </StyledTableRow>
+                </TableHead>
+                <TableBody>
+                  {
+                    dailyEaten.length > 0 && dailyEaten.map((day, index) => (
+                      <StyledTableRow hover role="checkbox" tabIndex={-1} key={index}>
+                        {/* {columns.map((column) => {
+                        const value = row[column.id];
+                        return ( */}
+                        <StyledTableCell>
+                          {index + 1}
                         </StyledTableCell>
-                      ))}
-                    </StyledTableRow>
-                  </TableHead>
-                  <TableBody>
-                    {rows
-                      .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                      .map((row) => {
-                        return (
-                          <StyledTableRow hover role="checkbox" tabIndex={-1} key={row.code}>
-                            {columns.map((column) => {
-                              const value = row[column.id];
-                              return (
-                                <StyledTableCell key={column.id} align={column.align}>
-                                  {column.format && typeof value === 'number'
-                                    ? column.format(value)
-                                    : value}
-                                </StyledTableCell>
-                              );
-                            })}
-                          </StyledTableRow>
-                        );
-                      })}
-                  </TableBody>
-                </Table>
-              </StyledTableContainer>
-              {/* <TablePagination
+                        <StyledTableCell>
+                          {day.meal_id.name}
+                        </StyledTableCell>
+                        <StyledTableCell>
+                          {cutString(day.meal_id.cal * day.count ?? 1, 4)}
+                        </StyledTableCell>
+                        <StyledTableCell>
+                          {cutString(day.meal_id.carb * day.count ?? 1, 4)}
+                        </StyledTableCell>
+                        <StyledTableCell>
+                          {cutString(day.meal_id.protein * day.count ?? 1, 4)}
+                        </StyledTableCell>
+                        <StyledTableCell>
+                          {cutString(day.meal_id.fat * day.count ?? 1, 4)}
+                        </StyledTableCell>
+                        <StyledTableCell>
+                          {day.count}
+                          {/* {quantityButton(row.quantity ?? 1, index)} */}
+                        </StyledTableCell>
+                        <StyledTableCell>
+                          Eated
+                          {/* <ButtonCom bgColor='transparent' className='bd-r deleteButton' onClick={() => deleteButton(index, row)}> Delete </ButtonCom> */}
+                        </StyledTableCell>
+                        {/* );
+                      })} */}
+                      </StyledTableRow>
+                    ))
+                  }
+                  {chooseData.length > 0 && chooseData
+                    .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+                    .map((row, index) => {
+                      return (
+                        <StyledTableRow hover role="checkbox" tabIndex={-1} key={row.code}>
+                          {/* {columns.map((column) => {
+                            const value = row[column.id];
+                            return ( */}
+                          <StyledTableCell>
+                            {index + 1}
+                          </StyledTableCell>
+                          <StyledTableCell>
+                            {row.name}
+                          </StyledTableCell>
+                          <StyledTableCell>
+                            {cutString(row.cal * row.quantity ?? 1, 4)}
+                          </StyledTableCell>
+                          <StyledTableCell>
+                            {cutString(row.carb * row.quantity ?? 1, 4)}
+                          </StyledTableCell>
+                          <StyledTableCell>
+                            {cutString(row.protein * row.quantity ?? 1, 4)}
+                          </StyledTableCell>
+                          <StyledTableCell>
+                            {cutString(row.fat * row.quantity ?? 1, 4)}
+                          </StyledTableCell>
+                          <StyledTableCell>
+                            {quantityButton(row.quantity ?? 1, index)}
+                          </StyledTableCell>
+                          <StyledTableCell>
+                            <ButtonCom bgColor='transparent' className='bd-r deleteButton' onClick={() => deleteButton(index, row)}> Delete </ButtonCom>
+                          </StyledTableCell>
+                          {/* );
+                          })} */}
+                        </StyledTableRow>
+                      );
+                    })}
+                </TableBody>
+              </Table>
+            </StyledTableContainer>
+            {/* <TablePagination
                 rowsPerPageOptions={[5,10, 25, 100]}
                 component="div"
                 count={rows.length}
@@ -279,14 +385,14 @@ const Addfood = () => {
                 onPageChange={handleChangePage}
                 onRowsPerPageChange={handleChangeRowsPerPage}
               /> */}
-            </Paper>
-            <div className="d-flex justify-content-end align-items-center">
-            <ButtonCom className='saveButton'>
-            <FaRegSave />
-            <TextCom>Save</TextCom>
+          </Paper>
+          <div className="d-flex justify-content-end align-items-center">
+            <ButtonCom className='saveButton' onClick={() => FoodSave()}>
+              <FaRegSave />
+              <TextCom >Save</TextCom>
             </ButtonCom>
-            </div>
           </div>
+        </div>
       </div>
     </StyledAddFood>
   )

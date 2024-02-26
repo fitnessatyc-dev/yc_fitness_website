@@ -13,9 +13,19 @@ import { RxCross2 } from "react-icons/rx";
 import { CheckMediaWidth } from './CheckMediaWidth';
 import ProfileImg from '../../assets/profileimg.svg'
 import { GiCutDiamond } from 'react-icons/gi'
+import { useDispatch, useSelector } from "react-redux";
+import { sendCreatePost } from "../store/social/socialSlice";
 
-const CreatePost = ({ modal, from, data, setModal }) => {
+const CreatePost = ({ modal, from, data, setModal, setSendCreated }) => {
+  const dispatch = useDispatch()
+  const userData = useSelector((state) => state.auth.user_data);
   const [uploadFile, setuploadFile] = useState([])
+  const [newPostData, setNewPostData] = useState({
+    caption: '',
+    post_category: 'home',
+    view_type: 'public',
+    media_line: []
+  })
 
   const UploadFunc = async (toload, cb) => {
     await new Promise((resolve, reject) => {
@@ -24,18 +34,33 @@ const CreatePost = ({ modal, from, data, setModal }) => {
       fileReader.onload = async function (fileLoadedEvent) {
         let base64File = fileLoadedEvent.target.result
         await cb({ [toload.name]: base64File })
-        // setuploadFile({ ...uploadFile, [toload.name]: base64File })
-        console.log('object');
       }
     })
   }
 
   const ChangeBase64 = async (files) => {
     console.log('files :>> ', files);
+    let reqImg = newPostData.media_line;
+
     for (let i = 0; files.length > i; i++) {
       const fileToLoad = files[i];
       await UploadFunc(fileToLoad, async (res) => {
         console.log(res, 'res', i)
+        console.log('d', res[fileToLoad.name])
+        const splitFile = res[fileToLoad.name].split(',')
+        if (splitFile[0] === 'data:video/mp4;base64') {
+          const obj = {
+            image: '',
+            video: splitFile[1]
+          }
+          setNewPostData({ ...newPostData, media_line: [...reqImg, obj] })
+        } else {
+          const obj = {
+            image: splitFile[1],
+            video: ''
+          }
+          setNewPostData({ ...newPostData, media_line: [...reqImg, obj] })
+        }
         setuploadFile({ ...uploadFile, ...res })
 
       })
@@ -82,6 +107,13 @@ const CreatePost = ({ modal, from, data, setModal }) => {
     delete uploadFiles[key]
     setuploadFile(uploadFiles)
   }
+  const createPost = async () => {
+    const res = await dispatch(sendCreatePost(newPostData));
+    console.log('response', res);
+    setModal(false)
+    setuploadFile([])
+    setSendCreated((prev) => !prev);
+  }
   return (
     <StyledCreatePost>
       <PureModal
@@ -99,58 +131,58 @@ const CreatePost = ({ modal, from, data, setModal }) => {
           </div>
           <br />
           <div className='d-flex justify-content-start align-items-center gap-2'>
-            <img src={ProfileImg} alt="" width={50} height={50} />
+            <img src={userData.cover_photo} alt="" width={50} height={50} />
             <div className="d-flex justify-content-start align-items-start flex-column gap-1">
               <div className="d-flex justify-content-start align-items-center gap-1">
-                <TextCom color={'#D4AF37'} size={20}>Mg Mya</TextCom>
-                <GiCutDiamond fill="#b9f2ff " />
+                <TextCom color={'#D4AF37'} size={20}>{userData.name}</TextCom>
+                {/* <GiCutDiamond fill="#b9f2ff " /> */}
               </div>
               <div className="cursor-pointer flex-input d-flex justify-content-between margin-for-fill pb-2 custom-select">
-                <select name="privacy" id="privacy">
+                <select name="privacy" id="privacy"
+                  onChange={(e) => setNewPostData({ ...newPostData, view_type: e.target.value })}
+                >
                   <option value="public">
                     &#x1F310;
                     Public
                   </option>
-                  <option value="friendOnly">&#129485;Friend Only</option>
-                  <option value="onlyMe">	&#128274;Only Me</option>
+                  <option value="friend">&#129485;Friend Only</option>
+                  <option value="only">	&#128274;Only Me</option>
                 </select>
               </div>
             </div>
           </div>
           <div className="category mt-3 mb-2">
             <TextCom color='#D4AF37'>Choose Category</TextCom>
-            <Form.Select aria-label="Default select example">
-              <option>Home</option>
-              <option value="1">Media</option>
-              <option value="2">Traval</option>
-              <option value="3">Food</option>
-              <option value="3">Religions</option>
-              <option value="3">Tech</option>
-              <option value="3">Art</option>
-              <option value="3">News</option>
+            <Form.Select aria-label="Default select example"
+              value={newPostData.post_category}
+              onChange={(e) => setNewPostData({ ...newPostData, post_category: e.target.value })}
+            >
+              <option value="home">Home</option>
+              <option value="media">Media</option>
+              <option value="traval">Traval</option>
+              <option value="food">Food</option>
+              <option value="religions">Religions</option>
+              <option value="tech">Tech</option>
+              <option value="art">Art</option>
+              <option value="news">News</option>
 
             </Form.Select>
           </div>
           <div className="mt-5">
-            <textarea placeholder="What's on your mind?" className="text-area"></textarea>
+            <textarea placeholder="What's on your mind?" className="text-area" onChange={(e) => setNewPostData({ ...newPostData, caption: e.target.value })}></textarea>
           </div>
-          <InputFiles accept='.jpg,.mp4,.jpeg,.png' multiple onChange={files => ChangeBase64(files)}>
+          <InputFiles accept='.jpg,.mp4,.jpeg,.png' onChange={files => ChangeBase64(files)}>
             <ButtonCom>Choose File</ButtonCom>
           </InputFiles>
           {
             uploadFile &&
             <div className="container-fluid mt-3">
               <div className="row">
-                {/* <div className="col-md-12">
-                  <div className="d-flex justify-content-start align-items-center gap-2"> */}
-
                 {PDFnamefunction}
-                {/* </div>
-                </div> */}
               </div>
             </div>
           }
-          <div className="mt-3 CheckBgColor d-flex justify-content-center align-items-center">
+          <div className="mt-3 CheckBgColor d-flex justify-content-center align-items-center" onClick={() => createPost()}>
             <TextCom size={20}> Create Post</TextCom>
           </div>
         </div>

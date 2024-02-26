@@ -2,20 +2,20 @@ import { StyledFoodBox } from "../theme"
 import { ButtonCom } from "./ButtonCom"
 import { TextCom } from "./TextCom"
 
-const FoodBox = () => {
+const FoodBox = ({ item, itx, submitBtn }) => {
   return (
     <StyledFoodBox>
       <div className="food-box">
         <div className="desc">
           <div className="title">
-            <TextCom size={18}>A bowl of Rice</TextCom>
+            <TextCom size={18}>{item.name}</TextCom>
           </div>
           <div className="calorie">
-          <TextCom size={14}>300 calories</TextCom>
+            <TextCom size={14}>{item.cal} Cal</TextCom>
 
           </div>
         </div>
-        <div className="function">
+        <div className={`function ${item?.selected === true && 'd-none'}`} onClick={() => submitBtn(item, itx)}>
           <ButtonCom>Add</ButtonCom>
         </div>
       </div>

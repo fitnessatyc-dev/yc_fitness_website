@@ -24,4 +24,28 @@ export const StyledComment = styled.div`
   }
 
 }
+.bg-chg{
+  width: fit-content;
+  background-color: #D4AF37;
+  border-radius: 5px;
+  padding: 5px;
+  cursor: pointer;
+}
+.hover-func{
+  cursor: pointer;
+  /* transition: all 0.3s ease-in-out; */
+  .comment-func-block{
+  transition: all 0.3s ease-in-out;
+    overflow: hidden;
+    background-color: #D4AF37;
+    border-radius: 8px;
+    height: 0;
+  }
+  &:hover{
+    .comment-func-block{
+      padding: 10px;
+      height: fit-content;
+    }
+  }
+}
 `

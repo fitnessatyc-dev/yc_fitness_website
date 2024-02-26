@@ -8,11 +8,16 @@ import authSlice from "./auth/authSlice";
 import otherSlice from "./other/otherSlice";
 import memberplanSlice from "./memberplan/memberplanSlice";
 import shopSlice from "./shop/shopSlice"
+import fitnessSlice from "./fitness/fitnessSlice";
+import socialSlice from "./social/socialSlice";
+
 const reducers = combineReducers({
   other: otherSlice,
   auth: authSlice,
   memberPlan: memberplanSlice,
-  shopSlice: shopSlice
+  shopSlice: shopSlice,
+  fitness: fitnessSlice,
+  social: socialSlice
 })
 
 const persistConfig = {

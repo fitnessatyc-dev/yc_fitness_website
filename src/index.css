@@ -63,3 +63,7 @@ a {
 .pointer-none {
   pointer-events: none;
 }
+
+.right-0 {
+  right: 0;
+}

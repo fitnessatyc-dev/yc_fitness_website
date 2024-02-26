@@ -35,14 +35,14 @@ overflow-y: scroll;
     height: 150px;
     fill: #04ACFF;
 }
-@keyframes fillAction {
+/* @keyframes fillAction {
     0% {
-        transform: translate(0, 150px);
+        transform: translate(0, 10px);
     }
     100% {
-        transform: translate(0, 50px);
+        transform: translate(0, 150px);
     }
-}
+} */
 @keyframes waveAction {
     0% {
         transform: translate(-150px, 0);
