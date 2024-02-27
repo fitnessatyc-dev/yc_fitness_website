@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BsFillPeopleFill } from "react-icons/bs";
 import { BiRightArrowAlt } from "react-icons/bi";
 import { FaThumbsUp } from "react-icons/fa6";
@@ -8,8 +8,35 @@ import { StyledProfileHome } from '../../theme'
 import SquareAungAung from '../../../assets/sqaungaung.svg'
 
 import { TextCom, ButtonCom, Post, ProfileBlock } from '../../component'
+import { useDispatch, useSelector } from 'react-redux';
+import { getMainPost } from '../../store';
 
 const MainProfile = () => {
+  const dispatch = useDispatch()
+  const userData = useSelector((state) => state.auth.user_data);
+  const [postData, setPostData] = useState([])
+  const [makeFunc, setMakeFunc] = useState(false)
+
+  const apiCalling = async () => {
+    const obj = {
+      filters: `[('partner_id','=',${userData?.partner_id})]`,
+      // "offset": 3,
+      // "limit": 10,
+      order: "create_date desc"
+    }
+    const result = await dispatch(getMainPost(obj))
+    console.log('hello', result)
+    setPostData(result.payload.data.results)
+
+  }
+  useEffect(() => {
+    apiCalling()
+  }, [makeFunc])
+  // console.log('adf', postData)
+  useEffect(() => {
+    apiCalling()
+  }, [])
+
   return (
     <StyledProfileHome>
       <ProfileBlock />
@@ -45,8 +72,14 @@ const MainProfile = () => {
         <div className="post-and-activites">
           <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
 
+          {
+
+            postData && postData.map((item) => (
+              <Post item={item} sharepost={item.share_post_id.id !== null ? true : false} loggedPartnerID={userData?.partner_id} sendCreated={setMakeFunc} />
+            ))
+          }
+
           {/* <Post />
-          <Post />
           <Post sharepost={true} /> */}
         </div>
       </div>

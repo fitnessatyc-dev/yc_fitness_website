@@ -77,7 +77,7 @@ const FeedHome = () => {
           <div className="col-md-8 px-0">
             <div className="cursor-pointer d-flex justify-content-between align-items-center gap-2 addPost" onClick={() => setCreatePost(true)}>
               <div className="rounded-circle overflow-hidden" style={{ width: '75px' }}>
-                <img src={userData?.cover_photo} alt="" width={75} height={75} />
+                <img src={userData?.image_1920} alt="" width={75} height={75} />
               </div>
               <div className="custom-borderbottom">
                 <TextCom color={'#D4AF37'} size={22} align={'center'} className='mb-1'> What's up today?</TextCom>

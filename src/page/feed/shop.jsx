@@ -60,7 +60,7 @@ const Shop = () => {
       console.log('resShop.payload.', resShop.payload)
       await setShopList(resShop.payload.data.results)
     }
-    resShop.payload.data.results
+    // resShop.payload.data.results
     // console.log(item.partner_id, 'asdf');
   }
   useLayoutEffect(() => {

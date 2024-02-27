@@ -25,4 +25,9 @@ export const StyledProfileHome = styled.section`
   border-radius: 10px;
   margin-bottom: 10px;
 }
+.profile-shop{
+  background-color: #D4AF37;
+  padding: 10px;
+  border-radius: 8px;
+}
 `

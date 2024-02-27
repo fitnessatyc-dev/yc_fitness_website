@@ -24,6 +24,8 @@ import { GetUser, PostUser, forgotPassword, otpValidate } from '../store';
 
 const ProfileBlock = () => {
   const userData = useSelector((state) => state.auth.user_data);
+  const [coverImg, setCoverImg] = useState(userData?.cover_photo);
+  const [backgroundImg, setBackgroundImg] = useState(userData?.image_1920)
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const [data, setData] = useState({
@@ -32,7 +34,6 @@ const ProfileBlock = () => {
     cover_photo: null,
     image_1920: null
   })
-  console.log('userData', userData)
   useEffect(() => {
     dispatch(GetUser(userData?.id))
   }, [])
@@ -77,7 +78,6 @@ const ProfileBlock = () => {
   }
   const CheckRole = _ => {
     const role = userData?.member_plan_id?.member_type;
-    console.log('role', role)
     if (!role) return <></>;
     if (role === 'Gold') {
       return <AiFillGold fill="#ffd500 " />
@@ -98,7 +98,6 @@ const ProfileBlock = () => {
   const EditProfileName = (from) => {
     const InputFucBlock = document.querySelector('.input-name-func-block')
     const InputBioFucBlock = document.querySelector('.input-bio-func-block')
-    console.log('from', from)
     switch (from) {
       case 'nameChange':
         InputFucBlock.classList.toggle('d-none')
@@ -126,54 +125,57 @@ const ProfileBlock = () => {
         await cb({ 0: base64File })
         resolve();
         // setuploadFile({ ...uploadFile, [toload.name]: base64File })
-        console.log('object');
       }
     })
   }
 
   const ChangeBase64 = async (files, from) => {
-    console.log('files :>> ', files);
     for (let i = 0; files.length > i; i++) {
       const fileToLoad = files[i];
       await UploadFunc(fileToLoad, async (res) => {
-        console.log(res, 'res', i)
         // setuploadFile({ ...uploadFile, ...res })
         if (from === 'cover_photo') {
           setData({ ...data, cover_photo: res[0] })
+          sendReq(from, res[0])
         } else {
+          sendReq(from, res[0])
           setData({ ...data, image_1920: res[0] })
         }
-        sendReq(from)
       })
-
     }
   }
-  async function sendReq(from) {
+  async function sendReq(from, img) {
     let obj = {
       userId: userData?.id
     }
+    console.log(from, 'from')
+    console.log('data', data)
     if (from === 'name') {
       obj.name = data.name
     } else if (from === 'bio') {
       obj.bio = data.bio
     } else if (from === 'cover_photo') {
-      obj.cover_photo = data.cover_photo.split(',')[1]
+      setCoverImg('')
+      obj.cover_photo = img?.split(',')[1]
     } else {
-      obj.image_1920 = data.image_1920.split(',')[1]
+      setBackgroundImg("")
+      obj.image_1920 = img?.split(',')[1]
     }
     const result = await dispatch(PostUser(obj));
-    console.log('result', result)
+    console.log('rsssss', result);
+    setCoverImg(result.payload.data.cover_photo)
+    setBackgroundImg(result.payload.data.image_1920)
+
     dispatch(GetUser(userData?.id))
     EditProfileName(null)
   }
 
   return (
     <StyledProfileBlock>
-      <img src={`${userData?.image_1920}.png`} alt="" />
       <div className="banner">
-        <img src={ProfileBg} alt="" className='w-100' />
+        <img src={coverImg} alt="" className='w-100' />
         <div className='overlay-bgimg'>
-          <InputFiles accept='.jpg,.jpeg,.png' style={{ width: '100%', height: '100%' }} onChange={files => [ChangeBase64(files, 'image_1920'), console.log('file from consle', files)]}>
+          <InputFiles accept='.jpg,.jpeg,.png' style={{ width: '100%', height: '100%' }} onChange={files => [ChangeBase64(files, 'cover_photo')]}>
             <div className="content d-flex justify-content-center align-items-center h-100">
               <CiSquarePlus size={25} />
             </div>
@@ -183,9 +185,9 @@ const ProfileBlock = () => {
       <div className="profile-info">
         <div className="d-flex justify-content-start align-items-center gap-4 mb-3">
           <div className="profile-img cursor-pointer">
-            <img src={userData?.image_1920} alt="" width={100} height={100} />
+            <img src={backgroundImg} alt="" width={100} height={100} />
             <div className="overlay-profileimg">
-              <InputFiles tabindex='1' accept='.jpg,.jpeg,.png' style={{ width: '100%', height: '100%' }} onChange={files => [ChangeBase64(files, 'cover_photo'), console.log('fueils', files)]}>
+              <InputFiles tabindex='1' accept='.jpg,.jpeg,.png' style={{ width: '100%', height: '100%' }} onChange={files => [ChangeBase64(files, 'image_1920')]}>
                 <div className="content d-flex justify-content-center align-items-center h-100">
                   <CiSquarePlus size={25} />
                 </div>
@@ -289,7 +291,7 @@ const ProfileBlock = () => {
             <Link to={'/profile'}>
               <ButtonCom icon={<BiWorld size={25} />} className='p-1'>Social</ButtonCom>
             </Link>
-            <Link>
+            <Link to={'/profile/shop'}>
               <ButtonCom icon={<IoCartOutline size={25} />} className='p-1'>&nbsp;&nbsp;Shop&nbsp;&nbsp;</ButtonCom>
             </Link>
           </div>

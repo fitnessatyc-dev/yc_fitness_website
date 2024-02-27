@@ -34,8 +34,6 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
       view_type: data.view_type,
       media_line: []
     })
-
-
   }, [])
   const UploadFunc = async (toload, cb) => {
     await new Promise((resolve, reject) => {

@@ -70,7 +70,7 @@ const CommentSection = ({ listComment, callList }) => {
         listComment && listComment.map((item, idx) => (
           <>
             <div className="comment-section d-flex justify-content-start align-items-start gap-3 mt-4" key={item.id}>
-              <img src={item?.partner_id?.image_1920 ?? ProfileImg} alt="" width={50} height={50} />
+              <img src={item?.partner_id?.image_1920} alt="" width={50} height={50} />
               <div className="comment-all position-relative  w-100">
                 <div className="specfic-comment">
                   <div className="comment-sector">

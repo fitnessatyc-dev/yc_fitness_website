@@ -55,7 +55,6 @@ const ShopDetail = () => {
                             <div className="w-100 h-100 d-flex flex-column justify-content-between align-items-start">
                               <TextCom size={24}>{item?.caption}</TextCom>
                               <TextCom>{item.price} {item.currency}</TextCom>
-
                               <TextCom align={'end'} className='w-100 cursor-pointer' onClick={() => navigate(`/app/shop/${partnerID}/${shopID}/shop-item-detail/${item.id}`, { state: { ...location?.state } })}>View all</TextCom>
                             </div>
                           </div>
