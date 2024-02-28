@@ -33,6 +33,11 @@ export const getDailyMealInfo = createAsyncThunk('fitnessSlice/dailyMealInfo', a
   })
 })
 
+export const getWeightHistory = createAsyncThunk('fitnessSlice/weightHistory', async (data) => {
+  return await sendAPI('weightHistory', 'POST', data).then((res) => {
+    return res.result
+  })
+})
 const fitnessSlice = createSlice({
   name: 'fitnessSlice',
   initialState,

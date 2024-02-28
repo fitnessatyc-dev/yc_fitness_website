@@ -41,6 +41,7 @@ export const endpoint = {
   deletePost: 'model/member.social.post',
   whoViewed: 'model/member.post.views',
   whoReacted: 'model/member.post.react',
-  whoShared: 'model/member.social.post'
+  whoShared: 'model/member.social.post',
+  weightHistory: 'model/res.partner.weight.history'
   // userInfo: 'model/res.users/detail'
 }

@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect } from 'react';
+import { useState, useLayoutEffect, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 import { Menu } from '@mui/base/Menu';
@@ -20,20 +20,13 @@ import "react-datepicker/dist/react-datepicker.css";
 import styled from 'styled-components';
 
 import { FaChevronDown } from "react-icons/fa";
-import { GiCutDiamond } from 'react-icons/gi'
-import { IoArrowRedoOutline } from "react-icons/io5";
-import { CgGym } from "react-icons/cg";
-import { AiOutlineQuestionCircle } from "react-icons/ai"
-import { BiWorld } from "react-icons/bi";
-import { IoCartOutline } from "react-icons/io5";
-import { BsThreeDotsVertical } from "react-icons/bs";
 import { HiPencil } from "react-icons/hi";
 import { StyledProfileFitness, StyledProfileHome } from '../../theme'
-import ProfileBg from '../../../assets/profilebg.svg'
-import ProfileImg from '../../../assets/profileimg.svg'
 import bmiImage from '../../../assets/bmiImage.svg'
 import { TextCom, ButtonCom, CheckMediaWidth, ProfileBlock } from '../../component'
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { checkDailyWater, getDailyMealInfo, getWeightHistory } from '../../store';
+import { cutString, formatDate } from '../../utils';
 
 const columns = [
   { id: 'no', label: 'No' },
@@ -64,6 +57,8 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
     backgroundColor: 'black',
     color: '#D4AF37',
+    zIndex: 0,
+
   },
   [`&.${tableCellClasses.body}`]: {
     fontSize: 14,
@@ -93,18 +88,94 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
 }));
 
 const ProfileFitness = () => {
-  const userLoginData = useSelector((state) => state.auth.userLogin_data.data.user)
+  const dispatch = useDispatch()
+  const userData = useSelector((state) => state.auth.user_data)
+  const [historyDate, setHistoryDate] = useState('2024')
+  const [dailyEaten, setDailyEaten] = useState([])
+  const [historyData, setHistoryData] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
+  const [waterInfo, setWaterInfo] = useState();
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
   const [section, setSection] = useState('workout')
-  const createHandleMenuClick = (menuItem) => {
-    return () => {
-      console.log(`Clicked on ${menuItem}`);
-    };
-  };
+  console.log(historyDate, 'historyDate')
+  const apiCaling = async () => {
+    const obj = {
+      filters: `[('partner_id','=',${userData.partner_id}),('date','>=','2024-01-01'),('date','<=','2024-12-30')]`
+    }
+    const result = await dispatch(getWeightHistory(obj))
+    console.log('result', result.payload.data.results)
+    if (result.payload.data.results.length > 0) {
+      const obj = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+      result.payload.data.results.map((item) => {
+        const month = Number(item.date.split('-')[1])
+        if (month === 1) {
+          obj[0] = obj[0] + item.weight
+        } else if (month === 2) {
+          obj[1] = obj[1] + item.weight
+        } else if (month === 3) {
+          obj[2] = obj[2] + item.weight
+        } else if (month === 4) {
+          obj[3] = obj[3] + item.weight
+        } else if (month === 5) {
+          obj[4] = obj[4] + item.weight
+        } else if (month === 6) {
+          obj[5] = obj[5] + item.weight
+        } else if (month === 7) {
+          obj[6] = obj[6] + item.weight
+        } else if (month === 8) {
+          obj[7] = obj[7] + item.weight
+        } else if (month === 9) {
+          obj[8] = obj[8] + item.weight
+        } else if (month === 10) {
+          obj[9] = obj[9] + item.weight
+        } else if (month === 11) {
+          obj[10] = obj[10] + item.weight
+        } else if (month === 12) {
+          obj[11] = obj[11] + item.weight
+        }
+
+      })
+      setHistoryData(obj)
+
+      console.log('obj', obj)
+    }
+  }
+  const MealInfo = async () => {
+    const obj = {
+      filters: `[('partner_id','=',${userData.partner_id}),('date','>=','2024-01-24'),('date','<=','2024-12-24')]`
+    }
+    const resDailyEaten = await dispatch(getDailyMealInfo(obj))
+    setDailyEaten(resDailyEaten.payload.data.results)
+  }
+
+  const WaterInfo = async () => {
+    const obj = {
+      filters: `[('date','=','${formatDate()}')]`
+    }
+    const response = await dispatch(checkDailyWater(obj))
+    console.log(response, 'response')
+    setWaterInfo(response.payload.data.count * 250)
+
+  }
+
+  useEffect(() => {
+    apiCaling()
+  }, [historyDate])
+
+  useEffect(() => {
+    apiCaling()
+    MealInfo()
+    WaterInfo()
+  }, [])
+
+
+
+
+
   const ChangeSection = (value) => {
     section !== value && setSection(value)
   }
@@ -126,6 +197,48 @@ const ProfileFitness = () => {
     createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
 
   ];
+  const CallMealInfo = async (from) => {
+    console.log(from);
+    let obj;
+    const data = formatDate();
+
+    if (from == 'today') {
+      obj = {
+        filters: `[('partner_id','=',${userData.partner_id}),('date','>=','${data}'),('date','<=','${data}')]`
+      }
+    } else {
+      const extractDate = data.split('-');
+      let chgDate = Number(extractDate[2])
+      chgDate = `${extractDate[0]}-${extractDate[1]}-${Number(extractDate[2]) + 7}`
+      obj = {
+        filters: `[('partner_id','=',${userData.partner_id}),('date','>=','${data}'),('date','<=','${chgDate}')]`
+      }
+    }
+    const resDailyEaten = await dispatch(getDailyMealInfo(obj))
+    setDailyEaten(resDailyEaten.payload.data.results)
+  }
+  const callWorkout = async () => {
+    let startMonth = startDate.getUTCMonth() + 1; // months from 1-12
+    if (startMonth < 10) startMonth = '0' + startMonth
+    const startDay = startDate.getUTCDate();
+    const startYear = startDate.getUTCFullYear();
+
+    let endMonth = endDate.getUTCMonth() + 1; // months from 1-12
+    if (endMonth < 10) endMonth = '0' + endMonth
+
+    const endDay = endDate.getUTCDate();
+    const endYear = endDate.getUTCFullYear();
+    const FinalStartDate = startYear + "-" + startMonth + "-" + startDay;
+    const FinalEndDate = endYear + "-" + endMonth + "-" + endDay;
+    const obj = {
+      filters: `[('partner_id','=',${userData.partner_id}),('date','>=','${FinalStartDate}'),('date','<=','${FinalEndDate}')]`
+    }
+    const resDailyEaten = await dispatch(getDailyMealInfo(obj))
+    setDailyEaten(resDailyEaten.payload.data.results)
+    console.log('hello')
+    console.log(' hello', startDate)
+    console.log('endDate', endDate)
+  }
   return (
     <StyledProfileFitness>
       <ProfileBlock />
@@ -137,7 +250,7 @@ const ProfileFitness = () => {
                 <TextCom color='#D4AF37' size={20} className={'mb-3'}>Your Body Measurements</TextCom>
                 <HiPencil fill='#D4AF37' size={20} />
               </div>
-              <div className="container-fluid px-0">
+              <div className="container-fluid px-2">
                 <div className="row">
 
                   {
@@ -149,51 +262,47 @@ const ProfileFitness = () => {
                   <div className={`${CheckMediaWidth() ? "" : 'col-md-6'}`}>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Age :</TextCom>
-                      <TextCom color='#D4AF37'>17</TextCom>
+                      <TextCom color='#D4AF37'>{userData.age}</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Height :</TextCom>
-                      <TextCom color='#D4AF37'>5 ft 10 in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.height_ft}ft {userData.height_in}in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Weight :</TextCom>
-                      <TextCom color='#D4AF37'>180 lb</TextCom>
+                      <TextCom color='#D4AF37'>{userData.weight} lb</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Neck :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.neck} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Calf :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.calf} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Wrist :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
-                    </div>
-                    <div className="cu-display">
-                      <TextCom color='#D4AF37'>Waist :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.wrist} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Chest :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.chest} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Hip :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.hip} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Shoulders :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.shoulders} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Arm :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.arms} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Thigh :</TextCom>
-                      <TextCom color='#D4AF37'>in</TextCom>
+                      <TextCom color='#D4AF37'>{userData.thigh} in</TextCom>
                     </div>
                   </div>
                   {
@@ -234,13 +343,14 @@ const ProfileFitness = () => {
                           </div>
                           <div className="col-md-6">
                             <div className="d-flex justify-content-left align-items-center gap-2 mb-4">
-                              <TextCom color={'#D4AF37'}>Diamond</TextCom>
-                              <GiCutDiamond fill="#b9f2ff" />
-                              <AiOutlineQuestionCircle fill="#D4AF37" />
+                              <TextCom color={'#D4AF37'}>{userData.member_plan_id.member_type}</TextCom>
+                              {/* <GiCutDiamond fill="#b9f2ff" />
+                               */}
+                              {/* <AiOutlineQuestionCircle fill="#D4AF37" /> */}
                             </div>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>27.11.2023</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>Weight Loss</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>Professional</TextCom>
+                            <TextCom color={'#D4AF37'} className={'mb-4'}>after {userData.member_plan_id.duration}</TextCom>
+                            <TextCom color={'#D4AF37'} className={'mb-4'}>{userData.main_goal_body_type}</TextCom>
+                            <TextCom color={'#D4AF37'} className={'mb-4'}>{userData.proficient_level}</TextCom>
 
                           </div>
                         </div>
@@ -257,8 +367,10 @@ const ProfileFitness = () => {
       <div className="work-history-chart">
         <div className="d-flex justify-content-between align-items-center">
           <TextCom color={'#D4AF37'} size={20} className={'fw-bold'}>Your Weight History</TextCom>
-          <Dropdown>
-            <MenuButton className="TriggerButtonSimple">2023 <FaChevronDown /></MenuButton>
+          <Dropdown
+          >
+            <MenuButton className="TriggerButtonSimple" onClick={(e) => setHistoryDate(historyDate)}
+            >{historyDate} <FaChevronDown /></MenuButton>
 
             <Menu
               className="CustomMenuSimple"
@@ -268,21 +380,30 @@ const ProfileFitness = () => {
             >
               <MenuItem
                 className="CustomMenuSimple--item"
-                onClick={createHandleMenuClick('2022')}
+                onClick={(e) => setHistoryDate('2024')}
+
+              >
+                2024
+              </MenuItem>
+              <MenuItem
+                className="CustomMenuSimple--item"
+                onClick={(e) => setHistoryDate('2023')}
+
+              >
+                2023
+              </MenuItem>
+              <MenuItem
+                className="CustomMenuSimple--item"
+                onClick={(e) => setHistoryDate('2022')}
+
               >
                 2022
               </MenuItem>
               <MenuItem
                 className="CustomMenuSimple--item"
-                onClick={createHandleMenuClick('2021')}
+                onClick={() => setHistoryDate('2021')}
               >
                 2021
-              </MenuItem>
-              <MenuItem
-                className="CustomMenuSimple--item"
-                onClick={createHandleMenuClick('2020')}
-              >
-                2020
               </MenuItem>
             </Menu>
             <Styles />
@@ -290,7 +411,7 @@ const ProfileFitness = () => {
         </div>
         <div className="d-flex justify-content-center align-items-center">
           <BarChart
-            series={[{ data: [180, 150, 100, 120, 100, 130, 140, 170, 190, 200, 130, 120], color: '#D4AF37', label: 'Your Weight Per Month' }]}
+            series={[{ data: historyData, color: '#D4AF37', label: 'Your Weight Per Month' }]}
             xAxis={[{
 
               scaleType: 'band',
@@ -331,13 +452,13 @@ const ProfileFitness = () => {
               <div className="workout">
                 <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
                   <ButtonCom className='px-3 py-2' >Today</ButtonCom>
-                  <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom>
+                  {/* <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom> */}
                 </div>
                 <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
                   <TextCom color={'#D4AF37'}>From :</TextCom>
-                  <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} />
+                  <DatePicker selected={startDate} onChange={(date) => setStartDate(new Date(date))} />
                   <TextCom color={'#D4AF37'}>To :</TextCom>
-                  <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} />
+                  <DatePicker selected={endDate} onChange={(date) => setEndDate(new Date(date))} />
                   <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
                 </div>
 
@@ -368,15 +489,15 @@ const ProfileFitness = () => {
               section === 'meal' &&
               <>
                 <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                  <ButtonCom className='px-3 py-2' >Today</ButtonCom>
-                  <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom>
+                  <ButtonCom className='px-3 py-2' onClick={() => CallMealInfo('today')}>Today</ButtonCom>
+                  {/* <ButtonCom className='px-3 py-2' onClick={() => CallMealInfo('last')}>Last 7 days</ButtonCom> */}
                 </div>
                 <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
                   <TextCom color={'#D4AF37'}>From :</TextCom>
-                  <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} />
+                  <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} className='zIndex-30' />
                   <TextCom color={'#D4AF37'}>To :</TextCom>
-                  <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} />
-                  <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
+                  <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} className='zIndex-30' />
+                  <ButtonCom className='px-2 py-1' onClick={() => callWorkout()}>Filter</ButtonCom>
                 </div>
 
                 <Paper sx={{ width: '100%', overflow: 'hidden' }}>
@@ -396,24 +517,39 @@ const ProfileFitness = () => {
                         </StyledTableRow>
                       </TableHead>
                       <TableBody>
-                        {rows
-                          .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-                          .map((row) => {
-                            return (
-                              <StyledTableRow hover role="checkbox" tabIndex={-1} key={row.code}>
-                                {columns.map((column) => {
-                                  const value = row[column.id];
-                                  return (
-                                    <StyledTableCell key={column.id} align={column.align}>
-                                      {column.format && typeof value === 'number'
-                                        ? column.format(value)
-                                        : value}
-                                    </StyledTableCell>
-                                  );
-                                })}
-                              </StyledTableRow>
-                            );
-                          })}
+                        {
+                          dailyEaten.length > 0 && dailyEaten.map((day, index) => (
+                            <StyledTableRow hover role="checkbox" tabIndex={-1} key={index}>
+                              {/* {columns.map((column) => {
+                        const value = row[column.id];
+                        return ( */}
+                              <StyledTableCell>
+                                {index + 1}
+                              </StyledTableCell>
+                              <StyledTableCell>
+                                {day.meal_id.name}
+                              </StyledTableCell>
+                              <StyledTableCell>
+                                {cutString(day.meal_id.cal * day.count ?? 1, 4)}
+                              </StyledTableCell>
+                              <StyledTableCell>
+                                {cutString(day.meal_id.carb * day.count ?? 1, 4)}
+                              </StyledTableCell>
+                              <StyledTableCell>
+                                {cutString(day.meal_id.protein * day.count ?? 1, 4)}
+                              </StyledTableCell>
+                              <StyledTableCell>
+                                {cutString(day.meal_id.fat * day.count ?? 1, 4)}
+                              </StyledTableCell>
+                              <StyledTableCell>
+                                {day.count}
+                                {/* {quantityButton(row.quantity ?? 1, index)} */}
+                              </StyledTableCell>
+                              {/* );
+                      })} */}
+                            </StyledTableRow>
+                          ))
+                        }
                       </TableBody>
                     </Table>
                   </StyledTableContainer>
@@ -434,7 +570,7 @@ const ProfileFitness = () => {
               <>
                 <div className="h-100 d-flex justify-content-center align-items-center gap-3">
                   <div className="circle"></div>
-                  <TextCom color='#D4AF37'>You Drunk 0/3000 ML of Your Daily Mission.</TextCom>
+                  <TextCom color='#D4AF37'>You Drunk {waterInfo}/3000 ML of Your Daily Mission.</TextCom>
 
                 </div>
               </>
