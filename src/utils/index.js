@@ -9,6 +9,22 @@ export const formatDate = (data) => {
   return [date.getFullYear(), month < 10 ? `0${month}` : month, date.getDate()].join('-');
 
 }
+export const removeDuplicatesFromArray = (arr)=> {
+  const counts = {};
+  for (const num of arr) {
+      counts[num] = (counts[num] || 0) + 1;
+  }
+  return arr.filter(num => counts[num]-- > 0);
+}
+export const  copyToClipboard = (text)=> {
+  navigator.clipboard.writeText(text)
+      .then(() => {
+          console.log('Text copied to clipboard successfully.');
+      })
+      .catch(err => {
+          console.error('Failed to copy text to clipboard:', err);
+      });
+}
 
 export const cutString = (data, len) => {
   let str = data.toString();

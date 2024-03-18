@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 export const NavBarStyled = styled.section`
+overflow-x:hidden;
 border-radius: 0px 0px 10px 10px;
 background: rgba(0, 0, 0, 0.40);
 backdrop-filter: blur(2px);

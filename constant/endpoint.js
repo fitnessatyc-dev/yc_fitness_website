@@ -42,6 +42,17 @@ export const endpoint = {
   whoViewed: 'model/member.post.views',
   whoReacted: 'model/member.post.react',
   whoShared: 'model/member.social.post',
-  weightHistory: 'model/res.partner.weight.history'
+  weightHistory: 'model/res.partner.weight.history',
+  TotalWorkOut : 'model/personal.workout.histories/execute-kw/get_data',
+  personalWorkOutVideo : 'model/personal.workout',
+  reportCategory : 'model/report.category',
+  createReport: 'model/member.post.report/create',
+  createFeedback : 'model/client.feedback/create',
+  checkFriendList : 'model/res.users/friendlist',
+  blockList: 'model/yc.block.user',
+  createBlockUnblock :'model/yc.block.user/execute-kw/action_do',
+  checkPartnerImage: 'model/res.partner/execute-kw/get_partner_images',
+  friendStatus : 'model/yc.friend.request',
+  createFriend : 'model/yc.friend.request/create',
   // userInfo: 'model/res.users/detail'
 }

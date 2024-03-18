@@ -16,8 +16,10 @@ import { CheckMediaWidth } from "./CheckMediaWidth";
 import { StyledRightSideChatActivity } from "../theme/component/RightSideChatActivity";
 
 
-const RightSideChatActivity = () => {
+const RightSideChatActivity = ({changeCategory = null}) => {
   const [dimensions, setDimensions] = useState(0);
+  const [activeTab,setActiveTab] = useState(null)
+
   useLayoutEffect(() => {
     function updateSize() {
       setDimensions(window.innerHeight);
@@ -37,6 +39,16 @@ const RightSideChatActivity = () => {
       </div>
     )
   }
+  const ChangeCategory = (val)=>{
+    if(changeCategory === null) return
+    activeTab === val ? setActiveTab('home') : setActiveTab(val)
+    changeCategory(activeTab === val ? 'home' : val)
+  }
+  const checkActiveOrnot = (val)=>{
+    if(changeCategory === null) return
+
+   return activeTab === val ? 'category-selected' : ''
+  }
   return (
     <StyledRightSideChatActivity>
       <div className="right-side">
@@ -44,25 +56,25 @@ const RightSideChatActivity = () => {
           <div className="container-fluid">
             <TextCom color={'#D4AF37'} align={'left'} className={'mb-3'}>Blogs</TextCom>
             <div className="row">
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('music')}  mb-2`}  onClick={()=>ChangeCategory('music')}>
                 <ButtonCom icon={<IoMusicalNotes size={40} />} className='min-w-120'>Media</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('travel')} mb-2`}  onClick={()=>ChangeCategory('travel')}>
                 <ButtonCom icon={<FaCarRear size={40} />} className='min-w-120'>Travel</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('food')} mb-2`}  onClick={()=>ChangeCategory('food')}>
                 <ButtonCom icon={<PiBowlFood size={40} />} className='min-w-120'>Food</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('religion')} mb-2`}  onClick={()=>ChangeCategory('religion')}>
                 <ButtonCom icon={<RiBook2Line size={40} />} className='min-w-120'>Religions</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('tech')} mb-2`}  onClick={()=>ChangeCategory('tech')}>
                 <ButtonCom icon={<MdOutlineComputer size={40} />} className='min-w-120'>Tech</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('art')} mb-2`}  onClick={()=>ChangeCategory('art')}>
                 <ButtonCom icon={<PiPaintBrushDuotone size={40} />} className='min-w-120'>Art</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-2`}>
+              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('news')} mb-2`}  onClick={()=>ChangeCategory('news')}>
                 <ButtonCom icon={<ImNewspaper size={40} />} className='min-w-120'>News</ButtonCom>
               </div>
 

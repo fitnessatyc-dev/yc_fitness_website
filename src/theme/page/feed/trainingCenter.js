@@ -1,12 +1,21 @@
 import styled from "styled-components";
 
 export const StyledTrainingCenter = styled.section`
+
 background-color: black;
 border-radius: 4px;
 padding: 20px;
 padding-top: 30px;
 height: 100%;
 overflow-y:scroll;
+.video-controll{
+  width: 500px;
+    position: absolute;
+    top: 0;
+    left: 52px;
+    z-index: 99999999999999;
+    transform: translate(-50%, -50%);
+}
 &::-webkit-scrollbar {
     display: none;
 }
@@ -39,6 +48,7 @@ overflow-y:scroll;
 
 }
 .workout-video{
+  height: 100%;
   cursor: pointer;
   background-color: #D4AF37;
   padding: 10px;

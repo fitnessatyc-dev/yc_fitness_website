@@ -128,7 +128,7 @@ const CommentSection = ({ listComment, callList }) => {
                       <div className="position-absolute right-0 hover-func" style={{ top: '10px' }}>
                         <BsThreeDotsVertical fill='#D4AF37' size={25} />
                         <div className="comment-func-block">
-                          <TextCom size={16} className={'fw-bold'}>Edit</TextCom>
+                          <TextCom size={16} className={'fw-bold'} >Edit</TextCom>
                           <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => deleteComment(childItem.id)}>Delete </TextCom>
                         </div>
                       </div>

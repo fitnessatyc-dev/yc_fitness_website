@@ -88,6 +88,14 @@ export const GetUser = createAsyncThunk('authSlice/user', async (data) => {
     return res.result.data
   })
 })
+export const GetOtherUser = createAsyncThunk('authSlice/otherUser', async (data) => {
+  // console.log('data adasfds:>> ', data);
+  const datas = `/${data}`
+  return await sendAPI('getUserAPI', 'POST', null, datas).then((res) => {
+    console.log('resget :>> ', res);
+    return res.result.data
+  })
+})
 export const PostUser = createAsyncThunk('authSlice/PostUser', async (data) => {
   // console.log('data adasfds:>> ', data);
   const { userId, ...other } = data;
@@ -97,6 +105,35 @@ export const PostUser = createAsyncThunk('authSlice/PostUser', async (data) => {
     return res.result
   })
 })
+
+export const checkFriendStatus = createAsyncThunk('authSlice/friendStatus', async (data, thunkAPI) => {
+  return await sendAPI('friendStatus', 'POST', data).then((res) => {
+    console.log('res.result :>> ', res.result);
+
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+export const createFriendReq = createAsyncThunk('authSlice/createFriend', async (data, thunkAPI) => {
+  return await sendAPI('createFriend', 'POST', data).then((res) => {
+    console.log('res.result :>> ', res.result);
+
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+export const cancelFriendStatus = createAsyncThunk('authSlice/cancelFriendStatus', async (data, thunkAPI) => {
+  return await sendAPI('friendStatus', 'POST',null, `/${data}/delete`).then((res) => {
+    console.log('res.result :>> ', res.result);
+
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+
 const authSlice = createSlice({
   name: 'authSlice',
   initialState,

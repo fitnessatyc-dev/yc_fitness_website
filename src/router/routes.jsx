@@ -9,7 +9,7 @@ import Register from '../page/register';
 
 import Login from '../page/login';
 import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, Shop, ShopDetail, ShopItemDetail, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5, UMP6, UMP7, UMP8, UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
-import { ProfileRoot, MainProfile, ProfileFitness, ProfileShop } from '../page/profile';
+import { ProfileRoot, MainProfile, ProfileFitness, ProfileShop, OtherProfile, OtherProfileFitness, OtherProfileShop } from '../page/profile';
 import { PostDetail } from '../page/post';
 import ForgotPassword from '../page/forgotPassword';
 
@@ -184,6 +184,27 @@ export const router = createBrowserRouter(createRoutesFromElements(
     >
       <Route errorElement={<ErrorPage />}>
         <Route index element={<MainProfile />} />
+        <Route
+          path=":userID/:partnerID"
+          element={<OtherProfile />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path=":userID/:partnerID/fitness"
+          element={<OtherProfileFitness />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path=":userID/:partnerID/shop"
+          element={<OtherProfileShop />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
 
         <Route
           path="fitness"

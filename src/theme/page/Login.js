@@ -1,6 +1,7 @@
 import styled from "styled-components";
 
 export const StyledLogin = styled.section`
+overflow-x:hidden;
 .bg-color{
   position: absolute;
   top: 50%;

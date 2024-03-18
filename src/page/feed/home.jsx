@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom"
 import { CreatePost, Post, RightSideChatActivity } from "../../component";
 import { StyledMainHome } from "../../theme";
@@ -16,7 +17,7 @@ import { BiRightArrowAlt } from "react-icons/bi";
 import { PiPaintBrushDuotone } from "react-icons/pi";
 import { ImNewspaper } from "react-icons/im";
 import ProfileImg from '../../../assets/profileimg.svg'
-import { getMainPost } from "../../store";
+import { getMainPost, getReportCategory } from "../../store";
 
 const FeedHome = () => {
   const dispatch = useDispatch();
@@ -27,28 +28,41 @@ const FeedHome = () => {
   const [createPost, setCreatePost] = useState(false)
   const [sendCreated, setSendCreated] = useState(false);
   const [postList, setPostList] = useState([])
-
+  const [offset,setOffset] = useState(0)
+  const [category,setCategory] = useState('home')
   useEffect(() => {
     location.state ? setpopup(true) : setpopup(false)
     return
   }, [location])
+
   const apiCalling = async () => {
     const obj = {
-      filters: "[('post_category','=','home')]",
-      // "offset": 3,
-      // "limit": 10,
+      filters: `[('post_category','=','${category}')]`,
+      offset: 0,
+      limit: 10,
       order: "create_date desc"
     }
     const result = await dispatch(getMainPost(obj))
     console.log('result api calling', result)
     setPostList(result.payload.data.results)
   }
+  const reportCategoryCalling = async ()=>{
+    await dispatch(getReportCategory())
+  }
   useEffect(() => {
     apiCalling()
-  }, [sendCreated])
+  }, [sendCreated,category])
   useEffect(() => {
     apiCalling()
+    reportCategoryCalling()
+    // offsetChange()
   }, [])
+
+  // useEffect(()=>{
+  //   apiCalling()
+  //   offsetChange()
+
+  // },[offset])
 
 
   useLayoutEffect(() => {
@@ -57,8 +71,10 @@ const FeedHome = () => {
     }
     window.addEventListener("resize", updateSize);
     updateSize();
+
     return () => window.removeEventListener("resize", updateSize);
   }, [])
+
   const FriendInfo = ({ img, name, online }) => {
     return (
       <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
@@ -105,7 +121,7 @@ const FeedHome = () => {
             </div>
           </div>
           <div className={`col-md-4 pr-0`}>
-            <RightSideChatActivity />
+            <RightSideChatActivity changeCategory={setCategory}/>
           </div>
         </div>
       </div>

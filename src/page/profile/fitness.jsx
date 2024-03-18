@@ -1,6 +1,7 @@
 import { useState, useLayoutEffect, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-
+import PureModal from 'react-pure-modal';
+import { RxCross2 } from "react-icons/rx";
 import { Menu } from '@mui/base/Menu';
 import { MenuItem, menuItemClasses } from '@mui/base/MenuItem';
 import { MenuButton } from '@mui/base/MenuButton';
@@ -25,7 +26,7 @@ import { StyledProfileFitness, StyledProfileHome } from '../../theme'
 import bmiImage from '../../../assets/bmiImage.svg'
 import { TextCom, ButtonCom, CheckMediaWidth, ProfileBlock } from '../../component'
 import { useDispatch, useSelector } from 'react-redux';
-import { checkDailyWater, getDailyMealInfo, getWeightHistory } from '../../store';
+import { GetUser, PostUser, checkDailyWater, getDailyMealInfo, getTotalWorkOut, getWeightHistory } from '../../store';
 import { cutString, formatDate } from '../../utils';
 
 const columns = [
@@ -97,13 +98,30 @@ const ProfileFitness = () => {
   const [endDate, setEndDate] = useState(new Date());
   const [waterInfo, setWaterInfo] = useState();
   const [page, setPage] = useState(0);
+  const [profileInfo, setProfileInfo] = useState({
+    age: 0,
+    height_in: 0,
+    height_ft: 0,
+    weight: 0,
+    neck: 0,
+    calf: 0,
+    waist: 0,
+    wrist: 0,
+    chest: 0,
+    hip: 0,
+    shoulders: 0,
+    arms: 0,
+    thigh: 0,
+    bmi: 0
+  })
+  const [profileModal, setProfileModal] = useState(false)
   const [rowsPerPage, setRowsPerPage] = useState(10);
-
+  const [totalWorkOut, setTotalWorkout] = useState()
   const [section, setSection] = useState('workout')
   console.log(historyDate, 'historyDate')
   const apiCaling = async () => {
     const obj = {
-      filters: `[('partner_id','=',${userData.partner_id}),('date','>=','2024-01-01'),('date','<=','2024-12-30')]`
+      filters: `[('partner_id','=',${userData?.partner_id}),('date','>=','2024-01-01'),('date','<=','2024-12-30')]`
     }
     const result = await dispatch(getWeightHistory(obj))
     console.log('result', result.payload.data.results)
@@ -146,7 +164,7 @@ const ProfileFitness = () => {
   }
   const MealInfo = async () => {
     const obj = {
-      filters: `[('partner_id','=',${userData.partner_id}),('date','>=','2024-01-24'),('date','<=','2024-12-24')]`
+      filters: `[('partner_id','=',${userData?.partner_id}),('date','>=','2024-01-24'),('date','<=','2024-12-24')]`
     }
     const resDailyEaten = await dispatch(getDailyMealInfo(obj))
     setDailyEaten(resDailyEaten.payload.data.results)
@@ -172,31 +190,9 @@ const ProfileFitness = () => {
     WaterInfo()
   }, [])
 
-
-
-
-
   const ChangeSection = (value) => {
     section !== value && setSection(value)
   }
-  function createData(no, name, cal, carb, protein, fat, serving) {
-    return { no, name, cal, carb, protein, fat, serving };
-  }
-  const rows = [
-    createData(1, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(2, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(1, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(2, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(1, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(2, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(1, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(2, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-    createData(3, 'A bowl of Rice', '300', '200', '80', '40', '2'),
-
-  ];
   const CallMealInfo = async (from) => {
     console.log(from);
     let obj;
@@ -204,14 +200,14 @@ const ProfileFitness = () => {
 
     if (from == 'today') {
       obj = {
-        filters: `[('partner_id','=',${userData.partner_id}),('date','>=','${data}'),('date','<=','${data}')]`
+        filters: `[('partner_id','=',${userData?.partner_id}),('date','>=','${data}'),('date','<=','${data}')]`
       }
     } else {
       const extractDate = data.split('-');
       let chgDate = Number(extractDate[2])
       chgDate = `${extractDate[0]}-${extractDate[1]}-${Number(extractDate[2]) + 7}`
       obj = {
-        filters: `[('partner_id','=',${userData.partner_id}),('date','>=','${data}'),('date','<=','${chgDate}')]`
+        filters: `[('partner_id','=',${userData?.partner_id}),('date','>=','${data}'),('date','<=','${chgDate}')]`
       }
     }
     const resDailyEaten = await dispatch(getDailyMealInfo(obj))
@@ -231,13 +227,46 @@ const ProfileFitness = () => {
     const FinalStartDate = startYear + "-" + startMonth + "-" + startDay;
     const FinalEndDate = endYear + "-" + endMonth + "-" + endDay;
     const obj = {
-      filters: `[('partner_id','=',${userData.partner_id}),('date','>=','${FinalStartDate}'),('date','<=','${FinalEndDate}')]`
+      filters: `[('partner_id','=',${userData?.partner_id}),('date','>=','${FinalStartDate}'),('date','<=','${FinalEndDate}')]`
     }
     const resDailyEaten = await dispatch(getDailyMealInfo(obj))
     setDailyEaten(resDailyEaten.payload.data.results)
     console.log('hello')
     console.log(' hello', startDate)
     console.log('endDate', endDate)
+  }
+  const callFitness = async () => {
+    let startMonth = startDate.getUTCMonth() + 1; // months from 1-12
+    if (startMonth < 10) startMonth = '0' + startMonth
+    const startDay = startDate.getUTCDate();
+    const startYear = startDate.getUTCFullYear();
+
+    let endMonth = endDate.getUTCMonth() + 1; // months from 1-12
+    if (endMonth < 10) endMonth = '0' + endMonth
+
+    const endDay = endDate.getUTCDate();
+    const endYear = endDate.getUTCFullYear();
+    const FinalStartDate = startYear + "-" + startMonth + "-" + startDay;
+    const FinalEndDate = endYear + "-" + endMonth + "-" + endDay;
+    const obj = {
+      filters: `[('date','>=','${FinalStartDate}'),('date','<=','${FinalEndDate}')]`
+    }
+    const resTotalWorkout = await dispatch(getTotalWorkOut(obj))
+    setTotalWorkout(resTotalWorkout?.payload?.data?.results)
+  }
+  const EditProfileInfo = async () => {
+   console.log('data',profileInfo)
+   const obj= {
+    ...profileInfo,
+    userId : userData.id
+   }
+   const res = await dispatch(PostUser(obj))
+   await dispatch(GetUser(userData?.id))
+   setProfileModal(false)
+   console.log(res)
+  }
+  const ControlValue = (name, value) => {
+    setProfileInfo({ ...profileInfo, [name]: value.length > 0 ? Number(value) : null })
   }
   return (
     <StyledProfileFitness>
@@ -248,7 +277,7 @@ const ProfileFitness = () => {
             <div className="your-body-measurement">
               <div className="d-flex justify-content-between align-items-center">
                 <TextCom color='#D4AF37' size={20} className={'mb-3'}>Your Body Measurements</TextCom>
-                <HiPencil fill='#D4AF37' size={20} />
+                <HiPencil fill='#D4AF37' size={20} onClick={() => setProfileModal(true)} />
               </div>
               <div className="container-fluid px-2">
                 <div className="row">
@@ -262,47 +291,47 @@ const ProfileFitness = () => {
                   <div className={`${CheckMediaWidth() ? "" : 'col-md-6'}`}>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Age :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.age}</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.age}</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Height :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.height_ft}ft {userData.height_in}in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.height_ft}ft {userData?.height_in}in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Weight :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.weight} lb</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.weight} lb</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Neck :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.neck} in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.neck} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Calf :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.calf} in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.calf} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Wrist :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.wrist} in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.wrist} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Chest :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.chest} in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.chest} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Hip :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.hip} in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.hip} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Shoulders :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.shoulders} in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.shoulders} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Arm :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.arms} in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.arms} in</TextCom>
                     </div>
                     <div className="cu-display">
                       <TextCom color='#D4AF37'>Thigh :</TextCom>
-                      <TextCom color='#D4AF37'>{userData.thigh} in</TextCom>
+                      <TextCom color='#D4AF37'>{userData?.thigh} in</TextCom>
                     </div>
                   </div>
                   {
@@ -343,14 +372,14 @@ const ProfileFitness = () => {
                           </div>
                           <div className="col-md-6">
                             <div className="d-flex justify-content-left align-items-center gap-2 mb-4">
-                              <TextCom color={'#D4AF37'}>{userData.member_plan_id.member_type}</TextCom>
+                              <TextCom color={'#D4AF37'}>{userData?.member_plan_id.member_type}</TextCom>
                               {/* <GiCutDiamond fill="#b9f2ff" />
                                */}
                               {/* <AiOutlineQuestionCircle fill="#D4AF37" /> */}
                             </div>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>after {userData.member_plan_id.duration}</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>{userData.main_goal_body_type}</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>{userData.proficient_level}</TextCom>
+                            <TextCom color={'#D4AF37'} className={'mb-4'}>after {userData?.member_plan_id.duration}</TextCom>
+                            <TextCom color={'#D4AF37'} className={'mb-4'}>{userData?.main_goal_body_type}</TextCom>
+                            <TextCom color={'#D4AF37'} className={'mb-4'}>{userData?.proficient_level}</TextCom>
 
                           </div>
                         </div>
@@ -459,7 +488,7 @@ const ProfileFitness = () => {
                   <DatePicker selected={startDate} onChange={(date) => setStartDate(new Date(date))} />
                   <TextCom color={'#D4AF37'}>To :</TextCom>
                   <DatePicker selected={endDate} onChange={(date) => setEndDate(new Date(date))} />
-                  <ButtonCom className='px-2 py-1'>Filter</ButtonCom>
+                  <ButtonCom className='px-2 py-1' onClick={() => callFitness()}>Filter</ButtonCom>
                 </div>
 
                 <div className="d-flex justify-content-start align-items-start flex-column gap-2 p-3 workout-information">
@@ -475,12 +504,12 @@ const ProfileFitness = () => {
 
                   <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
                     <TextCom>Total Workout Minutes :</TextCom>
-                    <TextCom> - </TextCom>
+                    <TextCom> {totalWorkOut?.total_time}</TextCom>
                   </div>
 
                   <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
                     <TextCom>Total Calories Burnt:</TextCom>
-                    <TextCom> - </TextCom>
+                    <TextCom> {totalWorkOut?.total_calories} </TextCom>
                   </div>
                 </div>
               </div>
@@ -579,6 +608,230 @@ const ProfileFitness = () => {
 
         </div>
       </div>
+      <PureModal
+        replace={true}
+        isOpen={profileModal}
+        scrollable={true}
+        onClose={() => {
+          setProfileModal(false);
+          return true;
+        }}
+      >
+        <div className="modalForm">
+          {/* <div className="d-flex justify-content-center align-items-center cross-sign" onClick={() => { setProfileModal(false); return true }}>
+            <RxCross2 size={25} />
+          </div> */}
+          <br />
+
+          <div className="container-fluid">
+            <div className="flex-input">
+              <TextCom color={'#D4AF37'}>Age :</TextCom>
+              <div className="input-style">
+                <input
+                  type="text"
+                  id="yoe"
+                  name="yoe"
+                  onChange={(e) => ControlValue("age", e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="flex-input">
+              <TextCom color={'#D4AF37'}>Height :</TextCom>
+              <div className="input-style">
+                <input
+                  type="text"
+                  id="yoe"
+                  name="yoe"
+                  onChange={(e) => ControlValue("height_ft", e.target.value)}
+
+                />
+                <TextCom color={'#D4AF37'}>ft</TextCom>
+                <input
+                  type="text"
+                  id="yoe"
+                  name="yoe"
+                  onChange={(e) => ControlValue("height_in", e.target.value)}
+
+                />
+                <TextCom color={'#D4AF37'}>in</TextCom>
+
+              </div>
+            </div>
+
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Weight :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+                    <div className="input-style w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("weight", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>lb</TextCom>
+                  </div>
+                </div>
+
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Neck :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+                    <div className="input-style w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("neck", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+                </div>
+
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Calf :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+
+                    <div className="input-style  w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("calf", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+                </div>
+
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Wrist :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+
+                    <div className="input-style  w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("wrist", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+                </div>
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Waist :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+
+                    <div className="input-style  w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("waist", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+                </div>
+
+
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Chest :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+
+                    <div className="input-style  w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("chest", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+                </div>
+
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Hip :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+
+                    <div className="input-style  w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("hip", e.target.value)}
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+                </div>
+
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Shoulder:</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+
+                    <div className="input-style w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("shoulders", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+                </div>
+
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Arms :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+
+                    <div className="input-style  w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("arms", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+
+                </div>
+                <div className="flex-input d-flex justify-content-between">
+                  <TextCom color={'#D4AF37'}>Thigh :</TextCom>
+                  <div className="d-flex justify-content-end align-items-end right-side-input">
+
+                    <div className="input-style  w-100">
+                      <input
+                        type="text"
+                        id="yoe"
+                        name="yoe"
+                        onChange={(e) => ControlValue("thigh", e.target.value)}
+
+                      />
+                    </div>
+                    <TextCom color={'#D4AF37'}>in</TextCom>
+                  </div>
+                </div>
+
+                <ButtonCom className='mt-3' onClick={()=> EditProfileInfo()}>Submit</ButtonCom>
+
+          </div>
+        </div>
+
+      </PureModal>
     </StyledProfileFitness>
   )
 }

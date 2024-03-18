@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { BiRightArrowAlt } from "react-icons/bi";
+import PureModal from 'react-pure-modal';
+import { RxCross2 } from "react-icons/rx";
 
 import { BsFillArrowUpSquareFill } from 'react-icons/bs'
 import { TfiHeadphoneAlt } from 'react-icons/tfi'
 import { AiOutlineArrowUp, AiFillPlayCircle } from 'react-icons/ai'
 import { LuGlassWater } from 'react-icons/lu'
-import { GetUser, bankInfoAPI, userLogin } from '../../store'
+import { GetUser, bankInfoAPI, getPersonalWorkOutVideo, userLogin } from '../../store'
 import { StyledTrainingCenter } from "../../theme"
 import { CheckMediaWidth, PageHeader, TextCom } from "../../component"
 
@@ -25,25 +27,29 @@ const TrainingCenter = () => {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const selector = useSelector((state) => state.auth)
+  const [data, setData] = useState([])
+  const [onPlay, setOnPlay] = useState(0)
+  const [modal, setModal] = useState(false)
+
+    const CallApi =async ()=>{
+      console.log('did')
+        await dispatch(bankInfoAPI());
+      
+        const obj = {
+          "filters": "[('place','=','home'),('free_video','=',True)]",
+      }
+      const result = await dispatch(getPersonalWorkOutVideo(obj))
+  
+      setData(result.payload.data.results)
+    }
 
   useEffect(() => {
-    let aldyfetch = false;
-    if (selector.userOtp_data) {
-      // console.log('object :>> ', dispatch(GetUser(selector.userOtp_data.data.user.id)));
-    }
-    async function callBankInfo() {
-      await dispatch(bankInfoAPI());
-    }
-    if (!aldyfetch) {
-      callBankInfo()
-    }
-
-    return () => {
-      aldyfetch = true;
-    }
-    // console.log('bankInfo', )
+   CallApi()
   }, [])
 
+  const OnPopUpPlayVd = () => {
+    setModal(true)
+  }
 
 
   return (
@@ -88,6 +94,7 @@ const TrainingCenter = () => {
       </div>
       <div className="container-fluid mb-5">
         <div className="d-flex justify-content-start align-items-center gap-5 w-100 mb-4">
+          
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate("/app/workout")}>
             <div className="workout-function">
               <img src={Workout} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
@@ -121,10 +128,10 @@ const TrainingCenter = () => {
             <img src={TrainerProfile} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
             <TextCom size={18}>Trainer Profile</TextCom>
           </div>
-          <div className="workout-video" style={{ width: 'fit-content' }}>
+          <Link to={'/app/upgrade-member-plan'} className="workout-video" style={{ width: 'fit-content' }}>
             <img src={ChangeMemberPlan} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
-            <TextCom size={18}>Change Member Plan</TextCom>
-          </div>
+            <TextCom size={18} color='black'>Change Member Plan</TextCom>
+          </Link>
         </div>
 
       </div>
@@ -132,83 +139,46 @@ const TrainingCenter = () => {
       <section className="container">
         <TextCom color={'#D4AF37'} className='mb-3' size={20}>Free videos</TextCom>
         <div className="row">
-          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
-            <div className="workout-video">
-              <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} className='img-fluid' />
-              </div>
-            </div>
-          </div>
+        {
+                    data.map((item, idx) => (
+                      <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`} key={item.id}>
+                        <div className="workout-video">
 
-          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
-            <div className="workout-video">
-              <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} />
-              </div>
-            </div>
-          </div>
-          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
-            <div className="workout-video">
-              <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} />
-              </div>
-            </div>
-          </div>
-          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
-            <div className="workout-video">
-              <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} />
-              </div>
-            </div>
-          </div>
-          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
-            <div className="workout-video">
-              <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} />
-              </div>
-            </div>
-          </div>
-          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
-            <div className="workout-video">
-              <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} />
-              </div>
-            </div>
-          </div>
-          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
-            <div className="workout-video">
-              <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} />
-              </div>
-            </div>
-          </div>
-          <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} mb-4`}>
-            <div className="workout-video">
-              <img src={GymvideoImg} width='90' height='90' alt="" className='img-fluid roundImg' />
-              <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                <TextCom align='left' className='w-100' size='18'>Belly Workout 001</TextCom>
-                <AiFillPlayCircle size={40} />
-              </div>
-            </div>
-          </div>
+                          <video controls="" preload="metadata" style={{ width: '50%' }}>
+                            <source src={`${item.video}#t=0.1`} type="video/mp4" />
+                          </video>
+                          {/* <img src={`${item.video}#t=0.1`} width='90' height='90' alt="" className='img-fluid roundImg' /> */}
+                          <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
+                            <TextCom align='left' className='w-100' size='18'>{item.name}</TextCom>
+                            <AiFillPlayCircle size={40} className='img-fluid' onClick={() => [setOnPlay(idx), OnPopUpPlayVd()]} />
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  }
+
         </div>
       </section>
 
-
+      <PureModal
+        replace={true}
+        isOpen={modal}
+        scrollable={true}
+        onClose={() => {
+          setModal(false);
+          return true;
+        }}
+      >
+        <div className="modalForm">
+          <div className="d-flex justify-content-center align-items-center cross-sign" onClick={() => { setModal(false); return true }}>
+            <RxCross2 size={25} />
+          </div>
+          <br />
+          <video controls="control" autoPlay preload="metadata"  className='video-controll'>
+            <source src={`${data[onPlay]?.video}#t=0.1`} type="video/mp4" />
+          </video>
+        </div>
+      </PureModal>
 
 
 

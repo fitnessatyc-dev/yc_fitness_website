@@ -6,6 +6,45 @@ export const StyledProfileFitness = styled.section`
   overflow: hidden;
   height: 100px;
 }
+.pure-modal-backdrop{
+background-color: #808080a3;
+}
+.flex-input{
+  display: flex;
+    justify-content: start;
+    align-items: end;
+}
+.modalForm{
+  border:1px solid #D4AF37;
+  background-color: black;
+  padding: 10px;
+  border-radius: 10px;
+}
+.input-style{
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: center;
+    align-items: end;
+    gap: 10px;
+    width: 65%;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #D4AF37;
+    /* margin-bottom: 30px;
+    padding-bottom:10px; */
+    input{
+      color: white;
+      border:0;
+      background-color: transparent;
+      width: 100%;
+      &:focus-visible{
+        outline: none !important;
+      }
+      &::placeholder{
+        color: #D4AF37 !important;
+        opacity: 1 !important;
+      }
+    }
+  }
 .profile-info{
   background-color: black;
   padding: 32px;

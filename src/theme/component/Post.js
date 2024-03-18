@@ -8,6 +8,26 @@ export const StyledPost = styled.div`
   border-radius: 10px;
   margin-bottom: 10px;
 }
+.report-modal{
+  background: #D4AF37;
+    padding: 10px;
+    min-height: 300px;
+}
+.text-area{
+  width:100%;
+  resize: none;
+  height: 90px;
+   padding: 3px;
+   border: 0;
+   color: white;
+  border-bottom: 1px solid #D4AF37;
+  border-radius: 5px;
+  background-color: black;
+  &:focus-visible{
+    outline: none;
+  }
+
+}
 .carousel .slide{
 
   .image-container{

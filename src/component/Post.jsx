@@ -23,11 +23,13 @@ import GymVideo from '../../assets/gymvideo.mp4'
 import { CheckMediaWidth } from './CheckMediaWidth';
 import { PostFuncModal } from './PostFuncModal';
 import { SharePreview } from './SharePreview';
-import { useDispatch } from 'react-redux';
-import { sendDeletePost, sendWhoReacted, sendWhoShared, sendWhoViewed } from '../store/social/socialSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { getCreateReport, sendDeletePost, sendWhoReacted, sendWhoShared, sendWhoViewed } from '../store/social/socialSlice';
 import { createRemoveReact } from '../store';
 import { EditPostModal } from './EditPost';
-
+import { ButtonCom } from './ButtonCom';
+import { removeDuplicatesFromArray } from '../utils';
+import { memo } from 'react';
 
 const SharedPeople = [
   { name: 'Jonh Share', img: '../../assets/profileimg.svg' }
@@ -139,6 +141,14 @@ const PostAction = ({ item, loggedPartnerID, sendCreated }) => {
 
 const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
   const [modal, setModal] = useState(false);
+  const navigate = useNavigate()
+  const reportCategory = useSelector((state)=> state.social.reportCategory_data)
+  const [reportModal,setReportModal] = useState({
+    mode:false,
+    item: null
+  })
+  const [reportText,setReportText] = useState('')
+  const [choseReportID,setChoseReportID] = useState([])
   const dispatch = useDispatch()
   const [modalEdit, setModalEdit] = useState(false);
   const [editFrom, setEditFrom] = useState('');
@@ -147,12 +157,34 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
     const res = await dispatch(sendDeletePost(id))
     sendCreated((prev) => !prev)
   }
-
   const EditPost = (from, item) => {
     setModalEdit(true);
     setEditFrom(from)
     setEditData(item)
   }
+  const ReportPost =async ()=>{
+    const obj = {
+      social_post_id: reportModal.item.id,
+      name: reportText,
+      categ_id: choseReportID
+    }
+    const res = await dispatch(getCreateReport(obj))
+    setReportModal({mode:false,item:null})
+    setReportText('')
+    setChoseReportID([])
+  }
+  const checkReportCategory = (val)=>{
+    let obj = []
+
+    if(choseReportID.includes(val)){
+      choseReportID.filter((item)=> item !== val ? obj.push(item) : null)
+    }else{
+      obj = [...choseReportID,val]
+    }
+    setChoseReportID(obj)
+  }
+  console.log(choseReportID,'dataaa')
+  console.log('itemmm',item)
   return (
     <StyledPost>
       <div className="post">
@@ -160,7 +192,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
           sharepost &&
           <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
             <div className='d-flex justify-content-start align-items-center gap-2'>
-              <Img src={item.partner_id?.image_1920} alt="" width={50} height={50} />
+              <Img src={item.partner_id?.image_1920} alt="" width={50} height={50}/>
               {/* <img src={item.partner_id?.image_1920} alt="" width={50} height={50} /> */}
               <div className="d-flex justify-content-start align-items-start flex-column gap-1">
                 <div className="d-flex justify-content-start align-items-center gap-1">
@@ -170,16 +202,21 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
                 <TextCom color={'#D4AF37'} size={16}>{item.create_date}</TextCom>
               </div>
             </div>
-            {
-              loggedPartnerID === item.partner_id.id &&
               <div className='hover-func'>
                 <BsThreeDotsVertical fill='#D4AF37' size={25} />
                 <div className="comment-func-block">
+           {
+              loggedPartnerID === item.partner_id.id ?
+              <>
                   <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('shared-post', item)}>Edit</TextCom>
                   <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
+                  </>
+                  :
+                  <TextCom size={16} className={'fw-bold'} onClick={() => setReportModal({mode:true,item})}>Report</TextCom>
+
+          } 
                 </div>
               </div>
-            }
           </div>
         }
         {
@@ -206,7 +243,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
                 }}
               /> */}
 
-              <img src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50} />
+              <img src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50}  onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}/>
               <div className="d-flex justify-content-start align-items-start flex-column gap-1">
                 <div className="d-flex justify-content-start align-items-center gap-1">
                   <TextCom color={'#D4AF37'} size={20}>{sharepost ? item.share_post_id.partner_id?.name : item.partner_id.name}</TextCom>
@@ -224,6 +261,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
                 <div className="comment-func-block">
                   <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('own', item)}>Edit</TextCom>
                   <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
+                
                 </div>
               </div>
             }
@@ -298,6 +336,37 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
 
         }
       </div>
+
+      <PureModal
+        replace={true}
+        isOpen={reportModal.mode}
+        scrollable={true}
+        onClose={() => {
+          setReportModal({mode:false,item:null});
+          return true;
+        }}
+      >
+
+        <div className="modalForm report-modal">
+
+          <div className='cursor-pointer'>
+            <TextCom as='h2' size='40px'>Select Report Category</TextCom>
+            <br />
+            {/* <br /> */}
+            {
+              reportCategory.data.results.map((item,idx)=>(
+                <>
+                <input type="checkbox" name={item.name} value={item.id} onClick={(e)=> checkReportCategory(Number(e.target.value))}/>{" "}{item.name} <br/>
+                </>
+              ))
+            }
+            <textarea placeholder="Please Provide Report" cols={30} rows={20} value={reportText} onChange={(e) => setReportText(e.target.value)} className="text-area" />
+          <ButtonCom bordercolor='black' onClick={()=> ReportPost()}>Submit</ButtonCom>
+          </div>
+        </div>
+      </PureModal>
+
+
 
       <PureModal
         replace={true}

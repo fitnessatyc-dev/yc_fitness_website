@@ -1,7 +1,12 @@
 import styled from "styled-components";
 
 export const StyledProfileHome = styled.section`
-
+.modalForm{
+  background: #D4AF37;
+    padding: 10px;
+    border-radius: 10px;
+    width: 400px;
+}
 .news-feed{
   background-color: black;
   padding: 32px;

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Fragment, memo, useEffect, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import InputFiles from 'react-input-files';
 import { useDispatch, useSelector } from 'react-redux';
@@ -7,6 +7,7 @@ import { GiCutDiamond, GiWeightLiftingUp } from 'react-icons/gi'
 import { IoArrowRedoOutline } from "react-icons/io5";
 import { CgGym } from "react-icons/cg";
 import { BiWorld } from "react-icons/bi";
+import PureModal from 'react-pure-modal';
 import { HiPencil } from "react-icons/hi";
 import { IoCartOutline } from "react-icons/io5";
 import { TiTick } from "react-icons/ti";
@@ -19,13 +20,23 @@ import { AiFillGold } from "react-icons/ai";
 import { TextCom } from './TextCom';
 import { ButtonCom } from './ButtonCom';
 import { StyledProfileBlock } from '../theme';
-import { GetUser, PostUser, forgotPassword, otpValidate } from '../store';
+import { GetUser, PostUser, cancelFriendStatus, checkFriendStatus, createFriendReq, forgotPassword, getBlockList, getCheckFriendList, otpValidate, userBlockUnblock } from '../store';
+import { copyToClipboard } from '../utils';
 
 
-const ProfileBlock = () => {
+const ProfileBlock = ({otherProfile = false,getFriendList}) => {
+  const {userID:otherUserID, partnerID:otherPartnerID} = useParams()
   const userData = useSelector((state) => state.auth.user_data);
+
+  const otherUserData = useSelector((state) => state.auth.otherUser_data);
   const [coverImg, setCoverImg] = useState(userData?.cover_photo);
   const [backgroundImg, setBackgroundImg] = useState(userData?.image_1920)
+  const [friendStatus,setFriendStatus] = useState('')
+  const [friendRelation,setFriendRelation] = useState()
+  const [totalFriendList,setFriendList]= useState([])
+  const [blockList,setBlockList] = useState([])
+  const [isBlockedUser,setIsBlockedUser] = useState(false)
+  const [friendListsModal,setFriendListModal] = useState(false)
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const [data, setData] = useState({
@@ -34,11 +45,61 @@ const ProfileBlock = () => {
     cover_photo: null,
     image_1920: null
   })
+  const CallApi = async()=>{
+    const obj = {
+      filters: `[('from_user_id','=',${userData.id})]`
+    }
+    const res = await dispatch(checkFriendStatus(obj))
+    const results = res.payload.data.results.filter((val)=> val.to_user_id.id === Number(otherUserID));
+    if(results.length > 0){
+      console.log()
+      setFriendStatus(results[0].state)
+      setFriendRelation(results[0])
+    }
+    if(results.length == 0){
+      setFriendStatus('')
+    }
+    // setFriendStatus(results.length>0 ? 'requested':'')
+    console.log('res,', results)
+  }
+  const friendList = async ()=>{
+    const res = await dispatch(getCheckFriendList(otherProfile ? otherUserID   : userData.id))
+    console.log(res,'res')
+    setFriendList(res.payload.data.results)
+    if(getFriendList){ getFriendList(res.payload.data.results)
+    console.log('this do')
+    }
+  }
+  const CallblockList = async () =>{
+    const obj = {
+      "filters": `[('from_partner_id','=',${userData.partner_id})]`,
+      // "offset": 0,
+      // "limit": 10,
+      "order": "create_date desc"
+    }
+    const res = await dispatch(getBlockList(obj))
+    setBlockList(res.payload.data.results)
+    const blockUser = res.payload.data.results.filter((item)=> item.to_partner_id.id === Number(otherPartnerID))
+    setIsBlockedUser(blockUser.length > 0 ? blockUser[0] : false)
+  }
+
+  const blockControl = async () =>{
+    const obj = {
+      "action": isBlockedUser === false ? "create" : "unblock",
+      "block_partner_id": otherPartnerID
+    }
+    const res = await dispatch(userBlockUnblock(obj))
+    CallblockList()
+  }
+
   useEffect(() => {
     dispatch(GetUser(userData?.id))
+    CallApi()
+    friendList()
+    CallblockList()
   }, [])
   const ShowPopup = async () => {
-    const res = await dispatch(forgotPassword({ phone: userData.phone }));
+    const res = await dispatch(forgotPassword({ phone: userData?.phone }));
 
     Swal.fire({
       title: "We send OTP to your phone number",
@@ -77,7 +138,7 @@ const ProfileBlock = () => {
     })
   }
   const CheckRole = _ => {
-    const role = userData?.member_plan_id?.member_type;
+    const role =otherProfile ? otherUserData?.member_plan_id?.member_type : userData?.member_plan_id?.member_type;
     if (!role) return <></>;
     if (role === 'Gold') {
       return <AiFillGold fill="#ffd500 " />
@@ -170,10 +231,27 @@ const ProfileBlock = () => {
     EditProfileName(null)
   }
 
+  const reqCreateFriend = async ()=>{
+    const obj = {
+      "to_user_id": Number(otherUserID)
+    }
+    const res = await dispatch(createFriendReq(obj))
+    CallApi()
+  }
+  const cancelFriReq = async ()=>{
+    const res = await dispatch(cancelFriendStatus(friendRelation.id))
+    CallApi()
+  }
+  const popupFreindList = ()=>{
+    setFriendListModal(true)
+    friendList()
+  }
   return (
     <StyledProfileBlock>
       <div className="banner">
-        <img src={coverImg} alt="" className='w-100' />
+        <img src={otherProfile ? otherUserData?.cover_photo :coverImg} alt="" className='w-100' />
+        {
+          !otherProfile &&
         <div className='overlay-bgimg'>
           <InputFiles accept='.jpg,.jpeg,.png' style={{ width: '100%', height: '100%' }} onChange={files => [ChangeBase64(files, 'cover_photo')]}>
             <div className="content d-flex justify-content-center align-items-center h-100">
@@ -181,11 +259,14 @@ const ProfileBlock = () => {
             </div>
           </InputFiles>
         </div>
+        }
       </div>
       <div className="profile-info">
         <div className="d-flex justify-content-start align-items-center gap-4 mb-3">
           <div className="profile-img cursor-pointer">
-            <img src={backgroundImg} alt="" width={100} height={100} />
+            <img src={otherProfile ? otherUserData?.image_1920 :backgroundImg} alt="" width={100} height={100} />
+            {
+              !otherProfile &&
             <div className="overlay-profileimg">
               <InputFiles tabindex='1' accept='.jpg,.jpeg,.png' style={{ width: '100%', height: '100%' }} onChange={files => [ChangeBase64(files, 'image_1920')]}>
                 <div className="content d-flex justify-content-center align-items-center h-100">
@@ -193,6 +274,7 @@ const ProfileBlock = () => {
                 </div>
               </InputFiles>
             </div>
+            }
           </div>
           <div className='layerAdd' onClick={() => EditProfileName(null)} />
           <div>
@@ -244,20 +326,52 @@ const ProfileBlock = () => {
                 </div>
               </div>
               <div className="d-flex justify-content-start profile-name align-items-center gap-1">
-                <TextCom color={'#D4AF37'} size={20} className={'fw-bold'}>{userData?.name}</TextCom>
+                <TextCom color={'#D4AF37'} size={20} className={'fw-bold'}>{otherProfile ? otherUserData?.name :userData?.name}</TextCom>
                 {CheckRole()}
+                {
+                  !otherProfile &&
                 <HiPencil fill='#D4AF37' className='cursor-pointer' onClick={() => EditProfileName('nameChange')} />
+                }
               </div>
             </div>
 
 
             <div className="d-flex justify-content-start align-items-center gap-1 mb-3">
-              <TextCom color={'#D4AF37'} size='16'>{userData?.bio || 'No bio yet'}</TextCom>
+              <TextCom color={'#D4AF37'} size='16'>{otherProfile ? otherUserData?.bio :userData?.bio || 'No bio yet'}</TextCom>
+              {
+                !otherProfile &&
               <HiPencil fill='#D4AF37' className='cursor-pointer' onClick={() => EditProfileName('bioChange')} />
+              }
             </div>
+            {
+              otherProfile &&
+              <>
+              {friendStatus==='requesting' &&
+              <ButtonCom className='px-3' onClick={()=>cancelFriReq()}>Requested</ButtonCom>
+              // :
+              // <ButtonCom className='px-3' onClick={()=>reqCreateFriend()}>Add Friend</ButtonCom>
+            }
+            {
+              friendStatus==='done' &&
+              <ButtonCom className='px-3' onClick={()=>cancelFriReq()}>UnFriend</ButtonCom>
+
+            }
+            {
+              friendStatus==='' &&
+              <ButtonCom className='px-3' onClick={()=>reqCreateFriend()}>Add Friend</ButtonCom>
+
+            }
+
+              <ButtonCom className='px-3 mx-3' onClick={()=>blockControl()}>{isBlockedUser === false? 'Block' :'Unblock'}</ButtonCom>
+              
+              </>
+            }
+
+            {
+              !otherProfile &&
             <div className="d-flex justify-content-start align-items-center gap-1">
               <ButtonCom className='px-3'>Edit Profile</ButtonCom>
-              <ButtonCom icon={<IoArrowRedoOutline size={23} />} />
+              <ButtonCom icon={<IoArrowRedoOutline size={23} />} onClick={()=> copyToClipboard(window.location.href)}/>
               <div className='parent-setting'>
                 <BsThreeDotsVertical fill='#D4AF37' size={25} />
                 <div className='setting cursor-pointer'>
@@ -265,38 +379,65 @@ const ProfileBlock = () => {
                 </div>
               </div>
             </div>
+            }
           </div>
         </div>
 
         <div className="d-flex justify-content-between align-items-center">
           <div className='d-flex justify-content-left align-items-center gap-5'>
-            <div className="d-flex justify-content-left align-items-center flex-column">
-
-              <TextCom color={'#D4AF37'} size={23}>{userData?.total_friend}</TextCom>
+            <div className="d-flex justify-content-left align-items-center flex-column" onClick={()=> popupFreindList()}>
+              <TextCom color={'#D4AF37'} size={23}>{otherProfile ? otherUserData?.total_friend :userData?.total_friend}</TextCom>
               <TextCom color={'#D4AF37'} size={16}>Friend</TextCom>
             </div>
             <div className="d-flex justify-content-left align-items-center flex-column">
-              <TextCom color={'#D4AF37'} size={23}>{userData?.total_social_post}</TextCom>
+              <TextCom color={'#D4AF37'} size={23}>{otherProfile ? otherUserData?.total_social_post :userData?.total_social_post}</TextCom>
               <TextCom color={'#D4AF37'} size={16}>Posts</TextCom>
             </div>
             <div className="d-flex justify-content-left align-items-center flex-column">
-              <TextCom color={'#D4AF37'} size={23}>{userData?.total_shop_post}</TextCom>
+              <TextCom color={'#D4AF37'} size={23}>{otherProfile ? otherUserData?.total_shop_post :userData?.total_shop_post}</TextCom>
               <TextCom color={'#D4AF37'} size={16}>Shop Posts</TextCom>
             </div>
           </div>
           <div className='d-flex justify-content-center align-items-center gap-3'>
-            <Link to={'/profile/fitness'}>
+            <Link to={otherProfile ? `/profile/${otherUserID}/${otherPartnerID}/fitness` :'/profile/fitness'}>
               <ButtonCom icon={<CgGym size={25} />} className='p-1'>Fitness</ButtonCom>
             </Link>
-            <Link to={'/profile'}>
+            <Link to={otherProfile ? `/profile/${otherUserID}/${otherPartnerID}` :'/profile'}>
               <ButtonCom icon={<BiWorld size={25} />} className='p-1'>Social</ButtonCom>
             </Link>
-            <Link to={'/profile/shop'}>
+            <Link to={otherProfile ? `/profile/${otherUserID}/${otherPartnerID}/shop` :'/profile/shop'}>
               <ButtonCom icon={<IoCartOutline size={25} />} className='p-1'>&nbsp;&nbsp;Shop&nbsp;&nbsp;</ButtonCom>
             </Link>
           </div>
         </div>
       </div>
+      <PureModal
+        replace={true}
+        isOpen={friendListsModal}
+        scrollable={true}
+        onClose={() => {
+          setFriendListModal(false);
+          return true;
+        }}
+      >
+
+        <div className="modalForm">
+
+          <div className='cursor-pointer'>
+            <TextCom as='h2' size='40px'>All Friend List</TextCom>
+            <br />
+            {
+              totalFriendList.length > 0 && totalFriendList.map((item,idx)=>(
+                <div onClick={()=> navigate(`/profile/${otherUserID}/${otherPartnerID}`)}>
+                <img src={item.cover_photo} width={50} height='auto' key={idx} alt="" />
+                <TextCom>{item.name}</TextCom>
+                <br />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </PureModal>
     </StyledProfileBlock>
   )
 }

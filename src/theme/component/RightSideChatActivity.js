@@ -9,6 +9,12 @@ export const StyledRightSideChatActivity = styled.div`
   &::-webkit-scrollbar {
     display: none;
 }
+.category-selected{
+  button{
+    background-color: #e9d592;
+  }
+  /* border: 10px solid red; */
+}
   .Blogs{
     /* height: 40vh; */
     background-color: black;

@@ -42,6 +42,46 @@ export const getMainPost = createAsyncThunk('socialSlice/mainPost', async (data)
     return res.result
   })
 })
+export const getReportCategory = createAsyncThunk('socialSlice/reportCategory', async (data) => {
+  return await sendAPI('reportCategory', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+export const getCreateReport = createAsyncThunk('socialSlice/createReport', async (data) => {
+  return await sendAPI('createReport', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+
+export const sendFeedBack =  createAsyncThunk('socialSlice/createFeedback', async (data) => {
+  return await sendAPI('createFeedback', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+
+export const getCheckFriendList =  createAsyncThunk('socialSlice/checkFriendList', async (data) => {
+  return await sendAPI('checkFriendList', 'POST',null, `/${data}`).then((res) => {
+    return res.result
+  })
+})
+
+export const getBlockList =  createAsyncThunk('socialSlice/blockList', async (data) => {
+  return await sendAPI('blockList', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+
+export const userBlockUnblock =  createAsyncThunk('socialSlice/createBlockUnblock', async (data) => {
+  return await sendAPI('createBlockUnblock', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+
+export const getPartnerImage =  createAsyncThunk('socialSlice/checkPartnerImage', async (data) => {
+  return await sendAPI('checkPartnerImage', 'POST', data).then((res) => {
+    return res.result
+  })
+})
 const SocialSlice = createSlice({
   name: 'socialSlice',
   initialState,

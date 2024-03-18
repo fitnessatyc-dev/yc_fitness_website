@@ -7,6 +7,14 @@ padding: 20px;
 padding-top: 30px;
 height: 93.5vh;
 overflow-y: scroll;
+.video-controll{
+  width: 500px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 99999999999999;
+    transform: translate(-50%, -50%);
+}
 .workout-tab{
   .tab-button{
     color: #D4AF37;
@@ -37,5 +45,8 @@ overflow-y: scroll;
 .roundImg{
   border-radius: 8px;
 }
+}
+.pure-modal{
+  width: unset
 }
 `

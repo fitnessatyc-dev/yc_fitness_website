@@ -38,6 +38,19 @@ export const getWeightHistory = createAsyncThunk('fitnessSlice/weightHistory', a
     return res.result
   })
 })
+
+
+export const getTotalWorkOut = createAsyncThunk('fitnessSlice/TotalWorkOut', async (data) => {
+  return await sendAPI('TotalWorkOut', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+export const getPersonalWorkOutVideo = createAsyncThunk('fitnessSlice/personalWorkOutVideo', async (data) => {
+  return await sendAPI('personalWorkOutVideo', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+
 const fitnessSlice = createSlice({
   name: 'fitnessSlice',
   initialState,
