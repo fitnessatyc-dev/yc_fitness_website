@@ -22,6 +22,11 @@ export const ChangeTheme = createAsyncThunk('otherSlice/theme',async(data)=>{
   return data;
 })
 
+export const StaticData = createAsyncThunk('otherSlice/staticData',async(data)=>{
+  return await sendAPI('staticData','POST',data).then((res)=>{
+    return res.result
+  })})
+
 const otherSlice =createSlice({
   name:'otherSlice',
   initialState,

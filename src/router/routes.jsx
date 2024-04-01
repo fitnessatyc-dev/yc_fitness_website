@@ -12,6 +12,7 @@ import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRo
 import { ProfileRoot, MainProfile, ProfileFitness, ProfileShop, OtherProfile, OtherProfileFitness, OtherProfileShop } from '../page/profile';
 import { PostDetail } from '../page/post';
 import ForgotPassword from '../page/forgotPassword';
+import { PrivacyAndTerms } from '../page/privacyAndTerms';
 
 export const router = createBrowserRouter(createRoutesFromElements(
   <>
@@ -24,12 +25,7 @@ export const router = createBrowserRouter(createRoutesFromElements(
     >
       <Route errorElement={<ErrorPage />}>
         <Route index element={<Index />} />
-        <Route
-          path="register"
-          element={< Register />}
-        // loader={contactLoader}
-        // action={contactAction}
-        />
+        
         <Route
           path="login"
           element={< Login />}
@@ -83,6 +79,18 @@ export const router = createBrowserRouter(createRoutesFromElements(
     >
       <Route errorElement={<ErrorPage />}>
         <Route index element={<FeedHome />} />
+        <Route
+          path="terms_condition"
+          element={< PrivacyAndTerms />}
+        // loader={contactLoader}
+        // action={contactAction}
+        />
+        <Route
+          path="privacy_policy"
+          element={< PrivacyAndTerms />}
+        // loader={contactLoader}
+        // action={contactAction}
+        />
         <Route
           path="shop"
           element={<Shop />}

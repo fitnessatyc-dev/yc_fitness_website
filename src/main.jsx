@@ -1,4 +1,7 @@
 import React, { Suspense } from 'react'
+import { initializeApp } from 'firebase/app';
+import { MessagePayload, deleteToken, getMessaging, getToken, onMessage } from 'firebase/messaging';
+import { firebaseConfig, vapidKey } from '../config';
 import ReactDOM from 'react-dom/client'
 import { Provider } from 'react-redux';
 import { store, persist } from './store/store';
@@ -13,6 +16,7 @@ import './index.css'
 //     secondary: purple,
 //   },
 // });
+initializeApp(firebaseConfig);
 
 ReactDOM.createRoot(document.getElementById('root')).render(
 

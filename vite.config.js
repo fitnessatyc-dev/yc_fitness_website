@@ -23,12 +23,12 @@ export default defineConfig({
     injectManifest: {
       injectionPoint: undefined
     },
-    filename: 'sw.js',
+    filename: 'firebase-messaging-sw.js',
     devOptions: {
       enabled: true
     },
 
   }),
-
+  
   ],
 })

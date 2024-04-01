@@ -94,7 +94,17 @@ const LefColumn = () => {
               </NavLink>
             </div>
             <div className="menu-tab">
-              <NavLink className='w-100'>
+              <NavLink to={'/app/terms_condition'} className='w-100'>
+                <ButtonCom icon={<BiMessageRoundedError size={23} />} className='menu-tab p-3'>Terms & Condition</ButtonCom>
+              </NavLink>
+            </div>
+            <div className="menu-tab">
+              <NavLink to={'/app/privacy_policy'} className='w-100'>
+                <ButtonCom icon={<BiMessageRoundedError size={23} />} className='menu-tab p-3'>Privacy Policy</ButtonCom>
+              </NavLink>
+            </div>
+            <div className="menu-tab">
+              <NavLink to={'/app/upgrade-member-plan'} className='w-100'>
                 <ButtonCom icon={<HiMiniUserGroup size={23} />} className='menu-tab p-3'>Member Plans</ButtonCom>
               </NavLink>
             </div>

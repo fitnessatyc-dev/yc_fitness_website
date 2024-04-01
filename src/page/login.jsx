@@ -1,10 +1,11 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { MessagePayload, deleteToken, getMessaging, getToken, onMessage } from 'firebase/messaging';
 import { Form, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { BsFillTelephoneFill, BsKeyFill } from 'react-icons/bs'
 import { TbLogin } from 'react-icons/tb'
 import { MdCancel } from 'react-icons/md'
-
+import { vapidKey } from '../../config';
 import YCBanner from '../../assets/ycbanner.jpeg'
 import { StyledLogin } from '../theme';
 import { GetUser, userLogin } from '../store';
@@ -22,7 +23,18 @@ export default function Login() {
   const [result, setResult] = useState({
     status: null, showHide: false, message: null
   })
+  function requestPermission() {
+    console.log('Requesting permission...');
+    Notification.requestPermission().then((permission) => {
+      if (permission === 'granted') {
+        console.log('Notification permission granted.');
+      }
+    })}
 
+  useEffect(()=>{
+    requestPermission()
+    console.log('hello world')
+  },[])
   useLayoutEffect(() => {
     if (location?.state) {
       setResult({ status: true, showHide: true, message: location?.state })
@@ -51,6 +63,35 @@ export default function Login() {
 
     }, 1500)
   }
+  const messaging = getMessaging();
+
+// IDs of divs that display registration token UI or request permission UI.
+const tokenDivId = 'token_div';
+const permissionDivId = 'permission_div';
+
+// Handle incoming messages. Called when:
+// - a message is received while the app has focus
+// - the user clicks on an app notification created by a service worker
+//   `messaging.onBackgroundMessage` handler.
+
+getToken(messaging, { vapidKey : vapidKey }).then((currentToken) => {
+  if (currentToken) {
+    console.log('curr',currentToken)
+    // Send the token to your server and update the UI if necessary
+    // ...
+  } else {
+    // Show permission request UI
+    console.log('No registration token available. Request permission to generate one.');
+    // ...
+  }
+}).catch((err) => {
+  console.log('An error occurred while retrieving token. ', err);
+  // ...
+});
+onMessage(messaging, (payload) => {
+  console.log('Message received. ', payload);
+  // Update the UI to include the received message.
+});
   return (
     <StyledLogin>
       <div className='position-relative'>
