@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { MessagePayload, deleteToken, getMessaging, getToken, onMessage } from 'firebase/messaging';
+// import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 import { Form, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { BsFillTelephoneFill, BsKeyFill } from 'react-icons/bs'
@@ -63,7 +63,7 @@ export default function Login() {
 
     }, 1500)
   }
-  const messaging = getMessaging();
+  // const messaging = getMessaging();
 
 // IDs of divs that display registration token UI or request permission UI.
 const tokenDivId = 'token_div';
@@ -74,24 +74,24 @@ const permissionDivId = 'permission_div';
 // - the user clicks on an app notification created by a service worker
 //   `messaging.onBackgroundMessage` handler.
 
-getToken(messaging, { vapidKey : vapidKey }).then((currentToken) => {
-  if (currentToken) {
-    console.log('curr',currentToken)
-    // Send the token to your server and update the UI if necessary
-    // ...
-  } else {
-    // Show permission request UI
-    console.log('No registration token available. Request permission to generate one.');
-    // ...
-  }
-}).catch((err) => {
-  console.log('An error occurred while retrieving token. ', err);
-  // ...
-});
-onMessage(messaging, (payload) => {
-  console.log('Message received. ', payload);
-  // Update the UI to include the received message.
-});
+// getToken(messaging, { vapidKey : vapidKey }).then((currentToken) => {
+//   if (currentToken) {
+//     console.log('curr',currentToken)
+//     // Send the token to your server and update the UI if necessary
+//     // ...
+//   } else {
+//     // Show permission request UI
+//     console.log('No registration token available. Request permission to generate one.');
+//     // ...
+//   }
+// }).catch((err) => {
+//   console.log('An error occurred while retrieving token. ', err);
+//   // ...
+// });
+// onMessage(messaging, (payload) => {
+//   console.log('Message received. ', payload);
+//   // Update the UI to include the received message.
+// });
   return (
     <StyledLogin>
       <div className='position-relative'>
