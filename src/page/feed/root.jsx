@@ -50,7 +50,7 @@ const HideRightSideURl = [
 ]
 const FeedRoot = () => {
   const userData = useSelector((state) => state.auth.user_data)
-  const userLoginData = useSelector((state) => state.auth.userLogin_data.data.user)
+  const userLoginData = useSelector((state) => state.auth.userLogin_data?.data?.user || state.auth.userLogin_data?.data?.data?.user)
   const [dimensions, setDimensions] = useState(0);
   const [hideRightSide, setHideRightSide] = useState(false)
   const location = useLocation();

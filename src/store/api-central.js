@@ -22,7 +22,7 @@ export async function sendAPI(endpoint, entry, data,postStyle) {
 
 console.log('data :>> ', data);
 
-let api = `/api/${API[endpoint]}`
+let api = `/v2/api/${API[endpoint]}`
 if(postStyle){
   console.log('postStyle :>> ', postStyle);
   api = `${api}${postStyle}`

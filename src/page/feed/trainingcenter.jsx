@@ -14,6 +14,7 @@ import { StyledTrainingCenter } from "../../theme"
 import { CheckMediaWidth, PageHeader, TextCom } from "../../component"
 
 import Muscle from '../../../assets/muscle.svg'
+import GymvideoImg from '../../../assets/gymvideo.svg'
 import ProfileImg from '../../../assets/profileimg.svg'
 import Training from '../../../assets/training.svg'
 import TrainerProfile from '../../../assets/trainerprofile.svg'
@@ -25,7 +26,7 @@ import Workout from '../../../assets/workout.svg'
 const TrainingCenter = () => {
   const navigate = useNavigate()
   const dispatch = useDispatch()
-  const selector = useSelector((state) => state.auth)
+  const userData = useSelector((state) => state.auth.user_data)
   const [data, setData] = useState([])
   const [onPlay, setOnPlay] = useState(0)
   const [modal, setModal] = useState(false)
@@ -93,20 +94,26 @@ const TrainingCenter = () => {
       </div>
       <div className="container-fluid mb-5">
         <div className="d-flex justify-content-start align-items-center gap-5 w-100 mb-4">
-          
+          {
+            userData.client_type === 'gym_member' &&
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate("/app/workout")}>
             <div className="workout-function">
               <img src={Workout} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Workout</TextCom>
           </div>
+          }
+          
 
+          {
+            userData.client_type === 'trainer' &&
           <div className="d-flex flex-column justify-content-center align-items-center gap-3">
             <div className="workout-function">
               <img src={Training} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Training</TextCom>
           </div>
+          }
 
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate('/app/add-food')}>
             <div className="workout-function">

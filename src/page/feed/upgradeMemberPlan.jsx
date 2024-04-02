@@ -27,7 +27,10 @@ const UpgradeMemberPlan = () => {
       });
       if (location.state?.from === undefined) {
         final = final.filter((val) => val.data_type === 'member');
-      } else {
+      } else if(location.state?.from === 'shop'){
+        final = final.filter((val) => val.data_type === 'shop');
+      }
+       else {
         final = final.filter((val) => val.data_type === 'trainer');
       }
       setResult(final)

@@ -148,7 +148,7 @@ const Shop = () => {
               <div className="mt-4 d-flex justify-content-end align-items-center">
                 {/* <TextCom color={'#D4AF37'}>Your remaining post count : 2</TextCom> */}
                 <div className="d-flex align-items-center gap-3">
-                  <div className="bg-color">
+                  <div className="bg-color cursor-pointer" onClick={() => navigate('/app/upgrade-member-plan', { state: { from: 'shop' } })}>
                     <FaArrowUp size={24} />
                   </div>
                   {

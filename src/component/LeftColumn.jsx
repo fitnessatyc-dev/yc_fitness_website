@@ -27,22 +27,23 @@ const LefColumn = () => {
   const CheckRole = _ => {
     const role = userData?.member_plan_id?.member_type;
     console.log('role', role)
-    if (!role) return <></>;
-    if (role === 'Gold') {
-      return (
-        <>
-          <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
-          <AiFillGold fill="#ffd500 " />
-        </>
-      )
-    } else if (role === 'Diamond') {
-      return (
-        <>
-          <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
-          <GiCutDiamond fill="#ffd500 " />
-        </>
-      )
-    }
+    // if (!role) return <></>;
+    return <TextCom color={'#ffd500'}>{role}</TextCom>
+    // if (role === 'Gold') {
+    //   return (
+    //     <>
+    //       <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+    //       <AiFillGold fill="#ffd500 " />
+    //     </>
+    //   )
+    // } else if (role === 'Diamond') {
+    //   return (
+    //     <>
+    //       <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+    //       <GiCutDiamond fill="#ffd500 " />
+    //     </>
+    //   )
+    // }
   }
   return (
     <StyledLeftColumn>
@@ -95,7 +96,7 @@ const LefColumn = () => {
             </div>
             <div className="menu-tab">
               <NavLink to={'/app/terms_condition'} className='w-100'>
-                <ButtonCom icon={<BiMessageRoundedError size={23} />} className='menu-tab p-3'>Terms & Condition</ButtonCom>
+                <ButtonCom icon={<BiMessageRoundedError size={23} />} className='menu-tab p-3'>Terms&Condition</ButtonCom>
               </NavLink>
             </div>
             <div className="menu-tab">

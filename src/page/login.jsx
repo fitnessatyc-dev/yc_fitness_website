@@ -54,7 +54,7 @@ export default function Login() {
       setResult({ status: false, showHide: true, message: 'Username or Password was wrong!' })
     } else {
       console.log('res.payload.data', res.payload.data)
-      await dispatch(GetUser(res.payload.data.user.id))
+      await dispatch(GetUser(res.payload.data?.user?.id  || res.payload.data?.data?.user?.id))
       setResult({ status: true, showHide: true, message: 'Login SuccessFull!' })
       navigate('/app', { state: { message: `${formData.phone} Logged In` } })
     }

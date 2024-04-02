@@ -10,8 +10,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   server: {
     proxy: {
-      '^/api/.*': {
-        target: 'https://odoo.ycfitness.xyz/v2/api',
+      '^/v2/api/.*': {
+        target: 'https://odoo.ycfitness.xyz',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path.replace(/^\/api/, ''),

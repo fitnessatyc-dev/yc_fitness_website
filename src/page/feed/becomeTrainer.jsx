@@ -13,7 +13,7 @@ import Swal from "sweetalert2";
 import { trainerRequestUpdate } from "../../store";
 
 const BecomeATrainer = () => {
-  const { data } = useSelector((state) => state.auth.userLogin_data)
+  const { data } = useSelector((state) => state.auth.userLogin_data?.data || state.auth.userLogin_data)
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const [popup, setpopup] = useState(false)

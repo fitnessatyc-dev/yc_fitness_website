@@ -227,7 +227,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
         }
         <div className={`d-flex flex-column ${sharepost && 'post mt-3'}`}>
           <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
-            <div className='d-flex justify-content-start align-items-center gap-2'>
+            <div className='d-flex justify-content-start align-items-center gap-2 w-100'>
               {/* <Img
                 src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50}
                 loader={<h1>Hey</h1>}
@@ -242,10 +242,12 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
                 }}
               /> */}
 
-              <img src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50}  onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}/>
-              <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                <div className="d-flex justify-content-start align-items-center gap-1">
+              <img src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50} className='cursor-pointer'  onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)} style={{borderRadius:'50%'}}/>
+              <div className="d-flex justify-content-start align-items-start flex-column gap-1 w-100">
+                <div className="d-flex justify-content-between align-items-center gap-1 cursor-pointer w-100" onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}>
                   <TextCom color={'#D4AF37'} size={20}>{sharepost ? item.share_post_id.partner_id?.name : item.partner_id.name}</TextCom>
+                 {item.view_type === 'public' ? <>&#x1F310;</> : item.view_type === 'friend' ? <> &#129485;</> : <>&#128274;</> }
+                 
                   {/* <GiCutDiamond fill="#b9f2ff " /> */}
                 </div>
                 {/* <br /> */}

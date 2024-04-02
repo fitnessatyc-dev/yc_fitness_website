@@ -131,7 +131,7 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated }) => {
           </div>
           <br />
           <div className='d-flex justify-content-start align-items-center gap-2'>
-            <img src={userData.cover_photo} alt="" width={50} height={50} />
+            <img src={userData.image_1920} alt="" width={50} height={50} style={{borderRadius:'50px'}} />
             <div className="d-flex justify-content-start align-items-start flex-column gap-1">
               <div className="d-flex justify-content-start align-items-center gap-1">
                 <TextCom color={'#D4AF37'} size={20}>{userData.name}</TextCom>
