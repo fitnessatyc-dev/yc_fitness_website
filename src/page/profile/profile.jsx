@@ -10,7 +10,7 @@ import PureModal from 'react-pure-modal';
 
 import { TextCom, ButtonCom, Post, ProfileBlock } from '../../component'
 import { useDispatch, useSelector } from 'react-redux';
-import { getBlockList, getCheckFriendList, getMainPost, getPartnerImage, sendFeedBack } from '../../store';
+import { getBlockList, getCheckFriendList, getMainPost, getPartnerImage, sendFeedBack, userBlockUnblock } from '../../store';
 import { useNavigate, useParams } from 'react-router-dom';
 
 const MainProfile = () => {
@@ -64,7 +64,9 @@ const MainProfile = () => {
       // "limit": 10,
       "order": "create_date desc"
     }
+    
     const res = await dispatch(getBlockList(obj))
+    console.log('res',res)
     setBlockList(res.payload.data.results)
   }
 
@@ -78,6 +80,15 @@ const MainProfile = () => {
     }
     const res = await dispatch(getPartnerImage(obj))
     setImageList(res.payload.data.result)
+  }
+  const blockControl = async (id) =>{
+    const obj = {
+      "action": "unblock",
+      "block_partner_id": id
+    }
+    const res = await dispatch(userBlockUnblock(obj))
+    setBlockListModal(false)
+
   }
   return (
     <StyledProfileHome>
@@ -150,10 +161,13 @@ const MainProfile = () => {
             <br />
             {
               blockList.length > 0 && blockList.map((item,idx)=>(
-                <div>
-                <img src={item.to_partner_id.image_1920} width={50} height='auto' key={idx} alt="" />
+                <div className="d-flex justify-content-between align-items-start">
+                <div className='d-flex gap-2 mb-4 justify-content-start align-items-center'>
+                <img src={item.to_partner_id.image_1920} width={50} height={50} style={{borderRadius:'50%'}} key={idx} alt="" />
                 <TextCom>{item.to_partner_id.name}</TextCom>
-                <br />
+                {/* <br /> */}
+                </div>
+                <ButtonCom bordercolor={'black'} onClick={()=>blockControl(item.to_partner_id.id)}>Unblock</ButtonCom>
                 </div>
               ))
             }

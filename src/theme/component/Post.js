@@ -100,6 +100,14 @@ export const StyledPost = styled.div`
     background-color: #D4AF37;
     border-radius: 8px;
     height: 0;
+    .blocked{
+      &:active{
+        color: red;
+      }
+      &:visited{
+        color: red;
+      }
+    }
   }
   &:hover{
     .comment-func-block{

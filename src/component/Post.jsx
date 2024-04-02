@@ -23,7 +23,7 @@ import { CheckMediaWidth } from './CheckMediaWidth';
 import { PostFuncModal } from './PostFuncModal';
 import { SharePreview } from './SharePreview';
 import { useDispatch, useSelector } from 'react-redux';
-import { getCreateReport, sendDeletePost, sendWhoReacted, sendWhoShared, sendWhoViewed } from '../store/social/socialSlice';
+import { getCreateReport, sendDeletePost, sendWhoReacted, sendWhoShared, sendWhoViewed, userBlockUnblock } from '../store/social/socialSlice';
 import { createRemoveReact } from '../store';
 import { EditPostModal } from './EditPost';
 import { ButtonCom } from './ButtonCom';
@@ -184,6 +184,16 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
   }
   console.log(choseReportID,'dataaa')
   console.log('itemmm',item)
+
+  const blockControl = async (id) =>{
+    const obj = {
+      "action": "create",
+      "block_partner_id": id
+    }
+    const res = await dispatch(userBlockUnblock(obj))
+    // setBlockListModal(false)
+
+  }
   return (
     <StyledPost>
       <div className="post position-relative">
@@ -257,17 +267,23 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
                 <TextCom color={'#D4AF37'} size={16}>{sharepost ? item.share_post_id?.caption : item.caption}</TextCom>
               </div>
             </div>
-            {
-              !sharepost && loggedPartnerID === item.partner_id.id &&
+              <div style={{position:'absolute',top:'14px',right:'26px'}}>
               <div className='position-relative hover-func'>
                 <BsThreeDotsVertical fill='#D4AF37' size={25} />
+            {
+              !sharepost && loggedPartnerID === item.partner_id.id ?
                 <div className="comment-func-block">
                   <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('own', item)}>Edit</TextCom>
                   <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
-                
                 </div>
-              </div>
+                :
+                <div className="comment-func-block">
+                  <TextCom size={16} className={'fw-bold blocked'} onClick={() => blockControl(item.partner_id.id)} >Block</TextCom>
+                  <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => setReportModal({mode:true,item})}>Report</TextCom>
+                </div>
             }
+              </div>
+              </div>
           </div>
           <div>
             <div className='cursor-pointer'>
