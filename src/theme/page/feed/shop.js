@@ -40,7 +40,7 @@ export const StyledShop = styled.div`
 }
 
 .modalForm{
-    background-color: #D4AF37;
+    background-color: black;
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;

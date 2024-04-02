@@ -56,6 +56,12 @@ const TrainingCenter = () => {
     <StyledTrainingCenter className='container-fluid'>
       <PageHeader />
 
+
+
+      {
+        
+          userData.client_type !== 'gym_member' && userData.client_type !== 'trainer' &&
+        <>
       <div className="container-fluid d-flex justify-content-between align-items-center mb-4">
         <div className="cursor-pointer d-flex justify-content-center align-items-center gap-2 pe-auto">
           <div className='d-flex justify-content-center align-items-center gap-3' onClick={() => navigate('/app/upgrade-member-plan', { state: { from: 'upgrade' } })}>
@@ -74,7 +80,6 @@ const TrainingCenter = () => {
           </Link>
         </div>
       </div>
-
       <div className='container-fluid'>
         <div className="d-flex justify-content-between align-items-center">
           <TextCom color={'#D4AF37'} size={24} className='mb-4'>Hire a Trainer</TextCom>
@@ -92,13 +97,16 @@ const TrainingCenter = () => {
           </div>
         </div>
       </div>
+      </>
+      }
+
       <div className="container-fluid mb-5">
-        <div className="d-flex justify-content-start align-items-center gap-5 w-100 mb-4">
+        <div className="d-flex justify-content-between align-items-center gap-5 w-100 mb-4">
           {
             userData.client_type === 'gym_member' &&
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate("/app/workout")}>
             <div className="workout-function">
-              <img src={Workout} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
+              <img src={Workout} width={`${CheckMediaWidth() ? '180' : '180'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Workout</TextCom>
           </div>
@@ -109,7 +117,7 @@ const TrainingCenter = () => {
             userData.client_type === 'trainer' &&
           <div className="d-flex flex-column justify-content-center align-items-center gap-3">
             <div className="workout-function">
-              <img src={Training} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
+              <img src={Training} width={`${CheckMediaWidth() ? '180' : '180'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Training</TextCom>
           </div>
@@ -117,14 +125,14 @@ const TrainingCenter = () => {
 
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate('/app/add-food')}>
             <div className="workout-function">
-              <img src={AddFood} width={`${CheckMediaWidth() ? '40' : '80'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
+              <img src={AddFood} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Add Food</TextCom>
           </div>
 
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate('/app/add-water')}>
             <div className="workout-function">
-              <LuGlassWater stroke='black' size={`${CheckMediaWidth() ? '40' : '80'}`} />
+              <LuGlassWater stroke='black' size={`${CheckMediaWidth() ? '150' : '150'}`} />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Add Water</TextCom>
           </div>
@@ -134,10 +142,13 @@ const TrainingCenter = () => {
             <img src={TrainerProfile} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
             <TextCom size={18}>Trainer Profile</TextCom>
           </div>
+          {
+             userData.client_type !== 'trainer' &&
           <Link to={'/app/upgrade-member-plan'} className="workout-video" style={{ width: 'fit-content' }}>
             <img src={ChangeMemberPlan} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
             <TextCom size={18} color='black'>Change Member Plan</TextCom>
           </Link>
+          }
         </div>
 
       </div>

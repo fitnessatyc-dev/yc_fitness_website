@@ -216,17 +216,17 @@ const Shop = () => {
       >
         <div className="modalForm">
           <div className="d-flex justify-content-between align-items-center headerOfmodal">
-            <TextCom className={'fw-bold'} size={22}>Fill require field to proceed</TextCom>
+            <TextCom className={'fw-bold'} color={'#D4AF37'} size={22}>Fill require field to proceed</TextCom>
             <div className="cursor-pointer">
-              <RxCross2 size={20} onClick={() => setShowModal(false)} className="" />
+              <RxCross2 size={20} onClick={() => setShowModal(false)} className="" style={{stroke:'#D4AF37', strokeWidth:'3px'}} />
             </div>
 
           </div>
           <div className="px-4 py-4">
 
             <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-              <TextCom>Shop Name :</TextCom>
-              <div className="input-style border-custom-dark">
+              <TextCom  color={'#D4AF37'}>Shop Name :</TextCom>
+              <div className="input-style">
                 <input
                   type="text"
                   id="shopname"
@@ -237,7 +237,7 @@ const Shop = () => {
               </div>
             </div>
             <div className="flex-input d-flex justify-content-between mb-5 mt-3">
-              <TextCom>Shop Image : </TextCom>
+              <TextCom  color={'#D4AF37'}>Shop Image : </TextCom>
               <ImageUploading
                 value={images}
                 onChange={onChange}

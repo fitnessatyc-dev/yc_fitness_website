@@ -186,7 +186,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
   console.log('itemmm',item)
   return (
     <StyledPost>
-      <div className="post">
+      <div className="post position-relative">
         {
           sharepost &&
           <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
@@ -246,7 +246,9 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
               <div className="d-flex justify-content-start align-items-start flex-column gap-1 w-100">
                 <div className="d-flex justify-content-between align-items-center gap-1 cursor-pointer w-100" onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}>
                   <TextCom color={'#D4AF37'} size={20}>{sharepost ? item.share_post_id.partner_id?.name : item.partner_id.name}</TextCom>
+                 <div className='position-absolute' style={{top:'15px',right:'10px'}}>
                  {item.view_type === 'public' ? <>&#x1F310;</> : item.view_type === 'friend' ? <> &#129485;</> : <>&#128274;</> }
+                 </div>
                  
                   {/* <GiCutDiamond fill="#b9f2ff " /> */}
                 </div>
