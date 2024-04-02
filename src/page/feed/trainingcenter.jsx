@@ -14,7 +14,6 @@ import { StyledTrainingCenter } from "../../theme"
 import { CheckMediaWidth, PageHeader, TextCom } from "../../component"
 
 import Muscle from '../../../assets/muscle.svg'
-import GymvideoImg from '../../../assets/gymvideo.svg'
 import ProfileImg from '../../../assets/profileimg.svg'
 import Training from '../../../assets/training.svg'
 import TrainerProfile from '../../../assets/trainerprofile.svg'

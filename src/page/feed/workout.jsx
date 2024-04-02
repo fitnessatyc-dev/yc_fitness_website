@@ -9,7 +9,6 @@ import PureModal from 'react-pure-modal';
 import { AiOutlineArrowUp, AiFillPlayCircle } from 'react-icons/ai'
 import { PageHeader, TextCom, CheckMediaWidth } from "../../component"
 import { StyledWorkout } from "../../theme"
-import GymvideoImg from '../../../assets/gymvideo.svg'
 import { useDispatch, useSelector } from 'react-redux';
 import { getPersonalWorkOutVideo } from '../../store';
 

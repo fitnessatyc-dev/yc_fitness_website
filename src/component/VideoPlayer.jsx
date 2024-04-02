@@ -1,5 +1,4 @@
 import ReactPlayer from 'react-player/youtube'
-import GymVideo from '../../assets/gymvideo.mp4'
 const VideoPlayer = ()=>{
 return(
   <>

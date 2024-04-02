@@ -19,7 +19,6 @@ import ProfileImg from '../../assets/profileimg.svg'
 import Motorcycle from '../../assets/motorcycle.svg'
 import paris from '../../assets/paris.jpeg'
 import ycbanner from '../../assets/ycbanner.jpeg'
-import GymVideo from '../../assets/gymvideo.mp4'
 import { CheckMediaWidth } from './CheckMediaWidth';
 import { PostFuncModal } from './PostFuncModal';
 import { SharePreview } from './SharePreview';

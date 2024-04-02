@@ -17,7 +17,6 @@ import ProfileImg from '../../../assets/profileimg.svg'
 import Motorcycle from '../../../assets/motorcycle.svg'
 import paris from '../../../assets/paris.jpeg'
 import ycbanner from '../../../assets/ycbanner.jpeg'
-import GymVideo from '../../../assets/gymvideo.mp4'
 import { useLayoutEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import { commentList, createRemoveReact, getMainPost, mainCommentCreate } from "../../store";
