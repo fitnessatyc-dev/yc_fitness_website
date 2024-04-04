@@ -54,6 +54,7 @@ export const endpoint = {
   checkPartnerImage: 'model/res.partner/execute-kw/get_partner_images',
   friendStatus : 'model/yc.friend.request',
   createFriend : 'model/yc.friend.request/create',
-  staticData : 'model/yc.dashboard'
+  staticData : 'model/yc.dashboard',
+  trainerProfile : 'model/res.users'
   // userInfo: 'model/res.users/detail'
 }

@@ -147,8 +147,8 @@ const OtherProfile = () => {
             <br />
             {
               friendList.length > 0 && friendList.map((item,idx)=>(
-                <div onClick={()=> navigate(`/profile/${otherUserID}/${otherPartnerID}`)}>
-                <img src={item.cover_photo} width={50} height='auto' key={idx} alt="" />
+                <div  className='d-flex justify-content-start align-items-start gap-3 mb-3'>
+                <img src={item.cover_photo} width={50}  style={{borderRadius:'50%'}} height='auto' key={idx} alt="" />
                 <TextCom>{item.name}</TextCom>
                 <br />
                 </div>

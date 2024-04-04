@@ -29,6 +29,7 @@ const FeedHome = () => {
   const [sendCreated, setSendCreated] = useState(false);
   const [postList, setPostList] = useState([])
   const [offset,setOffset] = useState(0)
+  const [apiSending,setApiSending]=useState(false)
   const [category,setCategory] = useState('home')
   useEffect(() => {
     location.state ? setpopup(true) : setpopup(false)
@@ -36,26 +37,35 @@ const FeedHome = () => {
   }, [location])
 
   const apiCalling = async () => {
+    console.log('foset',offset)
+    setApiSending(true)
     const obj = {
       filters: `[('post_category','=','${category}')]`,
-      offset: 0,
-      limit: 10,
+      offset: offset,
+      limit: offset+10,
       order: "create_date desc"
     }
     const result = await dispatch(getMainPost(obj))
     console.log('result api calling', result)
-    setPostList(result.payload.data.results)
+    setPostList((prev)=>[...prev,...result.payload.data.results])
+    setApiSending(false)
   }
+  console.log('postList',postList)
   const reportCategoryCalling = async ()=>{
     await dispatch(getReportCategory())
   }
   useEffect(() => {
     apiCalling()
-  }, [sendCreated,category])
+  }, [sendCreated,category,offset])
+  useEffect(()=>{
+    setOffset(0)
+    setPostList([])
+  },[category])
   useEffect(() => {
     apiCalling()
     reportCategoryCalling()
     // offsetChange()
+      checkScroll();
   }, [])
 
   // useEffect(()=>{
@@ -65,13 +75,36 @@ const FeedHome = () => {
   // },[offset])
 
 
+  function checkScroll() {
+    
+    const target = document.getElementById('target');
+    const scrollable = document.querySelector('.scrollable');
+    scrollable.addEventListener('scroll',()=>{
+      const scrollableRect = scrollable.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      console.log('hello')
+      if (targetRect.top < scrollableRect.bottom && targetRect.bottom > scrollableRect.top) {
+      
+        target.textContent = 'Div is in view!';
+      if(apiSending === false){
+        setOffset(offset+10)
+      }
+      } else {
+        //if desire div is not in scroll view to implement when u want to add condt
+        target.textContent = 'Div is not in view';
+      }
+    })
+  }
+  
+
   useLayoutEffect(() => {
     function updateSize() {
       setDimensions(window.innerHeight);
     }
     window.addEventListener("resize", updateSize);
     updateSize();
-
+    
+    
     return () => window.removeEventListener("resize", updateSize);
   }, [])
 
@@ -86,6 +119,7 @@ const FeedHome = () => {
       </div>
     )
   }
+
   return (
     <StyledMainHome>
       <div className="container-fluid">
@@ -100,21 +134,26 @@ const FeedHome = () => {
               </div>
               <LuImagePlus stroke="#D4AF37" size={35} />
             </div>
-            <div className="Post" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 140 : 170}`}px` }}>
+            <div className="Post scrollable" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 140 : 170}`}px` }}>
               {
                 popup &&
                 <div className="alert alert-warning alert-dismissible fade show" role="alert">
-                  <strong>{location?.state?.message || 'hello'}</strong>
+                  <strong>{location?.state?.message || 'Welcome'}</strong>
                   <button type="button" className="btn-close" data-bs-dismiss="alert" aria-label="Close" onClick={() => setpopup((prev) => !prev)} />
                 </div>
               }
               {
                 postList.map((item, idx) => (
-                  <Post item={item} sharepost={item.share_post_id.id !== null ? true : false} loggedPartnerID={userData.partner_id} sendCreated={setSendCreated} />
-
+                  <Post item={item} sharepost={item?.share_post_id?.id !== null ? true : false} loggedPartnerID={userData.partner_id} sendCreated={setSendCreated} />
                 ))
               }
 
+              <div className="d-flex justify-content-center align-items-center w-100" >
+              <div class="loader" />
+              </div>
+              <div class="target" id="target">
+                <TextCom color={'#D4AF37'} size={22} ></TextCom>
+                </div>
               {/* <Post />
               <Post />
               <Post sharepost /> */}

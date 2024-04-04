@@ -98,4 +98,10 @@ overflow-y:scroll;
   }
 }
 }
+.tainer-list-modal{
+  background: #D4AF37;
+    padding: 10px;
+    border-radius: 10px;
+    width: 400px;
+}
 `

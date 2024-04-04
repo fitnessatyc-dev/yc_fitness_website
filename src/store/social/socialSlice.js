@@ -82,6 +82,12 @@ export const getPartnerImage =  createAsyncThunk('socialSlice/checkPartnerImage'
     return res.result
   })
 })
+
+export const getAllTrainerProfile =  createAsyncThunk('socialSlice/trainerProfile', async (data) => {
+  return await sendAPI('trainerProfile', 'POST', data).then((res) => {
+    return res.result
+  })
+})
 const SocialSlice = createSlice({
   name: 'socialSlice',
   initialState,

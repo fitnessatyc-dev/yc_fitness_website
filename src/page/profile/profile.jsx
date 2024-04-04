@@ -40,6 +40,7 @@ const MainProfile = () => {
   const FriendListApiCalling = async ()=>{
     const res =await dispatch(getCheckFriendList(userData.id))
   }
+  console.log('friendList',friendList)
   useEffect(() => {
     apiCalling()
   }, [makeFunc])
@@ -192,8 +193,8 @@ const MainProfile = () => {
             <br />
             {
               friendList.length > 0 && friendList.map((item,idx)=>(
-                <div onClick={()=> navigate(`/profile/${otherUserID}/${otherPartnerID}`)}>
-                <img src={item.cover_photo} width={50} height='auto' key={idx} alt="" />
+                <div className='d-flex justify-content-start align-items-start gap-3 mb-3'>
+                <img src={item.cover_photo} width={50} height='auto' style={{borderRadius:'50%'}} key={idx} alt="" />
                 <TextCom>{item.name}</TextCom>
                 <br />
                 </div>

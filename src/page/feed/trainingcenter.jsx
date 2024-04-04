@@ -9,7 +9,7 @@ import { BsFillArrowUpSquareFill } from 'react-icons/bs'
 import { TfiHeadphoneAlt } from 'react-icons/tfi'
 import { AiOutlineArrowUp, AiFillPlayCircle } from 'react-icons/ai'
 import { LuGlassWater } from 'react-icons/lu'
-import { GetUser, bankInfoAPI, getPersonalWorkOutVideo, userLogin } from '../../store'
+import { GetUser, bankInfoAPI, getAllTrainerProfile, getPersonalWorkOutVideo, userLogin } from '../../store'
 import { StyledTrainingCenter } from "../../theme"
 import { CheckMediaWidth, PageHeader, TextCom } from "../../component"
 
@@ -30,17 +30,23 @@ const TrainingCenter = () => {
   const [data, setData] = useState([])
   const [onPlay, setOnPlay] = useState(0)
   const [modal, setModal] = useState(false)
-
+  const [trainer,setTrainer]=useState([])
+  const [trainerListModal,setTrainerListModal] = useState(false)
     const CallApi =async ()=>{
-      console.log('did')
         await dispatch(bankInfoAPI());
       
         const obj = {
-          "filters": "[('place','=','home'),('free_video','=',True)]",
+          filters: "[('place','=','home'),('free_video','=',True)]",
       }
       const result = await dispatch(getPersonalWorkOutVideo(obj))
-  
       setData(result.payload.data.results)
+
+      const obj2={
+        filters: "[('client_type','=','trainer'),('trainer_request_id','!=',None)]"
+      }
+      const result2 = await dispatch(getAllTrainerProfile(obj2))
+      setTrainer(result2.payload.data.results)
+
     }
 
   useEffect(() => {
@@ -83,30 +89,39 @@ const TrainingCenter = () => {
       <div className='container-fluid'>
         <div className="d-flex justify-content-between align-items-center">
           <TextCom color={'#D4AF37'} size={24} className='mb-4'>Hire a Trainer</TextCom>
-          <BiRightArrowAlt fill="#D4AF37" size={40} className='mb-4' />
+          <BiRightArrowAlt fill="#D4AF37" size={40} className='mb-4 cursor-pointer' onClick={()=>setTrainerListModal(true)}/>
         </div>
 
         <div className="hire-a-trainer mb-4">
-          <div className="hire-a-trainer-card">
+          {
+            trainer.map((item,idx)=>{
+            if(idx<3){
+              return(
+          <div className="hire-a-trainer-card cursor-pointer" onClick={()=>navigate(`/profile/${item.id}/${item.partner_id}`)}>
+            <img src={item.image_1920} width={100} height={100} alt="" style={{borderRadius:'8px'}}/>
+            <TextCom color={'#D4AF37'} align={'center'} size={18}>{item.name}</TextCom>
+          </div>
+              )
+            }
+})
+          }
+          {/* <div className="hire-a-trainer-card">
             <img src={GymvideoImg} width={100} height={100} className='img-fluid' alt="" />
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Tin Mg</TextCom>
-          </div>
-          <div className="hire-a-trainer-card">
-            <img src={GymvideoImg} width={100} height={100} className='img-fluid' alt="" />
-            <TextCom color={'#D4AF37'} align={'center'} size={18}>Tin Mg</TextCom>
-          </div>
+          </div> */}
         </div>
       </div>
       </>
       }
-
+      {
+        userData.client_type !== 'user' &&
       <div className="container-fluid mb-5">
         <div className="d-flex justify-content-between align-items-center gap-5 w-100 mb-4">
           {
             userData.client_type === 'gym_member' &&
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate("/app/workout")}>
             <div className="workout-function">
-              <img src={Workout} width={`${CheckMediaWidth() ? '180' : '180'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
+              <img src={Workout} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Workout</TextCom>
           </div>
@@ -117,7 +132,7 @@ const TrainingCenter = () => {
             userData.client_type === 'trainer' &&
           <div className="d-flex flex-column justify-content-center align-items-center gap-3">
             <div className="workout-function">
-              <img src={Training} width={`${CheckMediaWidth() ? '180' : '180'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
+              <img src={Training} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Training</TextCom>
           </div>
@@ -152,6 +167,7 @@ const TrainingCenter = () => {
         </div>
 
       </div>
+      }
 
       <section className="container">
         <TextCom color={'#D4AF37'} className='mb-3' size={20}>Free videos</TextCom>
@@ -197,7 +213,32 @@ const TrainingCenter = () => {
         </div>
       </PureModal>
 
+      <PureModal
+        replace={true}
+        isOpen={trainerListModal}
+        scrollable={true}
+        onClose={() => {
+          setTrainerListModal(false);
+          return true;
+        }}
+      >
 
+        <div className="modalForm tainer-list-modal">
+
+          <div className='cursor-pointer'>
+            <TextCom as='h2' size='40px'>All Trainer List</TextCom>
+            <br />
+            {
+            trainer.map((item)=>(
+          <div className="d-flex justify-content-start align-items-center gap-3 mb-4 cursor-pointer"  onClick={()=>navigate(`/profile/${item.id}/${item.partner_id}`)}>
+            <img src={item.image_1920} width={40} height={40} alt="" style={{borderRadius:'8px'}}/>
+            <TextCom align={'center'} size={18}>{item.name}</TextCom>
+          </div>
+            ))
+          }
+          </div>
+        </div>
+      </PureModal>
 
     </StyledTrainingCenter>
   )

@@ -2,6 +2,12 @@ import styled from "styled-components";
 
 export const StyledRightSideChatActivity = styled.div`
 
+.modalForm{
+  background: #D4AF37;
+    padding: 10px;
+    border-radius: 10px;
+    width: 400px;
+} 
 .right-side{
   /* height: 93.5vh; */
   /* position: fixed; */

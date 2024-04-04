@@ -1,4 +1,4 @@
-import { useState, useLayoutEffect } from "react";
+import { useState, useLayoutEffect, useEffect } from "react";
 import { BiRightArrowAlt } from "react-icons/bi";
 import { HiMiniUserGroup } from 'react-icons/hi2'
 import { IoMusicalNotes } from "react-icons/io5";
@@ -9,16 +9,23 @@ import { MdOutlineComputer } from "react-icons/md";
 import { PiPaintBrushDuotone } from "react-icons/pi";
 import { ImNewspaper } from "react-icons/im";
 import AungAung from '../../assets/aungaung.svg'
+import PureModal from 'react-pure-modal';
 
 import { TextCom } from "./TextCom";
 import { ButtonCom } from "./ButtonCom";
 import { CheckMediaWidth } from "./CheckMediaWidth";
 import { StyledRightSideChatActivity } from "../theme/component/RightSideChatActivity";
+import { getCheckFriendList } from "../store";
+import { useDispatch, useSelector } from "react-redux";
 
 
 const RightSideChatActivity = ({changeCategory = null}) => {
+  const dispatch = useDispatch()
+  const userData = useSelector((state) => state.auth.user_data);
   const [dimensions, setDimensions] = useState(0);
   const [activeTab,setActiveTab] = useState(null)
+  const [friendList,setFriendList] = useState([])
+  const [friendListsModal,setFriendListModal] = useState(false)
 
   useLayoutEffect(() => {
     function updateSize() {
@@ -28,11 +35,19 @@ const RightSideChatActivity = ({changeCategory = null}) => {
     updateSize();
     return () => window.removeEventListener("resize", updateSize);
   }, [])
+  const friendListFunc = async ()=>{
+    const res = await dispatch(getCheckFriendList(userData.id))
+    console.log(res,'res')
+    setFriendList(res.payload.data.results)
+  }
+  useEffect(()=>{
+    friendListFunc()
+  },[])
   const FriendInfo = ({ img, name, online }) => {
     return (
       <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
         <div className="d-flex justify-content-start align-items-center gap-3">
-          <img src={img} alt="" />
+          <img src={img}  width={50}  style={{borderRadius:'50%'}} alt="" />
           <TextCom color={'#D4AF37'}>{name}</TextCom>
         </div>
         <div className={`${online ? 'green' : 'red'}`}></div>
@@ -85,15 +100,18 @@ const RightSideChatActivity = ({changeCategory = null}) => {
         <section className="Friends px-4" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 330 : 300}`}px` }}>
           <div className="d-flex justify-content-between align-items-center mx-3 my-3">
             <TextCom color={'#D4AF37'} className={'mb-3'} size={'20'}>Friends</TextCom>
-            <div className="d-flex justify-content-center align-items-center mb-3">
+            <div className="d-flex justify-content-center align-items-center mb-3" onClick={()=>setFriendListModal(true)}>
               <TextCom color={'#D4AF37'} size={'20'}>See all</TextCom>
               <BiRightArrowAlt fill="#D4AF37" size={25} />
             </div>
           </div>
           <div className="friend-list">
-            {FriendInfo({ img: AungAung, name: 'Aung Aung', online: 'online' })}
-            {FriendInfo({ img: AungAung, name: 'Aung Aung' })}
-            {FriendInfo({ img: AungAung, name: 'Aung Aung' })}
+          {
+              friendList.length > 0 && friendList.map((item,idx)=>{
+                if(idx<3){
+                  return( FriendInfo({ img: item.cover_photo, name: item.name }))}
+})
+            }
           </div>
           <div className="break"></div>
           <div className="d-flex justify-content-between align-items-center mx-3 my-3">
@@ -126,6 +144,33 @@ const RightSideChatActivity = ({changeCategory = null}) => {
           </div>
         </section>
       </div>
+      <PureModal
+        replace={true}
+        isOpen={friendListsModal}
+        scrollable={true}
+        onClose={() => {
+          setFriendListModal(false);
+          return true;
+        }}
+      >
+
+        <div className="modalForm">
+
+          <div className='cursor-pointer'>
+            <TextCom as='h2' size='40px'>All Friend List</TextCom>
+            <br />
+            {
+              friendList.length > 0 && friendList.map((item,idx)=>(
+                <div className='d-flex justify-content-start align-items-start gap-3 mb-3'>
+                <img src={item.cover_photo} width={50} height='auto' style={{borderRadius:'50%'}} key={idx} alt="" />
+                <TextCom>{item.name}</TextCom>
+                <br />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </PureModal>
     </StyledRightSideChatActivity>
   )
 }
