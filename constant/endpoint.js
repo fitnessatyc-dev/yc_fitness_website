@@ -55,6 +55,10 @@ export const endpoint = {
   friendStatus : 'model/yc.friend.request',
   createFriend : 'model/yc.friend.request/create',
   staticData : 'model/yc.dashboard',
-  trainerProfile : 'model/res.users'
+  trainerProfile : 'model/res.users',
+  sendMessage :'mail/message/post',
+  getAllChannel : 'mail/init_messaging',
+  getSpecificMessage : 'mail/channel/messages',
+  getChannelID : 'web/dataset/call_kw'
   // userInfo: 'model/res.users/detail'
 }

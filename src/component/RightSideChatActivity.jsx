@@ -17,6 +17,8 @@ import { CheckMediaWidth } from "./CheckMediaWidth";
 import { StyledRightSideChatActivity } from "../theme/component/RightSideChatActivity";
 import { getCheckFriendList } from "../store";
 import { useDispatch, useSelector } from "react-redux";
+import { callAllChannel } from "../store/chat/chatSlice";
+import { Link } from "react-router-dom";
 
 
 const RightSideChatActivity = ({changeCategory = null}) => {
@@ -26,7 +28,7 @@ const RightSideChatActivity = ({changeCategory = null}) => {
   const [activeTab,setActiveTab] = useState(null)
   const [friendList,setFriendList] = useState([])
   const [friendListsModal,setFriendListModal] = useState(false)
-
+  const [groupList,setGroupList] = useState([])
   useLayoutEffect(() => {
     function updateSize() {
       setDimensions(window.innerHeight);
@@ -37,11 +39,17 @@ const RightSideChatActivity = ({changeCategory = null}) => {
   }, [])
   const friendListFunc = async ()=>{
     const res = await dispatch(getCheckFriendList(userData.id))
-    console.log(res,'res')
     setFriendList(res.payload.data.results)
+  }
+  const allChatList = async ()=>{
+    const res = await dispatch(callAllChannel())
+    const obj = [...res.payload.channels]
+    console.log('results',obj)
+    setGroupList(obj.reverse())
   }
   useEffect(()=>{
     friendListFunc()
+    allChatList()
   },[])
   const FriendInfo = ({ img, name, online }) => {
     return (
@@ -116,31 +124,25 @@ const RightSideChatActivity = ({changeCategory = null}) => {
           <div className="break"></div>
           <div className="d-flex justify-content-between align-items-center mx-3 my-3">
             <TextCom color={'#D4AF37'} className={'mb-3'} size={'20'}>Messages</TextCom>
-            <div className="d-flex justify-content-center align-items-center mb-3">
+            <Link to={`/chat-list`} className="d-flex justify-content-center align-items-center mb-3">
               <TextCom color={'#D4AF37'} size={'20'}>See all</TextCom>
               <BiRightArrowAlt fill="#D4AF37" size={25} />
-            </div>
+            </Link>
           </div>
           <div className="group">
-            <div className="groupItem mx-3 mb-3">
+            {
+              groupList.map((item,idx)=>(
+            <Link to={`/message/${item.id}`}  className="groupItem mx-3 mb-3" key={idx}>
               <div className="group-circle">
-                <HiMiniUserGroup size={30} />
+                <HiMiniUserGroup size={30} fill="black" />
               </div>
               <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                <TextCom color={'#D4AF37'} size={'18'}>Diamond Weight Loss</TextCom>
-                <TextCom color={'#D4AF37'}>Hi all</TextCom>
+                <TextCom color={'#D4AF37'} size={'18'}>{item.name}</TextCom>
+                {/* <TextCom color={'#D4AF37'}>Hi all</TextCom> */}
               </div>
-            </div>
-
-            <div className="groupItem mx-3 mb-3">
-              <div className="group-circle">
-                <HiMiniUserGroup size={30} />
-              </div>
-              <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                <TextCom color={'#D4AF37'} size={'18'}>Old Friends</TextCom>
-                <TextCom color={'#D4AF37'}>Lets Workout</TextCom>
-              </div>
-            </div>
+            </Link>
+              ))
+            }
           </div>
         </section>
       </div>

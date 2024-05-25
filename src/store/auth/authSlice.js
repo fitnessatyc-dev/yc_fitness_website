@@ -13,13 +13,19 @@ const initialState = {
 
 export const userLogin = createAsyncThunk('authSlice/userLogin', async (data, thunkAPI) => {
   console.log(data, 'data')
+  const userData = data;
   return await sendAPI('loginAPI', 'POST', data).then((res) => {
     console.log('res from slice:>> ', res);
     if (res.result && res.result.isFullFilled) {
       PostMemberPlan({ userIds: res.result?.data?.user?.id || res.result.data?.data?.user?.id })
       localStorage.setItem('token', 'logged')
     }
-    return res.result
+    const obj = {
+      ...res.result,
+      user : userData.phone,
+      pwd : userData.password
+    }
+    return obj
   }).catch((error) => {
     console.log('error :>> ', error);
     return error

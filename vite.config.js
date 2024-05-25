@@ -15,19 +15,40 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path.replace(/^\/api/, ''),
+        
       },
+      '^/api/.*': {
+        target: 'https://odoo.ycfitness.xyz',
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+        
+      },
+      // '^/websocket': {
+      //   target: '/159.223.74.41:8072',
+      //   // changeOrigin: true,
+      //   ws: true,
+      //   headers:{
+      //     'Origin': 'http://159.223.74.41:8072'
+      //   },
+      //   logLevel: 'debug', // Optional: Enable logging
+      //   rewrite: (path) => path.replace(/^\/websocket/, '/'), // Strip '/websocket' prefix
+      // }
     },
   },
   plugins: [react(), VitePWA({
     strategies: 'injectManifest',
-    injectManifest: {
-      injectionPoint: undefined
-    },
-    filename: 'firebase-messaging-sw.js',
-    devOptions: {
-      enabled: true
-    },
+      injectManifest: {
+        rollupFormat: 'iife',
+      },
+      registerType: 'autoUpdate',
+      srcDir: 'src',
+      filename: 'sw.js',
 
+      devOptions: {
+        enabled: true,
+        type: "module"
+      },
   }),
   
   ],

@@ -10,6 +10,7 @@ import memberplanSlice from "./memberplan/memberplanSlice";
 import shopSlice from "./shop/shopSlice"
 import fitnessSlice from "./fitness/fitnessSlice";
 import socialSlice from "./social/socialSlice";
+import chatSlice from "./chat/chatSlice";
 
 const reducers = combineReducers({
   other: otherSlice,
@@ -17,7 +18,8 @@ const reducers = combineReducers({
   memberPlan: memberplanSlice,
   shopSlice: shopSlice,
   fitness: fitnessSlice,
-  social: socialSlice
+  social: socialSlice,
+  chat : chatSlice
 })
 
 const persistConfig = {

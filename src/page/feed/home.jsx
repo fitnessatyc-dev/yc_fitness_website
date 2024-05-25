@@ -18,7 +18,7 @@ import { PiPaintBrushDuotone } from "react-icons/pi";
 import { ImNewspaper } from "react-icons/im";
 import ProfileImg from '../../../assets/profileimg.svg'
 import { getMainPost, getReportCategory } from "../../store";
-
+import WebSocketManager from "../../component/SocketController";
 const FeedHome = () => {
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.auth.user_data);
@@ -31,13 +31,14 @@ const FeedHome = () => {
   const [offset,setOffset] = useState(0)
   const [apiSending,setApiSending]=useState(false)
   const [category,setCategory] = useState('home')
+  const webSocketManager = WebSocketManager()
+
   useEffect(() => {
     location.state ? setpopup(true) : setpopup(false)
     return
   }, [location])
 
   const apiCalling = async () => {
-    console.log('foset',offset)
     setApiSending(true)
     const obj = {
       filters: `[('post_category','=','${category}')]`,
@@ -46,11 +47,9 @@ const FeedHome = () => {
       order: "create_date desc"
     }
     const result = await dispatch(getMainPost(obj))
-    console.log('result api calling', result)
     setPostList((prev)=>[...prev,...result.payload.data.results])
     setApiSending(false)
   }
-  console.log('postList',postList)
   const reportCategoryCalling = async ()=>{
     await dispatch(getReportCategory())
   }
@@ -66,6 +65,16 @@ const FeedHome = () => {
     reportCategoryCalling()
     // offsetChange()
       checkScroll();
+    webSocketManager.connect('09951385842','admin')
+
+    webSocketManager.addMessageHandler((data)=>{
+      console.log(data,'event')
+    })
+      // if( webSocketManager.websocket!== null) {
+      //   webSocketManager.websocket.onmessage = (event) => {
+      //  console.log('event',event)
+      // }
+      // };
   }, [])
 
   // useEffect(()=>{
@@ -82,12 +91,11 @@ const FeedHome = () => {
     scrollable.addEventListener('scroll',()=>{
       const scrollableRect = scrollable.getBoundingClientRect();
       const targetRect = target.getBoundingClientRect();
-      console.log('hello')
       if (targetRect.top < scrollableRect.bottom && targetRect.bottom > scrollableRect.top) {
       
-        target.textContent = 'Div is in view!';
+        target.textContent = '.';
       if(apiSending === false){
-        setOffset(offset+10)
+        setOffset((prev)=> prev+10)
       }
       } else {
         //if desire div is not in scroll view to implement when u want to add condt

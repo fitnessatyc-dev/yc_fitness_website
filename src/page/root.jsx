@@ -1,4 +1,4 @@
-import { Outlet, Link, useLoaderData, Form, redirect, NavLink, useNavigation, useSubmit, } from "react-router-dom";
+import { Outlet, Link, useLoaderData, Form, redirect, NavLink, useNavigation, useSubmit, useParams, useLocation, } from "react-router-dom";
 import { getContacts, createContact } from "../contacts";
 import { NavBarStyled } from "../theme";
 import { ButtonCom } from "../component";
@@ -26,6 +26,7 @@ export default function Root() {
   // const { contacts, q } = useLoaderData()
   const navigation = useNavigation();
   const submit = useSubmit();
+  const {id:hideNavBar} = useParams();
 
   const searching =
     navigation.location &&
@@ -40,7 +41,7 @@ export default function Root() {
 
   return (
     <>
-      <NavBarStyled className="container-fluid">
+      <NavBarStyled className={`container-fluid ${hideNavBar ? 'd-none' : ''}`}>
         <div className="row">
           <div className="col-md-4">
             <div className="d-flex justify-content-around align-items-center">
@@ -159,6 +160,7 @@ export default function Root() {
         </nav> */}
 
       </NavBarStyled>
+
       <div id="" className={
         navigation.state === "loading" ? "loading" : ""
       }>

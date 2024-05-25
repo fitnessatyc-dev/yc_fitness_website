@@ -1,5 +1,5 @@
 import { endpoint as API } from "../../constant/endpoint";
-export async function sendAPI(endpoint, entry, data,postStyle) {
+export async function sendAPI(endpoint, entry, data,postStyle,socket) {
 
   // let myHeaders = new Headers()
   // myHeaders.append('Content-Type', 'application/json')
@@ -21,8 +21,12 @@ export async function sendAPI(endpoint, entry, data,postStyle) {
 
 
 console.log('data :>> ', data);
-
-let api = `/v2/api/${API[endpoint]}`
+let api;
+if(socket){
+  api = `/api/${API[endpoint]}`
+}else{
+  api = `/v2/api/${API[endpoint]}`
+}
 if(postStyle){
   console.log('postStyle :>> ', postStyle);
   api = `${api}${postStyle}`

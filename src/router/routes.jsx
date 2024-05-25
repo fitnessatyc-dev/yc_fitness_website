@@ -13,6 +13,7 @@ import { ProfileRoot, MainProfile, ProfileFitness, ProfileShop, OtherProfile, Ot
 import { PostDetail } from '../page/post';
 import ForgotPassword from '../page/forgotPassword';
 import { PrivacyAndTerms } from '../page/privacyAndTerms';
+import { MessageList, OneToOneChat } from '../page/message';
 
 export const router = createBrowserRouter(createRoutesFromElements(
   <>
@@ -38,6 +39,15 @@ export const router = createBrowserRouter(createRoutesFromElements(
           path="forgot-password"
           element={< ForgotPassword />}
         />
+        <Route
+          path="message/:id"
+          element={<OneToOneChat/>}
+        />
+        <Route
+          path="chat-list"
+          element={<MessageList />}
+        />
+
         {/* <Route
         path="bank-info"
         element={< BankInfoPage/>}

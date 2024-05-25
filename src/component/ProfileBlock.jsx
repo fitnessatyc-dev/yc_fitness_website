@@ -22,6 +22,8 @@ import { ButtonCom } from './ButtonCom';
 import { StyledProfileBlock } from '../theme';
 import { GetUser, PostUser, cancelFriendStatus, checkFriendStatus, createFriendReq, forgotPassword, getBlockList, getCheckFriendList, otpValidate, userBlockUnblock } from '../store';
 import { copyToClipboard } from '../utils';
+import { callGroupChatID } from '../store/chat/chatSlice';
+import WebSocketManager from './SocketController';
 
 
 const ProfileBlock = ({otherProfile = false,getFriendList}) => {
@@ -37,6 +39,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
   const [blockList,setBlockList] = useState([])
   const [isBlockedUser,setIsBlockedUser] = useState(false)
   const [friendListsModal,setFriendListModal] = useState(false)
+  const [groupMessageId,setGroupMessageId] = useState(0)
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const [data, setData] = useState({
@@ -45,6 +48,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
     cover_photo: null,
     image_1920: null
   })
+  const webSocket = WebSocketManager();
   const CallApi = async()=>{
     const obj = {
       filters: `[('from_user_id','=',${userData.id})]`
@@ -92,11 +96,29 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
     CallblockList()
   }
 
+  const getChatID = async ()=>{
+    if(otherProfile === true){
+      const obj = {
+        model: "mail.channel",
+          method: "channel_get",
+          args: {},
+          path:"res.partner/im_search",
+          kwargs:{
+              partners_to:[Number(otherPartnerID)]
+          }
+      }
+      const res = await dispatch(callGroupChatID(obj))
+      if(res?.payload?.id) setGroupMessageId(res.payload.id)
+      console.log('getChatID',res.payload.id)
+    }
+  }
   useEffect(() => {
     dispatch(GetUser(userData?.id))
     CallApi()
     friendList()
     CallblockList()
+    getChatID()
+    webSocket.connect('aye','myint')
   }, [])
   const ShowPopup = async () => {
     const res = await dispatch(forgotPassword({ phone: userData?.phone }));
@@ -362,7 +384,8 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
 
             }
 
-              <ButtonCom className='px-3 mx-3' onClick={()=>blockControl()}>{isBlockedUser === false? 'Block' :'Unblock'}</ButtonCom>
+              {/* <ButtonCom className='px-3 mx-3' onClick={()=>blockControl()}>{isBlockedUser === false? 'Block' :'Unblock'}</ButtonCom> */}
+              <ButtonCom className='px-3 mx-3' onClick={()=>navigate(`/message/${groupMessageId}`)}>Message</ButtonCom>
               
               </>
             }

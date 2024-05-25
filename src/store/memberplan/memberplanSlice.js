@@ -90,6 +90,7 @@ export const trainerRequestUpdate = createAsyncThunk('memberPlanSlice/trainerReq
     return error
   })
 })
+
 const memberPlanSlice = createSlice({
   name: 'memberPlanSlice',
   initialState,
