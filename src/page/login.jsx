@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { BsFillTelephoneFill, BsKeyFill } from 'react-icons/bs'
 import { TbLogin } from 'react-icons/tb'
 import { MdCancel } from 'react-icons/md'
-import { messaging, vapidKey } from '../firebase/firebaseConfig';
+// import { messaging, vapidKey } from '../firebase/firebaseConfig';
 import YCBanner from '../../assets/ycbanner.jpeg'
 import { StyledLogin } from '../theme';
 import { GetUser, userLogin } from '../store';

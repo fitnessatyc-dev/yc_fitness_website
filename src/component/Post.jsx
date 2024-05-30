@@ -212,7 +212,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
               </div>
             </div>
               <div className='hover-func'>
-                <BsThreeDotsVertical fill='#D4AF37' size={25} />
+                {/* <BsThreeDotsVertical fill='#D4AF37' size={25} /> */}
                 <div className="comment-func-block">
            {
               loggedPartnerID === item.partner_id.id ?

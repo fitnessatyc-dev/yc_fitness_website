@@ -87,8 +87,8 @@ import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from
 import { clientsClaim } from 'workbox-core';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 
-import { initializeApp } from "firebase/app";
-import { getMessaging } from "firebase/messaging/sw";
+// import { initializeApp } from "firebase/app";
+// import { getMessaging } from "firebase/messaging/sw";
 
 // self.__WB_MANIFEST is default injection point
 precacheAndRoute(self.__WB_MANIFEST);
@@ -106,17 +106,17 @@ cleanupOutdatedCaches();
 //   createHandlerBoundToURL('index.html'),
 //   { allowlist },
 // ));
-const firebaseConfig = {
-   apiKey: "AIzaSyDQgF8cAaAM48AYtqw59JPTjzuBVGsneSg",
-  authDomain: "yc-fitness.firebaseapp.com",
-  projectId: "yc-fitness",
-  storageBucket: "yc-fitness.appspot.com",
-  messagingSenderId: "106812732892",
-  appId: "1:106812732892:web:52db0f9ac79b946107cb19"
-};
-const firebaseApp = initializeApp(firebaseConfig);
+// const firebaseConfig = {
+//    apiKey: "AIzaSyDQgF8cAaAM48AYtqw59JPTjzuBVGsneSg",
+//   authDomain: "yc-fitness.firebaseapp.com",
+//   projectId: "yc-fitness",
+//   storageBucket: "yc-fitness.appspot.com",
+//   messagingSenderId: "106812732892",
+//   appId: "1:106812732892:web:52db0f9ac79b946107cb19"
+// };
+// const firebaseApp = initializeApp(firebaseConfig);
 
-const messaging = getMessaging(firebaseApp);
+// const messaging = getMessaging(firebaseApp);
 
-self.skipWaiting();
-clientsClaim();
+// self.skipWaiting();
+// clientsClaim();
