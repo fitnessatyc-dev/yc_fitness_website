@@ -200,8 +200,8 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
         {
           sharepost &&
           <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
-            <div className='d-flex justify-content-start align-items-center gap-2'>
-              <Img src={item.partner_id?.image_1920} alt="" width={50} height={50}/>
+            <div className='d-flex justify-content-start align-items-center gap-2' onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}>
+              <Img src={item.partner_id?.image_1920} alt="" width={50} height={50} style={{borderRadius:'50%'}}/>
               {/* <img src={item.partner_id?.image_1920} alt="" width={50} height={50} /> */}
               <div className="d-flex justify-content-start align-items-start flex-column gap-1">
                 <div className="d-flex justify-content-start align-items-center gap-1">

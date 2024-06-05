@@ -23,7 +23,7 @@ export async function sendAPI(endpoint, entry, data,postStyle,socket) {
 console.log('data :>> ', data);
 let api;
 if(socket){
-  api = `/api/${API[endpoint]}`
+  api = `/${API[endpoint]}`
 }else{
   api = `/v2/api/${API[endpoint]}`
 }

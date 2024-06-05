@@ -59,6 +59,9 @@ export const endpoint = {
   sendMessage :'mail/message/post',
   getAllChannel : 'mail/init_messaging',
   getSpecificMessage : 'mail/channel/messages',
-  getChannelID : 'web/dataset/call_kw'
+  getChannelID : 'web/dataset/call_kw',
+  deleteForMe : 'mail/message/update_content/only',
+  deleteForEveryone : 'mail/message/update_content',
+  updateMessage : 'mail/message/update_content',
   // userInfo: 'model/res.users/detail'
 }

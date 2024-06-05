@@ -38,6 +38,30 @@ export const pushMessage = createAsyncThunk('chatSlice/sendMessage', async (data
   })
 })
 
+export const getDeleteForMe = createAsyncThunk('chatSlice/deleteForMe', async (data, thunkAPI) => {
+  return await sendAPI('deleteForMe', 'POST', data,null,true).then((res) => {
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+
+export const getDeleteForEveryone = createAsyncThunk('chatSlice/deleteForEveryone', async (data, thunkAPI) => {
+  return await sendAPI('deleteForEveryone', 'POST', data,null,true).then((res) => {
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+
+export const getUpdateMessage = createAsyncThunk('chatSlice/updateMessage', async (data, thunkAPI) => {
+  return await sendAPI('updateMessage', 'POST', data,null,true).then((res) => {
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+
 const chatSlice = createSlice({
     name: 'chatSlice',
     initialState,

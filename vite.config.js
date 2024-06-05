@@ -17,11 +17,18 @@ export default defineConfig({
         rewrite: (path) => path.replace(/^\/api/, ''),
         
       },
-      '^/api/.*': {
+      '^/mail/.*': {
         target: 'https://odoo.ycfitness.xyz',
         changeOrigin: true,
         secure: false,
-        rewrite: (path) => path.replace(/^\/api/, ''),
+        rewrite: (path) => path.replace(/^\//, ''),
+        
+      },
+      '^/web/.*': {
+        target: 'https://odoo.ycfitness.xyz',
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\//, ''),
         
       },
       // '^/websocket': {
