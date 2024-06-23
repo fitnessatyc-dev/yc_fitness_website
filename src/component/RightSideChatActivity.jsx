@@ -51,15 +51,16 @@ const RightSideChatActivity = ({changeCategory = null}) => {
     friendListFunc()
     allChatList()
   },[])
-  const FriendInfo = ({ img, name, online }) => {
+  const FriendInfo = ({ img, name, online,item }) => {
+    console.log('item',item)
     return (
-      <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
+      <Link to={`/profile/${item.id}/${item.partner_id}`} className="cursor-pointer d-flex justify-content-between align-items-center mx-3 mb-3">
         <div className="d-flex justify-content-start align-items-center gap-3">
           <img src={img}  width={50}  style={{borderRadius:'50%'}} alt="" />
           <TextCom color={'#D4AF37'}>{name}</TextCom>
         </div>
         <div className={`${online ? 'green' : 'red'}`}></div>
-      </div>
+      </Link>
     )
   }
   const ChangeCategory = (val)=>{
@@ -108,7 +109,7 @@ const RightSideChatActivity = ({changeCategory = null}) => {
         <section className="Friends px-4" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 330 : 300}`}px` }}>
           <div className="d-flex justify-content-between align-items-center mx-3 my-3">
             <TextCom color={'#D4AF37'} className={'mb-3'} size={'20'}>Friends</TextCom>
-            <div className="d-flex justify-content-center align-items-center mb-3" onClick={()=>setFriendListModal(true)}>
+            <div className="cursor-pointer d-flex justify-content-center align-items-center mb-3" onClick={()=>setFriendListModal(true)}>
               <TextCom color={'#D4AF37'} size={'20'}>See all</TextCom>
               <BiRightArrowAlt fill="#D4AF37" size={25} />
             </div>
@@ -117,7 +118,7 @@ const RightSideChatActivity = ({changeCategory = null}) => {
           {
               friendList.length > 0 && friendList.map((item,idx)=>{
                 if(idx<3){
-                  return( FriendInfo({ img: item.cover_photo, name: item.name }))}
+                  return( FriendInfo({ img: item.image_1920, name: item.name, item }))}
 })
             }
           </div>

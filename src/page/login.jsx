@@ -70,7 +70,8 @@ export default function Login() {
     setapiCall(false)
     console.log('web start')
     console.log('web end')
-    if (res.payload === undefined || res.payload.success === false) {
+    console.log(res,'res...')
+    if (res.payload === undefined || !res.payload.message  || res.payload.success === false) {
       setResult({ status: false, showHide: true, message: 'Username or Password was wrong!' })
     } else {
       console.log('res.payload.data', res.payload.data)

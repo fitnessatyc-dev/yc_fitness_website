@@ -8,6 +8,9 @@ padding: 20px;
 padding-top: 30px;
 height: 100%;
 overflow-y:scroll;
+&::-webkit-scrollbar {
+    display: none;
+}
 .video-controll{
   width: 500px;
     position: absolute;
@@ -16,9 +19,7 @@ overflow-y:scroll;
     z-index: 99999999999999;
     transform: translate(-50%, -50%);
 }
-&::-webkit-scrollbar {
-    display: none;
-}
+
 .hire-a-trainer{
   display: flex;
   justify-content: start;

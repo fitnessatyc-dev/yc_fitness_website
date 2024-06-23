@@ -21,6 +21,7 @@ import TrainerProfile from '../../../assets/trainerprofile.svg'
 import ChangeMemberPlan from '../../../assets/changememberplan.svg'
 import AddWater from '../../../assets/addwater.svg'
 import AddFood from '../../../assets/addfood.svg'
+import WaterCup from '../../../assets/cup.png'
 import Workout from '../../../assets/workout.svg'
 
 const TrainingCenter = () => {
@@ -134,7 +135,7 @@ const TrainingCenter = () => {
             <div className="workout-function">
               <img src={Training} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
-            <TextCom color={'#D4AF37'} align={'center'} size={18}>Training</TextCom>
+            <TextCom color={'#D4AF37'} align={'center'} size={16}>Training</TextCom>
           </div>
           }
 
@@ -142,14 +143,14 @@ const TrainingCenter = () => {
             <div className="workout-function">
               <img src={AddFood} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
-            <TextCom color={'#D4AF37'} align={'center'} size={18}>Add Food</TextCom>
+            <TextCom color={'#D4AF37'} align={'center'} size={16}>Add Food</TextCom>
           </div>
 
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate('/app/add-water')}>
             <div className="workout-function">
-              <LuGlassWater stroke='black' size={`${CheckMediaWidth() ? '150' : '150'}`} />
+            <img src={WaterCup} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
-            <TextCom color={'#D4AF37'} align={'center'} size={18}>Add Water</TextCom>
+            <TextCom color={'#D4AF37'} align={'center'} size={16}>Add Water</TextCom>
           </div>
         </div>
         <div className="d-flex justify-content-between align-items-start gap-3">

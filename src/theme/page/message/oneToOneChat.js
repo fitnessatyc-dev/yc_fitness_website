@@ -71,7 +71,7 @@ export const StyledOneToOneChat = styled.div`
     }
   }
   .message-func{
-    height: 9%;
+    height: 7%;
     border-radius: 50px;
     border: 1px solid #D4AF37;
   }
@@ -189,5 +189,15 @@ export const StyledOneToOneChat = styled.div`
         z-index: 2;
       }
     }
-}
+  }
+  .hover-text{
+    &:hover{
+      .three-dot{
+        opacity: 1;
+      }
+    }
+  }
+  .three-dot{
+    opacity: 0;
+  }
 `

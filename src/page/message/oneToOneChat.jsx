@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useParams } from "react-router-dom"
 import PureModal from 'react-pure-modal';
-import { ButtonCom, TextCom } from "../../component"
+import { ButtonCom, DoubleTicks, TextCom } from "../../component"
 import { StyledOneToOneChat } from "../../theme"
 import { IoIosSend } from "react-icons/io";
 import ProfileImg from '../../../assets/profileimg.svg'
@@ -11,9 +11,10 @@ import WebSocketManager from "../../component/SocketController";
 import { GetOtherUser } from "../../store";
 import { FaPlus } from "react-icons/fa6";
 import { debounce } from "../../utils";
+import { BsThreeDots } from "react-icons/bs";
 
 const receivedMessage = "w-100 mb-2 d-flex align-items-center gap-2"
-const sentMessage = "w-100 mb-2 d-flex align-items-center flex-row-reverse gap-2"
+const sentMessage = "w-100 mb-2 d-flex align-items-center flex-row-reverse gap-2  hover-text"
 
 const OneToOneChat = () => {
     const params = useParams()
@@ -25,6 +26,7 @@ const OneToOneChat = () => {
     const [modal, setModal] = useState(false)
     const messagesEndRef = useRef(null);
     const [message, setMessage] = useState([])
+    const [uniqueMsg,setUniqueMsg] = useState([])
     const [typeMsg, setTypeMsg] = useState("")
     const [focusMsg, setFocusMsg] = useState({})
     const [searchUserName, setSearchUserName] = useState("")
@@ -33,25 +35,26 @@ const OneToOneChat = () => {
         show: false,
         data: []
     })
+    const [aldySeenId, setAldySeenID] = useState()
     const [updateMsg, setUpdateMsg] = useState()
     const webSocketManager = WebSocketManager();
 
+    useEffect(()=>{
+        const uniqueRes = [...new Map(message.map(item => [item.id, item])).values()];
+        setUniqueMsg(uniqueRes)
+    },[message])
     const getOtherUserImg = async () => {
         if (message.length > 0 && otherUserData === null) {
             for (let i = 0; i < message.length; i++) {
-                // console.log('hello')
                 if (message[i]?.author?.user_id !== currentUserID) {
                     const otherID = message[i]?.author?.user_id;
                     const res = await dispatch(GetOtherUser(otherID));
-                    console.log('otherUserID', res)
                     setOtherUserData(res.payload)
                     break; // Exit loop early
                 }
             }
         }
     }
-    // console.log('hey', focusMsg)
-    console.log('multi', multiDelete)
     const scrollToBottom = () => {
         messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     };
@@ -66,7 +69,6 @@ const OneToOneChat = () => {
         const result = res.payload.slice().reverse()
         await setMessage(result)
 
-        // console.log(res.payload,'re')
     }
 
     useEffect(() => {
@@ -74,11 +76,10 @@ const OneToOneChat = () => {
         scrollToBottom();
 
         
-    }, [message])
+    }, [message,uniqueMsg])
 
 
     const searchNameResult = debounce(async () => {
-        console.log(searchUserName, 'asdfsad')
         if (searchUserName.length === 0) return setUserNameResult([])
         const obj = {
             "model": "res.partner",
@@ -89,25 +90,26 @@ const OneToOneChat = () => {
             }
         }
         const res = await dispatch(callGroupChatID(obj))
-        // console.log('searchName',res)
         setUserNameResult(res.payload)
     }, 1000)
     useEffect(() => {
         searchNameResult()
     }, [searchUserName])
 
-    // console.log('message',message)
     useEffect(() => {
         CallApi()
         webSocketManager.connect(user, pwd)
         webSocketManager.addMessageHandler(async (data) => {
             const incomingData =await JSON.parse(data)
             console.log('incoming data', incomingData)
+            if(incomingData[0].message.type === 'mail.message/seen'){
+                setAldySeenID(incomingData[0].message.payload.message_id[0])
+            }
             const income_message = incomingData[1] ? incomingData[1]['message']['payload']['message'] : incomingData[0]['message']['payload']['message']
             if (income_message === undefined) return
-            console.log('message.some((item)=>item.id === income_message.id)', message.some((item) => item.id === income_message.id))
-            if (message.filter((item) => item.id === income_message.id)) return
+            if (message.some((item) => item.id === income_message.id)) return
             console.log('in', income_message)
+
             await setMessage((prev) => [...prev, income_message])
         })
     }, [])
@@ -129,8 +131,6 @@ const OneToOneChat = () => {
         }
         const res = await dispatch(pushMessage(obj))
         setTypeMsg("")
-
-        console.log(res)
     }
 
 
@@ -214,6 +214,13 @@ const OneToOneChat = () => {
         }
     }
 
+    const copyToClipboard = (text) => {
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Text copied to clipboard');
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+        });
+    };
 
     return (
         <StyledOneToOneChat>
@@ -227,10 +234,10 @@ const OneToOneChat = () => {
                 </div>
                 <FaPlus color="#D4AF37" onClick={() => setModal(true)} />
             </div>
-            <div className={`message-block ${message.length === 0 && `d-flex justify-content-center align-items-center`}`}>
+            <div className={`message-block ${uniqueMsg.length === 0 && `d-flex justify-content-center align-items-center`}`}>
                 {
-                    message.length > 0 ?
-                        message.map((msg) => {
+                    uniqueMsg.length > 0 ?
+                    uniqueMsg.map((msg,i) => {
                             if (!msg?.body.includes('</a>') && msg?.body.length>0) {
                                 return (
                                     <div className={`${currentUserID === msg?.author?.user_id ? sentMessage : receivedMessage} cursor-pointer`}>
@@ -242,6 +249,10 @@ const OneToOneChat = () => {
                                         <div className="receive-msg" onClick={() => [currentUserID === msg?.author?.user_id ? setFocusMsg({ ...msg, show: true }) : null]}>
                                             <TextCom>{msg?.body.replace(/<\/?p>/g, '')} </TextCom>
                                         </div>
+                                        {
+                                            uniqueMsg?.length === i+1 && aldySeenId?.toString() === msg.id.toString() &&
+                                        <DoubleTicks/>
+                                        }
                                     </div>
                                 )
                             }
@@ -314,6 +325,7 @@ const OneToOneChat = () => {
 
                             </> :
                             <div className="d-flex flex-column gap-4">
+                                <ButtonCom onClick={()=>[copyToClipboard(focusMsg?.body.replace(/<\/?p>/g, ''))]}>Copy</ButtonCom>
                                 <ButtonCom onClick={() => setUpdateMsg({ show: true, text: focusMsg.body.replace(/<\/?p>/g, '') })}>Edit</ButtonCom>
                                 <ButtonCom onClick={() => deleteOnlyme()}>Delete For Me</ButtonCom>
                                 <ButtonCom onClick={() => deleteForEveryone()}>Delete For Everyone</ButtonCom>
@@ -323,6 +335,7 @@ const OneToOneChat = () => {
                 </div>
 
             </PureModal>
+
         </StyledOneToOneChat>
     )
 }
