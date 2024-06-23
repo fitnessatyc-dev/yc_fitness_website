@@ -214,13 +214,36 @@ const OneToOneChat = () => {
         }
     }
 
-    const copyToClipboard = (text) => {
-        navigator.clipboard.writeText(text).then(() => {
-            alert('Text copied to clipboard');
-        }).catch(err => {
-            console.error('Failed to copy: ', err);
-        });
-    };
+    const copyToClipboardFallback = (text) => {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+            alert('error')
+
+        }
+        document.body.removeChild(textArea);
+      };
+      
+      const copyToClipboard = async (text) => {
+        if (!navigator.clipboard) {
+          copyToClipboardFallback(text);
+          setFocusMsg({ show: false })
+          return;
+        }
+      
+        try {
+          await navigator.clipboard.writeText(text);
+          setFocusMsg({ show: false })
+        } catch (err) {
+            alert('error')
+        }
+        
+      };
+      
 
     return (
         <StyledOneToOneChat>
