@@ -209,4 +209,9 @@ transition: all 0.5s ease;
    width: 100%;
    height:100%;
 }
+@media(max-width:1121px) {
+  .changeDirection {
+    flex-direction: column;
+  }
+}
 `

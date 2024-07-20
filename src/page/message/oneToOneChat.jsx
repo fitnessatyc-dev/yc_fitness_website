@@ -6,7 +6,7 @@ import { StyledOneToOneChat } from "../../theme"
 import { IoIosSend } from "react-icons/io";
 import ProfileImg from '../../../assets/profileimg.svg'
 import { useDispatch, useSelector } from "react-redux";
-import { callGroupChatID, callSpecificMessage, getDeleteForEveryone, getDeleteForMe, getUpdateMessage, pushMessage } from "../../store/chat/chatSlice";
+import { callGroupChatID, callSpecificMessage, getDeleteForEveryone, getDeleteForMe, getUpdateMessage, pushMessage, sendHideMessage } from "../../store/chat/chatSlice";
 import WebSocketManager from "../../component/SocketController";
 import { GetOtherUser } from "../../store";
 import { FaPlus } from "react-icons/fa6";
@@ -38,6 +38,7 @@ const OneToOneChat = () => {
     const [aldySeenId, setAldySeenID] = useState()
     const [updateMsg, setUpdateMsg] = useState()
     const webSocketManager = WebSocketManager();
+    const [receiveMsg, setReceivedMsg] = useState()
 
     useEffect(()=>{
         const uniqueRes = [...new Map(message.map(item => [item.id, item])).values()];
@@ -104,6 +105,10 @@ const OneToOneChat = () => {
             console.log('incoming data', incomingData)
             if(incomingData[0].message.type === 'mail.message/seen'){
                 setAldySeenID(incomingData[0].message.payload.message_id[0])
+            }  
+            if(incomingData[0].message.type === 'mail.message/hide'){
+                setMessage( message.filter((item)=>item.id!== incomingData[0].message.payload.message_id[0]))
+                return
             }
             const income_message = incomingData[1] ? incomingData[1]['message']['payload']['message'] : incomingData[0]['message']['payload']['message']
             if (income_message === undefined) return
@@ -213,7 +218,14 @@ const OneToOneChat = () => {
             setMultiDelete({ ...multiDelete, data: [...multiDelete.data.filter((item) => item !== id)] })
         }
     }
-
+    const requestHideMessage = async ()=>{
+        const obj = {
+            body: "",
+            attachment_ids: [],
+            message_id: receiveMsg.id
+        }
+        const res = await dispatch(sendHideMessage(obj))
+    }
     const copyToClipboardFallback = (text) => {
         const textArea = document.createElement('textarea');
         textArea.value = text;
@@ -232,12 +244,18 @@ const OneToOneChat = () => {
         if (!navigator.clipboard) {
           copyToClipboardFallback(text);
           setFocusMsg({ show: false })
+          setReceivedMsg({
+            show: false
+        })
           return;
         }
       
         try {
           await navigator.clipboard.writeText(text);
           setFocusMsg({ show: false })
+          setReceivedMsg({
+            show: false
+        })
         } catch (err) {
             alert('error')
         }
@@ -261,7 +279,7 @@ const OneToOneChat = () => {
                 {
                     uniqueMsg.length > 0 ?
                     uniqueMsg.map((msg,i) => {
-                            if (!msg?.body.includes('</a>') && msg?.body.length>0) {
+                            if (!msg?.body?.includes('</a>') && msg?.body?.length>0) {
                                 return (
                                     <div className={`${currentUserID === msg?.author?.user_id ? sentMessage : receivedMessage} cursor-pointer`}>
                                         <img src={currentUserID === msg?.author?.user_id ? currentImg : otherUserData?.image_1920} width='40px' height='40px' alt="" srcset="" style={{ borderRadius: '50px' }} />
@@ -269,7 +287,7 @@ const OneToOneChat = () => {
                                             multiDelete.show &&
                                             <input type="checkbox" onClick={(e) => chooseMultiText(msg.id, e.target.checked)} />
                                         }
-                                        <div className="receive-msg" onClick={() => [currentUserID === msg?.author?.user_id ? setFocusMsg({ ...msg, show: true }) : null]}>
+                                        <div className="receive-msg" onClick={() => [currentUserID === msg?.author?.user_id ? setFocusMsg({ ...msg, show: true }) : setReceivedMsg({...msg,show:true})]}>
                                             <TextCom>{msg?.body.replace(/<\/?p>/g, '')} </TextCom>
                                         </div>
                                         {
@@ -303,6 +321,25 @@ const OneToOneChat = () => {
                 }
             </div>
 
+            <PureModal
+                replace={true}
+                isOpen={receiveMsg?.show}
+                scrollable={true}
+                onClose={() => {
+                    setReceivedMsg({
+                        show: false
+                    });
+                    return true;
+                }}
+            >
+                <div className="modalForm">
+                <div className="d-flex flex-column gap-4">
+                <ButtonCom onClick={()=>[copyToClipboard(receiveMsg?.body.replace(/<\/?p>/g, ''))]}>Copy</ButtonCom>
+                <ButtonCom onClick={() => requestHideMessage()}>Hide</ButtonCom>
+                    </div>
+                    </div>
+
+            </PureModal>
 
             <PureModal
                 replace={true}

@@ -10,7 +10,7 @@ import { PiPaintBrushDuotone } from "react-icons/pi";
 import { ImNewspaper } from "react-icons/im";
 import AungAung from '../../assets/aungaung.svg'
 import PureModal from 'react-pure-modal';
-
+import { widthSizeChecker } from "./widthSizeChecker";
 import { TextCom } from "./TextCom";
 import { ButtonCom } from "./ButtonCom";
 import { CheckMediaWidth } from "./CheckMediaWidth";
@@ -79,34 +79,35 @@ const RightSideChatActivity = ({changeCategory = null}) => {
         <section className="Blogs px-4">
           <div className="container-fluid">
             <TextCom color={'#D4AF37'} align={'left'} className={'mb-3'}>Blogs</TextCom>
-            <div className="row">
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('music')}  mb-2`}  onClick={()=>ChangeCategory('music')}>
-                <ButtonCom icon={<IoMusicalNotes size={40} />} className='min-w-120'>Media</ButtonCom>
+            <div className="row d-flex justify-content-center">
+              <div className={`${checkActiveOrnot('music')} w-auto mb-2`}  onClick={()=>ChangeCategory('music')}>
+                <ButtonCom icon={<IoMusicalNotes size={40} />} className={`min-w-120  `}>Media</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('travel')} mb-2`}  onClick={()=>ChangeCategory('travel')}>
+              <div className={`${checkActiveOrnot('travel')} w-auto mb-2`}  onClick={()=>ChangeCategory('travel')}>
                 <ButtonCom icon={<FaCarRear size={40} />} className='min-w-120'>Travel</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('food')} mb-2`}  onClick={()=>ChangeCategory('food')}>
+              <div className={`${checkActiveOrnot('food')} w-auto mb-2`}  onClick={()=>ChangeCategory('food')}>
                 <ButtonCom icon={<PiBowlFood size={40} />} className='min-w-120'>Food</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('religion')} mb-2`}  onClick={()=>ChangeCategory('religion')}>
+              <div className={`${checkActiveOrnot('religion')} w-auto mb-2`}  onClick={()=>ChangeCategory('religion')}>
                 <ButtonCom icon={<RiBook2Line size={40} />} className='min-w-120'>Religions</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('tech')} mb-2`}  onClick={()=>ChangeCategory('tech')}>
+              <div className={`${checkActiveOrnot('tech')} w-auto mb-2`}  onClick={()=>ChangeCategory('tech')}>
                 <ButtonCom icon={<MdOutlineComputer size={40} />} className='min-w-120'>Tech</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('art')} mb-2`}  onClick={()=>ChangeCategory('art')}>
+              <div className={`${checkActiveOrnot('art')} w-auto mb-2`}  onClick={()=>ChangeCategory('art')}>
                 <ButtonCom icon={<PiPaintBrushDuotone size={40} />} className='min-w-120'>Art</ButtonCom>
               </div>
-              <div className={`${CheckMediaWidth() ? 'col-md-6' : 'col-md-4'} ${checkActiveOrnot('news')} mb-2`}  onClick={()=>ChangeCategory('news')}>
+              <div className={`${checkActiveOrnot('news')} w-auto mb-2`}  onClick={()=>ChangeCategory('news')}>
                 <ButtonCom icon={<ImNewspaper size={40} />} className='min-w-120'>News</ButtonCom>
               </div>
 
             </div>
           </div>
         </section>
+        
         {/* ${Number(dimensions) - 270}px  */}
-        <section className="Friends px-4" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 330 : 300}`}px` }}>
+        <section className={`Friends px-4 ${!widthSizeChecker(1440) ? 330 : 1000}`} style={{ height: `${(Number(dimensions) - (!widthSizeChecker(1440) ? 330 : 350)) }px` }}>
           <div className="d-flex justify-content-between align-items-center mx-3 my-3">
             <TextCom color={'#D4AF37'} className={'mb-3'} size={'20'}>Friends</TextCom>
             <div className="cursor-pointer d-flex justify-content-center align-items-center mb-3" onClick={()=>setFriendListModal(true)}>

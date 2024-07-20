@@ -406,7 +406,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
           </div>
         </div>
 
-        <div className="d-flex justify-content-between align-items-center">
+        <div className="d-flex justify-content-between align-items-center changeDirection">
           <div className='d-flex justify-content-left align-items-center gap-5'>
             <div className="d-flex justify-content-left align-items-center flex-column" onClick={()=> popupFreindList()}>
               <TextCom color={'#D4AF37'} size={23}>{otherProfile ? otherUserData?.total_friend :userData?.total_friend}</TextCom>

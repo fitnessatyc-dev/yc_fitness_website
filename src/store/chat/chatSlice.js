@@ -53,7 +53,13 @@ export const getDeleteForEveryone = createAsyncThunk('chatSlice/deleteForEveryon
     return error
   })
 })
-
+export const sendHideMessage = createAsyncThunk('chatSlice/hideMessage', async (data, thunkAPI) => {
+  return await sendAPI('hideMessage', 'POST', data,null,true).then((res) => {
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
 export const getUpdateMessage = createAsyncThunk('chatSlice/updateMessage', async (data, thunkAPI) => {
   return await sendAPI('updateMessage', 'POST', data,null,true).then((res) => {
     return res.result

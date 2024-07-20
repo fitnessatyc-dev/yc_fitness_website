@@ -63,5 +63,6 @@ export const endpoint = {
   deleteForMe : 'mail/message/update_content/only',
   deleteForEveryone : 'mail/message/update_content',
   updateMessage : 'mail/message/update_content',
+  hideMessage: 'mail/message/update_content/hide'
   // userInfo: 'model/res.users/detail'
 }
