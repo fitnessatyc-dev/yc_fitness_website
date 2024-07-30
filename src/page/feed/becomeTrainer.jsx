@@ -13,7 +13,7 @@ import Swal from "sweetalert2";
 import { trainerRequestUpdate } from "../../store";
 
 const BecomeATrainer = () => {
-  const { data } = useSelector((state) => state.auth.userLogin_data?.data || state.auth.userLogin_data)
+  const { data } = useSelector((state) => state.auth.userLogin_data)
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const [popup, setpopup] = useState(false)
@@ -100,6 +100,7 @@ const BecomeATrainer = () => {
   }, [pdf])
   const ChangeRoute = async () => {
     setapiCalling(true)
+    formData.trainer_photo_line = undefined
     const NotHaveNull = Object.values(formData).every(x => x !== null)
     if (NotHaveNull) {
       const obj = {
@@ -110,7 +111,7 @@ const BecomeATrainer = () => {
         certificate: formData.certificate,
         join_purpose: formData.join_purpose,
         age: formData.age,
-        gender: formData.gender,
+        // gender: formData.gender,
         height_ft: formData.height_ft,
         height_inch: formData.height_inch,
         weight: formData.weight,
@@ -160,6 +161,7 @@ const BecomeATrainer = () => {
           toast.onmouseleave = Swal.resumeTimer;
         }
       });
+      console.log('formData',formData)
       Toast.fire({
         icon: "error",
         title: "Please fill all fields!"
