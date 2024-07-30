@@ -24,7 +24,7 @@ const BecomeATrainer = () => {
     year_of_experience: null,
     join_purpose: null,
     age: null,
-    gender: data.user.gender,
+    gender: data?.user?.gender,
     height_ft: null,
     height_inch: null,
     weight: null,
@@ -103,8 +103,8 @@ const BecomeATrainer = () => {
     const NotHaveNull = Object.values(formData).every(x => x !== null)
     if (NotHaveNull) {
       const obj = {
-        trainer_name: data.user.name,
-        phone: data.user.login,
+        trainer_name: data?.user?.name,
+        phone: data?.user?.login,
         gmail: "dummy@gmail.com",
         year_of_experience: formData.year_of_experience,
         certificate: formData.certificate,
@@ -181,12 +181,12 @@ const BecomeATrainer = () => {
                 <div className="col-md-5 border-color">
                   <div className="flex-input mt-4">
                     <TextCom color={'#D4AF37'}>Name :</TextCom>
-                    <TextCom color={'#D4AF37'}>{data.user.name}</TextCom>
+                    <TextCom color={'#D4AF37'}>{data?.user?.name}</TextCom>
                   </div>
 
                   <div className="flex-input">
                     <TextCom color={'#D4AF37'}>Phone :</TextCom>
-                    <TextCom color={'#D4AF37'}>{data.user.login}</TextCom>
+                    <TextCom color={'#D4AF37'}>{data?.user?.login}</TextCom>
                   </div>
 
                   <div className="flex-input">
