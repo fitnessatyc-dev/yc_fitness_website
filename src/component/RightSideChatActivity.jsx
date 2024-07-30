@@ -80,26 +80,36 @@ const RightSideChatActivity = ({changeCategory = null}) => {
           <div className="container-fluid">
             <TextCom color={'#D4AF37'} align={'left'} className={'mb-3'}>Blogs</TextCom>
             <div className="row d-flex justify-content-center">
+              <div className="d-flex justify-content-between align-items-center">
               <div className={`${checkActiveOrnot('music')} w-auto mb-2`}  onClick={()=>ChangeCategory('music')}>
                 <ButtonCom icon={<IoMusicalNotes size={40} />} className={`min-w-120  `}>Media</ButtonCom>
               </div>
               <div className={`${checkActiveOrnot('travel')} w-auto mb-2`}  onClick={()=>ChangeCategory('travel')}>
                 <ButtonCom icon={<FaCarRear size={40} />} className='min-w-120'>Travel</ButtonCom>
               </div>
+              </div>
+              <div className="d-flex justify-content-between align-items-center">
               <div className={`${checkActiveOrnot('food')} w-auto mb-2`}  onClick={()=>ChangeCategory('food')}>
                 <ButtonCom icon={<PiBowlFood size={40} />} className='min-w-120'>Food</ButtonCom>
               </div>
               <div className={`${checkActiveOrnot('religion')} w-auto mb-2`}  onClick={()=>ChangeCategory('religion')}>
                 <ButtonCom icon={<RiBook2Line size={40} />} className='min-w-120'>Religions</ButtonCom>
               </div>
+              </div>
+              <div className="d-flex justify-content-between align-items-center">
+
               <div className={`${checkActiveOrnot('tech')} w-auto mb-2`}  onClick={()=>ChangeCategory('tech')}>
                 <ButtonCom icon={<MdOutlineComputer size={40} />} className='min-w-120'>Tech</ButtonCom>
               </div>
               <div className={`${checkActiveOrnot('art')} w-auto mb-2`}  onClick={()=>ChangeCategory('art')}>
                 <ButtonCom icon={<PiPaintBrushDuotone size={40} />} className='min-w-120'>Art</ButtonCom>
               </div>
+              </div>
+              <div className="d-flex justify-content-between align-items-center">
+
               <div className={`${checkActiveOrnot('news')} w-auto mb-2`}  onClick={()=>ChangeCategory('news')}>
                 <ButtonCom icon={<ImNewspaper size={40} />} className='min-w-120'>News</ButtonCom>
+              </div>
               </div>
 
             </div>

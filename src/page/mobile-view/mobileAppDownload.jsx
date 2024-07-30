@@ -23,11 +23,10 @@ const AppDownload = () => {
         <a href="https://play.google.com/store/search?q=yc+fitness&c=apps" target="_blank" rel="noopener noreferrer">
           <img src='https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg' alt="Google Play Store" className="store-image" />
         </a>
-        <a href="https://www.apple.com/app-store/" target="_blank" rel="noopener noreferrer">
+        <a href="https://apps.apple.com/us/app/yc-fitness/id1666451656" target="_blank" rel="noopener noreferrer">
           <img src={AppStoreImg} alt="App Store" className="store-image" />
         </a>
       </div>
-
       </div>
     </div>
   );
