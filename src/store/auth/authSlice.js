@@ -15,7 +15,7 @@ export const userLogin = createAsyncThunk('authSlice/userLogin', async (data, th
   console.log(data, 'data')
   const userData = data;
   return await sendAPI('loginAPI', 'POST', data).then((res) => {
-    console.log('res from slice:>> ', res);
+    console.log('res from login slice:>> ', res);
     if (res.result && res.result.isFullFilled) {
       PostMemberPlan({ userIds: res.result?.data?.user?.id || res.result.data?.data?.user?.id })
       localStorage.setItem('token', 'logged')
