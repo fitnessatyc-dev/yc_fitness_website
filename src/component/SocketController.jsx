@@ -8,7 +8,6 @@ const WebSocketManager = () => {
         
       // if (websocket === null) {
         websocket = new WebSocket(
-          // `ws://104.248.99.139/websocket?name=${name}&pwd=${pwd}`
           `wss://odoo.yc.fitness/websocket?name=${name}&pwd=${pwd}`
         );
         websocket.onopen = () => {

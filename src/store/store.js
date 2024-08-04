@@ -3,7 +3,6 @@ import { persistReducer, persistStore } from "redux-persist";
 import thunk from "redux-thunk";
 import storage from "redux-persist/lib/storage";
 
-import rocketSlice from "./rocket/rocketSlice";
 import authSlice from "./auth/authSlice";
 import otherSlice from "./other/otherSlice";
 import memberplanSlice from "./memberplan/memberplanSlice";

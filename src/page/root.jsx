@@ -1,5 +1,4 @@
 import { Outlet, Link, useLoaderData, Form, redirect, NavLink, useNavigation, useSubmit, useParams, useLocation, } from "react-router-dom";
-import { getContacts, createContact } from "../contacts";
 import { NavBarStyled } from "../theme";
 import { ButtonCom } from "../component";
 import { TbPaintFilled, TbLogin } from 'react-icons/tb'

@@ -120,7 +120,7 @@ const UMP9 = () => {
                     if (item.payment_type === 'ewallet') {
                       return (
                         <div className="col-md-2" key={idx} onClick={() => [setModal(true), setModalInfo(item), setChoseBankInfo(item)]}>
-                          <UmpNofillTab text={item.name} image={item.image_url} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} style={{ aspectRatio: "5/4", objectFit: 'container' }} />
+                          <UmpNofillTab text={item.name} image={item.image} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} style={{ aspectRatio: "5/4", objectFit: 'container' }} />
                         </div>
                       )
                     }
@@ -143,7 +143,7 @@ const UMP9 = () => {
                     if (item.payment_type !== 'ewallet') {
                       return (
                         <div className="col-md-2" key={idx} onClick={() => [setModal(true), setModalInfo(item), setChoseBankInfo(item)]}>
-                          <UmpNofillTab text={item.name} image={item.image_url} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
+                          <UmpNofillTab text={item.name} image={item.image} imgwidth={CheckImageWidth()} imgheight={CheckImageWidth()} />
                         </div>
                       )
                     }

@@ -11,7 +11,7 @@ export default defineConfig({
   server: {
     proxy: {
       '^/v2/api/.*': {
-        // target: 'https://odoo.ycfitness.xyz',
+        // target: 'https://odoo.yc.fitness',
         target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,
@@ -19,7 +19,6 @@ export default defineConfig({
         
       },
       '^/mail/.*': {
-        // target: 'https://odoo.ycfitness.xyz',
         target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,
@@ -27,7 +26,6 @@ export default defineConfig({
         
       },
       '^/web/.*': {
-        // target: 'https://odoo.ycfitness.xyz',
         target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,
