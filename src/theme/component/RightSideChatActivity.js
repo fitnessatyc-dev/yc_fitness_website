@@ -98,4 +98,36 @@ export const StyledRightSideChatActivity = styled.div`
   }
 }
 }
+
+.unseen-msg-counter{
+  width : 25px;
+  height : 25px;
+  display : grid;
+  place-items : center;
+  color : black;
+  border-radius : 50%;
+  background-color: #D4AF37;
+}
+
+
+.hover-func{
+  cursor: pointer;
+  /* transition: all 0.3s ease-in-out; */
+  .comment-func-block{
+  transition: all 0.3s ease-in-out;
+    overflow: hidden;
+    background-color: #D4AF37;
+    border-radius: 8px;
+    height: 0;
+    z-index : 100;
+    position : absolute;
+    left : 0;
+  }
+  &:hover{
+    .comment-func-block{
+      padding: 10px;
+      height: fit-content;
+    }
+  }
+}
 `

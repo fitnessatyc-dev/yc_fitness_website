@@ -11,6 +11,12 @@ import { StyledLogin } from '../theme';
 import { GetUser, userLogin } from '../store';
 import { TextCom, ButtonCom } from '../component';
 import WebSocketManager from '../component/SocketController';
+
+import 'intl-tel-input/build/css/intlTelInput.css'
+import intlTelInput from 'intl-tel-input';
+import { getTokenFun } from '../firebase';
+import { AiOutlineMail } from 'react-icons/ai';
+
 export default function Login() {
   const dispatch = useDispatch();
   const location = useLocation();
@@ -25,29 +31,75 @@ export default function Login() {
   const [result, setResult] = useState({
     status: null, showHide: false, message: null
   })
-  function requestPermission() {
-    console.log('Requesting permission...');
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker
-        .register(
-          import.meta.env.MODE === 'production' ? '/sw.js' : '/dev-sw.js?dev-sw',
-          { type: import.meta.env.MODE === 'production' ? 'classic' : 'module' }
-        )
-        .then((registration) => {
-          getToken(messaging, {
-            vapidKey: vapidKey,
-            serviceWorkerRegistration: registration
-          })
-            .then((currentToken) => {
-              setFormData({ ...formData, firebase_token: currentToken })
-              console.log('currentToke', currentToken)
-            });
-        });
+  const [isTokenFound, setTokenFound] = useState(false);
+  const [registerWith, setRegisterWith] = useState('phone')
+  let iti
+  useEffect(() => {
+    const input = document.querySelector("#phone");
+
+    if(input){
+    iti = intlTelInput(input, {
+      utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.7.0/build/js/utils.js",
+      initialCountry: 'mm',
+      separateDialCode: true
+    });
+
+    input.addEventListener('change', () => {
+      console.log(iti.getNumber())
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        phone: iti.getNumber()
+      }));
+    });
+
+    // Cleanup function to destroy intlTelInput instance when component unmounts
+    return () => {
+      if (iti) iti.destroy();
+    };
+  }
+  },[registerWith])
+  // function requestPermission() {
+  //   console.log('Requesting permission...');
+  //   if ("serviceWorker" in navigator) {
+  //     navigator.serviceWorker
+  //       .register(
+  //         import.meta.env.MODE === 'production' ? '/sw.js' : '/dev-sw.js?dev-sw',
+  //         { type: import.meta.env.MODE === 'production' ? 'classic' : 'module' }
+  //       )
+  //       .then((registration) => {
+  //         getToken(messaging, {
+  //           vapidKey: vapidKey,
+  //           serviceWorkerRegistration: registration
+  //         })
+  //           .then((currentToken) => {
+  //             setFormData({ ...formData, firebase_token: currentToken })
+  //             console.log('currentToke', currentToken)
+  //           });
+  //       });
+  //   }
+  // }
+  const requestNoti = () => {
+    Notification.requestPermission().then((permission) => {
+    if (permission === 'granted') {
+        console.log('Notification permission granted.');
+        // TODO(developer): Retrieve a registration token for use with FCM.
+        // In many cases once an app has been granted notification permission,
+        // it should update its UI reflecting this.
+        getTokenFun(setTokenFound);
+    } else {
+        console.log('Unable to get permission to notify.');
     }
+    });
   }
 
   useEffect(() => {
-    requestPermission()
+    requestNoti()
+    const fireBaseToken = sessionStorage.getItem("yc-firebase-token")
+    // console.log("firebase",fireBaseToken)
+    if(fireBaseToken){
+      // console.log("firebase",fireBaseToken)
+      setFormData({ ...formData, firebase_token: fireBaseToken })
+    }
     console.log('hello world')
   }, [])
   useLayoutEffect(() => {
@@ -65,7 +117,16 @@ export default function Login() {
   const HandleLogin = async () => {
     console.log('object');
     setapiCall(true)
-    const res = await dispatch(userLogin(formData))
+
+    // console.log(formData)
+    const obj = formData
+    // if(registerWith === "phone"){
+    //   delete obj.email
+    // }else{
+    //   delete obj.phone
+    // }
+    console.log(obj)
+    const res = await dispatch(userLogin(obj))
     console.log('res :>> ', res);
     setapiCall(false)
     console.log('web start')
@@ -116,7 +177,7 @@ export default function Login() {
   return (
     <StyledLogin>
       <div className='position-relative'>
-
+      
         <img src={YCBanner} alt="" className='img-fluid' width='100%' />
         <div className={`bg-color ${apiCall && 'pe-none opacity-75'}`}>
           {
@@ -130,16 +191,41 @@ export default function Login() {
               <TextCom align='center' fontfamily='Times New Roman' color='#D4AF37' size='30' className={'mb-4'}>
                 Login
               </TextCom>
-              <div className='input-style'>
-                <BsFillTelephoneFill size={23} />
+              <div className='d-flex justify-content-center align-items-center gap-4 mb-3'>
+                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                  Login with Phone
+                </div>
+                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                  Login with Email
+                </div>
+              </div>
+              {
+                registerWith === "phone" &&
+                <div className='input-style'>
+                
                 <input
                   type="text"
                   id="phone"
                   name="phone"
-                  placeholder='Phone Number'
+                  placeholder=''
                   onChange={(e) => HandleInputChange(e)}
                 />
               </div>
+              }
+              {
+                registerWith === "email" && <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>
+                <AiOutlineMail size={23} />
+                <input
+                  type="email"
+                  id="email"
+                  name="phone"
+                  placeholder='Email'
+                  required
+                  onChange={(e) => HandleInputChange(e)}
+                />
+              </div>
+              }
+              
               <div className='input-style'>
                 <BsKeyFill size={23} />
                 <input

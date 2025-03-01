@@ -121,4 +121,56 @@ margin-top: 10px;
   gap: 10px !important;
 }
 }
+
+.modalForm {
+    background-color: black;
+    border-radius: 8px;
+    transition: all 0.5s ease;
+    min-width: 500px;
+    max-width: 50vw;
+    /* overflow-y: scroll; */
+    // overflow: auto;
+    padding: 37px;
+    // height: 92vh;
+    .scrollable {
+      overflow: auto;
+      // height: 70vh;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+  .pure-modal-backdrop {
+    background-color: #808080ba;
+    overflow-y: scroll;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .pure-modal {
+    max-width: 100%;
+    width: auto;
+  }
+  .cross-sign {
+    position: absolute;
+    top: 2%;
+    right: 2%;
+    background-color: #d4af37;
+    width: fit-content;
+    border-radius: 50%;
+    padding: 2px;
+    z-index: 30;
+    cursor: pointer;
+  }
+    .cross-sign {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #d4af37;
+    width: fit-content;
+    border-radius: 50%;
+    padding: 2px;
+    z-index: 30;
+    cursor: pointer;
+  }
 `

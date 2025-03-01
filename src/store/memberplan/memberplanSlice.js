@@ -79,6 +79,18 @@ export const memberPaymentCreate = createAsyncThunk('memberPlanSlice/memberPayme
     return error
   })
 })
+
+export const fetchTrainerProfile = createAsyncThunk('memberPlanSlice/fetchTrainerProfile', async (data, thunkAPI) => {
+  return await sendAPI('fetchTrainerProfile', 'POST', data).then((res) => {
+    console.log('res from slice:>> ', res);
+    return res.result.data.results
+  }).catch((error) => {
+    console.log('error :>> ', error);
+    return error
+  })
+})
+
+
 export const trainerRequestUpdate = createAsyncThunk('memberPlanSlice/trainerRequestUpdate', async (data, thunkAPI) => {
   // const { user, ...datas } = data;
   // const api = `${user}`

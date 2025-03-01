@@ -6,6 +6,7 @@ border :none;
 font-family:Inter;
 background-color: ${props => props?.bgcolor ? props?.bgcolor : '#D4AF37'};
 /* border-radius: 50%; */
+color : ${props => props?.color ? props?.color : "black"};
 border:${props => props?.bordercolor ? ` 1px solid ${props?.bordercolor} ` : null};
 &.circle{
   border-radius: 50%;
@@ -14,6 +15,7 @@ border:${props => props?.bordercolor ? ` 1px solid ${props?.bordercolor} ` : nul
 }
 &:hover{
   background-color: #f7c41c;
+  color : black;
 }
 &.transparent{
   background-color: transparent;

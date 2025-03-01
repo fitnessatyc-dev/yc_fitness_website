@@ -33,7 +33,7 @@ padding: 1% 10% 10%;
   .input-style{
     display: flex;
     /* flex-direction: column; */
-    justify-content: center;
+    
     align-items: center;
     gap: 10px;
     width: 100%;
@@ -64,5 +64,18 @@ padding: 1% 10% 10%;
   min-width: fit-content;
     padding: 8px;
     margin-right: 10px;
+}
+
+.iti__selected-dial-code{
+  color : white;
+}
+
+.iti__search-input{
+  color : black !important;
+}
+
+.iti__arrow{
+  border-top-color : #D4AF37;
+  border-bottom-color : #D4AF37;
 }
 `

@@ -20,13 +20,13 @@ import { AiFillGold } from "react-icons/ai";
 import { TextCom } from './TextCom';
 import { ButtonCom } from './ButtonCom';
 import { StyledProfileBlock } from '../theme';
-import { GetUser, PostUser, cancelFriendStatus, checkFriendStatus, createFriendReq, forgotPassword, getBlockList, getCheckFriendList, otpValidate, userBlockUnblock } from '../store';
+import { GetUser, PostUser, acceptFriendStatus, cancelFriendStatus, checkFriendStatus, createFollow, createFriendReq, deleteFollow, forgotPassword, getBlockList, getCheckFriendList, otpValidate, rejectFriendStatus, unfriend, userBlockUnblock } from '../store';
 import { copyToClipboard } from '../utils';
 import { callGroupChatID } from '../store/chat/chatSlice';
 import WebSocketManager from './SocketController';
 
 
-const ProfileBlock = ({otherProfile = false,getFriendList}) => {
+const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
   const {userID:otherUserID, partnerID:otherPartnerID} = useParams()
   const userData = useSelector((state) => state.auth.user_data);
 
@@ -34,6 +34,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
   const [coverImg, setCoverImg] = useState(userData?.cover_photo);
   const [backgroundImg, setBackgroundImg] = useState(userData?.image_1920)
   const [friendStatus,setFriendStatus] = useState('')
+  const [friendRequestStatus, setFriendRequestStatus] = useState('')
   const [friendRelation,setFriendRelation] = useState()
   const [totalFriendList,setFriendList]= useState([])
   const [blockList,setBlockList] = useState([])
@@ -48,23 +49,22 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
     cover_photo: null,
     image_1920: null
   })
+  const [followStatus, setFollowStatus] = useState(false)
   const webSocket = WebSocketManager();
   const CallApi = async()=>{
-    const obj = {
-      filters: `[('from_user_id','=',${userData.id})]`
+   
+    const res = await dispatch(checkFriendStatus(otherUserID))
+    
+    
+    if(res.payload.isFullFilled){
+      setFriendStatus(res.payload.data.friend_status)
+      setFriendRequestStatus(res.payload.data.friend_req_status)
+      setFriendRelation(res.payload.data.friend_request_id)
+      setFollowStatus(res.payload.data.is_follow)
     }
-    const res = await dispatch(checkFriendStatus(obj))
-    const results = res.payload.data.results.filter((val)=> val.to_user_id.id === Number(otherUserID));
-    if(results.length > 0){
-      console.log()
-      setFriendStatus(results[0].state)
-      setFriendRelation(results[0])
-    }
-    if(results.length == 0){
-      setFriendStatus('')
-    }
-    // setFriendStatus(results.length>0 ? 'requested':'')
-    console.log('res,', results)
+    
+    
+    
   }
   const friendList = async ()=>{
     const res = await dispatch(getCheckFriendList(otherProfile ? otherUserID   : userData.id))
@@ -118,8 +118,8 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
     friendList()
     CallblockList()
     getChatID()
-    webSocket.connect('aye','myint')
-  }, [])
+    console.log("other user data" , otherUserData)
+  }, [otherUserID, otherPartnerID])
   const ShowPopup = async () => {
     const res = await dispatch(forgotPassword({ phone: userData?.phone }));
 
@@ -133,7 +133,6 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
         autocapitalize: "off"
       },
       showLoaderOnConfirm: true,
-
       showCancelButton: true,
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
@@ -207,7 +206,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
         let base64File = fileLoadedEvent.target.result
         await cb({ 0: base64File })
         resolve();
-        // setuploadFile({ ...uploadFile, [toload.name]: base64File })
+        
       }
     })
   }
@@ -261,13 +260,61 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
     CallApi()
   }
   const cancelFriReq = async ()=>{
-    const res = await dispatch(cancelFriendStatus(friendRelation.id))
+    const res = await dispatch(cancelFriendStatus(friendRelation))
+    console.log("cancel fri", res)
+    CallApi()
+  }
+  const acceptFri = async ()=>{
+    const res = await dispatch(acceptFriendStatus(friendRelation))
+    console.log("cancel fri", res)
+    CallApi()
+  }
+  const rejectFri = async () => {
+    const res = await dispatch(rejectFriendStatus(friendRelation))
+    console.log("cancel fri", res)
+    CallApi()
+  }
+  const unfriendFun = async ()=>{
+    const res = await dispatch(unfriend(friendRelation))
+    console.log("cancel fri", res)
     CallApi()
   }
   const popupFreindList = ()=>{
     setFriendListModal(true)
     friendList()
   }
+
+  const handleFollow = async () => {
+    const obj = {
+      "to_user_id": otherUserData.id,
+      "to_partner": otherUserData.partner_id
+    }
+    // console.log(otherUserData.partner_id, otherUserData.id)
+    const res = await dispatch(createFollow(obj))
+    console.log("follow res", res)
+    
+    CallApi()
+    fetchFollowers()
+  }
+
+  const handleUnfollow = async () => {
+      // const obj = {}
+      // console.log("follower_id",otherUserData.follower_id)
+      
+      try {
+        const userRes = await dispatch(GetUser(otherUserData?.id))
+        
+        if(userRes.meta.requestStatus === "fulfilled"){
+          const res = await dispatch(deleteFollow(Number(userRes.payload.follower_id)))
+          console.log("unfollow",res)
+          CallApi()
+          fetchFollowers()
+        }
+       
+      } catch (error) {
+        console.log(error)
+      }
+    }
   return (
     <StyledProfileBlock>
       <div className="banner">
@@ -354,6 +401,13 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
                   !otherProfile &&
                 <HiPencil fill='#D4AF37' className='cursor-pointer' onClick={() => EditProfileName('nameChange')} />
                 }
+                {
+                  // otherProfile ?
+                  <div className={`${otherUserData?.im_status === "offline" ? 'red' : 'green'}`}></div>
+                  // :
+                  // null
+                }
+                
               </div>
             </div>
 
@@ -368,24 +422,34 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
             {
               otherProfile &&
               <>
-              {friendStatus==='requesting' &&
-              <ButtonCom className='px-3' onClick={()=>cancelFriReq()}>Requested</ButtonCom>
+              {friendRequestStatus==='requesting' &&
+              <ButtonCom className='px-3' onClick={()=>cancelFriReq()}>Cancel Request</ButtonCom>
               // :
               // <ButtonCom className='px-3' onClick={()=>reqCreateFriend()}>Add Friend</ButtonCom>
             }
             {
-              friendStatus==='done' &&
-              <ButtonCom className='px-3' onClick={()=>cancelFriReq()}>UnFriend</ButtonCom>
+              friendRequestStatus==='done' && friendStatus === "friend" &&
+              <ButtonCom className='px-3' onClick={()=>unfriendFun()}>UnFriend</ButtonCom>
 
             }
             {
-              friendStatus==='' &&
+              friendStatus==='none' && (!friendRequestStatus || friendRequestStatus === "reject") &&
               <ButtonCom className='px-3' onClick={()=>reqCreateFriend()}>Add Friend</ButtonCom>
+            }
+            {
+              friendRequestStatus==='draft' && 
+              <>
+              <ButtonCom className='px-3' onClick={()=>acceptFri()}>Accept</ButtonCom>
+              <ButtonCom className='px-3 ms-3' onClick={()=>rejectFri()}>Reject</ButtonCom>
+              </>
 
             }
 
               {/* <ButtonCom className='px-3 mx-3' onClick={()=>blockControl()}>{isBlockedUser === false? 'Block' :'Unblock'}</ButtonCom> */}
               <ButtonCom className='px-3 mx-3' onClick={()=>navigate(`/message/${groupMessageId}`)}>Message</ButtonCom>
+              {
+                followStatus ? <ButtonCom className='px-3' onClick={() => handleUnfollow()}>Unfollow</ButtonCom> : <ButtonCom className='px-3' onClick={() => handleFollow()}>Follow</ButtonCom>
+              }
               
               </>
             }
@@ -451,9 +515,10 @@ const ProfileBlock = ({otherProfile = false,getFriendList}) => {
             <br />
             {
               totalFriendList.length > 0 && totalFriendList.map((item,idx)=>(
-                <div onClick={()=> navigate(`/profile/${otherUserID}/${otherPartnerID}`)}>
-                <img src={item.cover_photo} width={50} height='auto' key={idx} alt="" />
+                <div onClick={()=> navigate(`/profile/${otherUserID}/${otherPartnerID}`)} className='d-flex justify-content-start align-items-center gap-3 mb-3'>
+                <img src={item.cover_photo} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
                 <TextCom>{item.name}</TextCom>
+                <div className={`${item.im_status === "offline" ? 'red' : 'green'}`}></div>
                 <br />
                 </div>
               ))

@@ -40,6 +40,8 @@ export const StyledComment = styled.div`
     background-color: #D4AF37;
     border-radius: 8px;
     height: 0;
+    z-index : 100;
+    position : relative;
   }
   &:hover{
     .comment-func-block{
@@ -47,5 +49,12 @@ export const StyledComment = styled.div`
       height: fit-content;
     }
   }
+}
+
+.modalForm{
+    background: #D4AF37;
+    padding: 10px;
+    border-radius: 10px;
+    width: 400px;
 }
 `

@@ -23,16 +23,44 @@ import { CheckMediaWidth } from './CheckMediaWidth';
 import { PostFuncModal } from './PostFuncModal';
 import { SharePreview } from './SharePreview';
 import { useDispatch, useSelector } from 'react-redux';
-import { getCreateReport, sendDeletePost, sendWhoReacted, sendWhoShared, sendWhoViewed, userBlockUnblock } from '../store/social/socialSlice';
+import { getCreateReport, savePost, sendDeletePost, sendWhoReacted, sendWhoShared, sendWhoViewed, unSavePost, userBlockUnblock } from '../store/social/socialSlice';
 import { createRemoveReact } from '../store';
 import { EditPostModal } from './EditPost';
 import { ButtonCom } from './ButtonCom';
 import { removeDuplicatesFromArray } from '../utils';
 import { memo } from 'react';
+import Swal from "sweetalert2"
 
 const SharedPeople = [
   { name: 'Jonh Share', img: '../../assets/profileimg.svg' }
 ]
+const TextWithToggle = ({ text, maxLength = 100 }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  const renderText = () => {
+    if (isExpanded || text?.length <= maxLength) {
+      return text;
+    }
+    return text?.substring(0, maxLength) + '...';
+  };
+
+  return (
+    <div>
+      <TextCom size={18} color={'#D4AF37'}>{renderText()}</TextCom>
+      {text?.length > maxLength && (
+        <div className="d-flex align-items-center justify-content-end">
+        <button onClick={toggleExpand} style={{backgroundColor : "transparent", border : 'none', color : '#D4AF37'}}>
+          {isExpanded ? 'See Less' : 'See More'}
+        </button>
+        </div>
+      )}
+    </div>
+  );
+};
 const PostAction = ({ item, loggedPartnerID, sendCreated }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate()
@@ -138,7 +166,9 @@ const PostAction = ({ item, loggedPartnerID, sendCreated }) => {
   )
 }
 
-const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
+
+
+const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCalling, setOffset,setPostList,setCategory }) => {
   const [modal, setModal] = useState(false);
   const navigate = useNavigate()
   const reportCategory = useSelector((state)=> state.social.reportCategory_data)
@@ -146,6 +176,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
     mode:false,
     item: null
   })
+  console.log("post item", item)
   const [reportText,setReportText] = useState('')
   const [choseReportID,setChoseReportID] = useState([])
   const dispatch = useDispatch()
@@ -192,7 +223,71 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
     }
     const res = await dispatch(userBlockUnblock(obj))
     // setBlockListModal(false)
+    // console.log(res.payload.isFullFilled)
+    if(res.payload.isFullFilled){
+      setOffset(0)
+      setPostList([])
+      apiCalling()
+    }
 
+  }
+
+  // console.log("partner id",loggedPartnerID, item.partner_id.id)
+
+  const saveControl = async (id, action) => {
+    const obj = {
+      social_post_id : Number(id)
+    }
+    if(action === 'save'){
+      const res = await dispatch(savePost(obj))
+      console.log(res)
+      if(res.payload.isFullFilled){
+        const Toast = Swal.mixin({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+          }
+        });
+        Toast.fire({
+          icon: "success",
+          title: "Successfully saved post!!"
+        });
+      }
+
+    }
+
+    if(action === 'unsave'){
+    const res = await dispatch(unSavePost(id))
+    if(res.payload.isFullFilled){
+      const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.onmouseenter = Swal.stopTimer;
+          toast.onmouseleave = Swal.resumeTimer;
+        }
+      });
+      Toast.fire({
+        icon: "success",
+        title: "Successfully unsaved post!!"
+      });
+      
+    }
+  }
+
+    setOffset(0)
+    setPostList([])
+    apiCalling()
+    
+    
   }
   return (
     <StyledPost>
@@ -200,7 +295,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
         {
           sharepost &&
           <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
-            <div className='d-flex justify-content-start align-items-center gap-2' onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}>
+            <div className='d-flex justify-content-start align-items-center gap-2' onClick={()=>navigate(`/profile/${item.create_uid}/${item.partner_id?.id}`)}>
               <Img src={item.partner_id?.image_1920} alt="" width={50} height={50} style={{borderRadius:'50%'}}/>
               {/* <img src={item.partner_id?.image_1920} alt="" width={50} height={50} /> */}
               <div className="d-flex justify-content-start align-items-start flex-column gap-1">
@@ -215,7 +310,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
                 {/* <BsThreeDotsVertical fill='#D4AF37' size={25} /> */}
                 <div className="comment-func-block">
            {
-              loggedPartnerID === item.partner_id.id ?
+              Number(loggedPartnerID) === Number(item.partner_id.id) ?
               <>
                   <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('shared-post', item)}>Edit</TextCom>
                   <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
@@ -231,13 +326,13 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
         {
           sharepost &&
           <div className='mt-5 mx-3'>
-            <TextCom color={'#D4AF37'} size={20}>{item.caption}</TextCom>
+            <TextWithToggle text={item.caption ? item.caption : ''} maxLength={100} />
 
           </div>
         }
         <div className={`d-flex flex-column ${sharepost && 'post mt-3'}`}>
           <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
-            <div className='d-flex justify-content-start align-items-center gap-2 w-100'>
+            <div className='d-flex justify-content-start align-items-start gap-2 w-100'>
               {/* <Img
                 src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50}
                 loader={<h1>Hey</h1>}
@@ -252,9 +347,9 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
                 }}
               /> */}
 
-              <img src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50} className='cursor-pointer'  onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)} style={{borderRadius:'50%'}}/>
+              <img src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50} className='cursor-pointer'  onClick={()=>navigate(`/profile/${sharepost ? item.share_post_id?.create_uid : item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)} style={{borderRadius:'50%'}}/>
               <div className="d-flex justify-content-start align-items-start flex-column gap-1 w-100">
-                <div className="d-flex justify-content-between align-items-center gap-1 cursor-pointer w-100" onClick={()=>navigate(`/profile/${item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}>
+                <div className="d-flex justify-content-between align-items-center gap-1 cursor-pointer w-100" onClick={()=>navigate(`/profile/${sharepost ? item.share_post_id?.create_uid : item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}>
                   <TextCom color={'#D4AF37'} size={20}>{sharepost ? item.share_post_id.partner_id?.name : item.partner_id.name}</TextCom>
                  <div className='position-absolute' style={{top:'15px',right:'10px'}}>
                  {item.view_type === 'public' ? <>&#x1F310;</> : item.view_type === 'friend' ? <> &#129485;</> : <>&#128274;</> }
@@ -264,20 +359,27 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
                 </div>
                 {/* <br /> */}
                 <TextCom color={'#D4AF37'} size={16}>{sharepost ? item.share_post_id?.create_date : item.create_date}</TextCom>
-                <TextCom color={'#D4AF37'} size={16}>{sharepost ? item.share_post_id?.caption : item.caption}</TextCom>
+                {/* <TextCom color={'#D4AF37'} size={16}>{sharepost ? item.share_post_id?.caption : item.caption}</TextCom> */}
+                <TextWithToggle text={sharepost ? item.share_post_id?.caption : item.caption} maxLength={100} />
               </div>
             </div>
               <div style={{position:'absolute',top:'14px',right:'26px'}}>
               <div className='position-relative hover-func'>
                 <BsThreeDotsVertical fill='#D4AF37' size={25} />
             {
-              !sharepost && loggedPartnerID === item.partner_id.id ?
+               Number(loggedPartnerID) === Number(item.partner_id.id) ?
                 <div className="comment-func-block">
                   <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('own', item)}>Edit</TextCom>
                   <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
                 </div>
                 :
                 <div className="comment-func-block">
+                  {
+                    item.is_save ? <TextCom size={16} className={'fw-bold blocked'} onClick={() => saveControl(item.saved_post_id,"unsave")}>Unsave Post</TextCom>
+                    :
+                    <TextCom size={16} className={'fw-bold blocked'} onClick={() => saveControl(item.id,"save")}>Save Post</TextCom>
+                  }
+                  
                   <TextCom size={16} className={'fw-bold blocked'} onClick={() => blockControl(item.partner_id.id)} >Block</TextCom>
                   <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => setReportModal({mode:true,item})}>Report</TextCom>
                 </div>
@@ -465,7 +567,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated }) => {
         </div>
       </PureModal>
 
-      <EditPostModal modal={modalEdit} setModal={setModalEdit} from={editFrom} data={editData} setSendCreated={sendCreated} />
+      <EditPostModal modal={modalEdit} setModal={setModalEdit} from={editFrom} data={editData} setSendCreated={sendCreated} apiCalling={apiCalling} setOffset={setOffset} setPostList={setPostList} setCategory={setCategory} sharedPost={sharepost} />
     </StyledPost>
   )
 }

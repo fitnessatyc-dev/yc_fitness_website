@@ -56,12 +56,13 @@ const MemberPlanCard = ({ data, from }) => {
       <div style={{ width: '100%', backgroundColor: '#D4AF37', paddingBlock: '4px' }}>
         <TextCom align={'center'}>MMK {data.price} / {data.duration}</TextCom>
       </div>
-      <div className="px-3 mt-4">
+      <div className="px-3 mt-4 pro-cons-list" style={{height : "300px", overflowY : 'auto'}}>
         {ProsConsList()}
-        <div className="d-flex justify-content-center align-items-center my-4" onClick={() => SavePlanID(data)}>
+        
+      </div>
+      <div className="d-flex justify-content-center align-items-center my-4" onClick={() => SavePlanID(data)}>
           <ButtonCom className='py-2' onClick={() => navigate(from === 'upgrade' ? '/app/become-a-trainer' : from === 'shop' ? '/app/ump-9' : '/app/ump-1')} style={{ paddingInline: '45px' }}>Upgrade</ButtonCom>
         </div>
-      </div>
     </StyledMemberPlanCard>
   )
 

@@ -19,15 +19,16 @@ const Workout = () => {
   const [modal, setModal] = useState(false)
   const [data, setData] = useState([])
   const [onPlay, setOnPlay] = useState(0)
+  const daysOfWeek = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   
   const callApi = async () => {
     console.log(value,'')
     const obj = {
-      "filters": `[('place','=', '${value==='1'? 'home' : 'gym'}')]`,
+      "filters": `['|',('gender','=','both'),('gender','=','${userData.gender}'),('member_type_id','=',${userData.member_plan_id.id}),('day','=','${daysOfWeek[new Date().getDay()]}'),('main_goal_body_type','=','${userData.main_goal_body_type}'),('proficient_level','=','${userData.proficient_level}'),('place','=', '${value==='1'? 'home' : 'gym'}')]`,
     }
     const result = await dispatch(getPersonalWorkOutVideo(obj))
 
-    console.log(result, 'res');
+    console.log(result, 'workout videos');
     setData(result.payload.data.results)
   }
 

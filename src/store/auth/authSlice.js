@@ -113,8 +113,9 @@ export const PostUser = createAsyncThunk('authSlice/PostUser', async (data) => {
 })
 
 export const checkFriendStatus = createAsyncThunk('authSlice/friendStatus', async (data, thunkAPI) => {
-  return await sendAPI('friendStatus', 'POST', data).then((res) => {
-    console.log('res.result :>> ', res.result);
+  console.log('res.result :>> ',data)
+  return await sendAPI(`checkFriendStatus`, 'POST', null , `/${data}`).then((res) => {
+    console.log('res.result :>> ', res);
 
     return res.result
   }).catch((error) => {
@@ -130,8 +131,56 @@ export const createFriendReq = createAsyncThunk('authSlice/createFriend', async 
     return error
   })
 })
+export const createFollow = createAsyncThunk('authSlice/createFollow', async (data, thunkAPI) => {
+  return await sendAPI('createFollow', 'POST', data).then((res) => {
+    console.log('res.result :>> ', res.result);
+
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+export const deleteFollow = createAsyncThunk('authSlice/deleteFollow', async (data, thunkAPI) => {
+  return await sendAPI('deleteFollow', 'POST', null, `/${data}/delete`).then((res) => {
+    console.log('res.result :>> ', res.result);
+
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
 export const cancelFriendStatus = createAsyncThunk('authSlice/cancelFriendStatus', async (data, thunkAPI) => {
   return await sendAPI('friendStatus', 'POST',null, `/${data}/delete`).then((res) => {
+    console.log('res.result :>> ', res.result);
+
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+
+export const acceptFriendStatus = createAsyncThunk('authSlice/acceptFriendStatus', async (data, thunkAPI) => {
+  return await sendAPI('actionFriend', 'POST',null, `/action_done/${data}`).then((res) => {
+    console.log('res.result :>> ', res.result);
+
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+
+export const rejectFriendStatus = createAsyncThunk('authSlice/rejectFriendStatus', async (data, thunkAPI) => {
+  return await sendAPI('actionFriend', 'POST',null, `/action_reject/${data}`).then((res) => {
+    console.log('res.result :>> ', res.result);
+
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+
+export const unfriend = createAsyncThunk('authSlice/unfriend', async (data, thunkAPI) => {
+  return await sendAPI('actionFriend', 'POST',null, `/action_unfriend/${data}`).then((res) => {
     console.log('res.result :>> ', res.result);
 
     return res.result

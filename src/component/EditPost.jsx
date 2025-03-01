@@ -16,7 +16,7 @@ import { GiCutDiamond } from 'react-icons/gi'
 import { useDispatch, useSelector } from "react-redux";
 import { sendCreatePost, sendUpdatePost } from "../store/social/socialSlice";
 
-const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
+const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling, setOffset, setPostList, setCategory, sharedPost }) => {
   const dispatch = useDispatch()
   const userData = useSelector((state) => state.auth.user_data);
   const [uploadFile, setuploadFile] = useState([])
@@ -26,7 +26,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
     view_type: data.view_type,
     media_line: []
   })
-  console.log(data)
+  console.log("shared", sharedPost)
   useEffect(() => {
     setNewPostData({
       caption: data.caption,
@@ -34,7 +34,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
       view_type: data.view_type,
       media_line: []
     })
-  }, [])
+  }, [modal])
   const UploadFunc = async (toload, cb) => {
     await new Promise((resolve, reject) => {
       let fileReader = new FileReader()
@@ -119,9 +119,14 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
       id: data.id
     }
     const res = await dispatch(sendUpdatePost(obj));
+    console.log('edit post',res)
     setModal(false)
     setuploadFile([])
     setSendCreated((prev) => !prev);
+    setOffset(0)
+    setPostList([])
+    apiCalling()
+    // setCategory('home')
   }
   return (
     <StyledCreatePost>
@@ -140,7 +145,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
           </div>
           <br />
           <div className='d-flex justify-content-start align-items-center gap-2'>
-            <img src={userData.cover_photo} alt="" width={50} height={50} />
+            <img src={userData.image_1920} alt="" width={50} height={50} />
             <div className="d-flex justify-content-start align-items-start flex-column gap-1">
               <div className="d-flex justify-content-start align-items-center gap-1">
                 <TextCom color={'#D4AF37'} size={20}>{userData.name}</TextCom>
@@ -151,12 +156,12 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
                   onChange={(e) => setNewPostData({ ...newPostData, view_type: e.target.value })}
                   value={newPostData.view_type}
                 >
-                  <option value="public">
+                  <option value="public" style={{color : "black"}}>
                     &#x1F310;
                     Public
                   </option>
-                  <option value="friend">&#129485;Friend Only</option>
-                  <option value="only">	&#128274;Only Me</option>
+                  <option value="friend" style={{color : "black"}}>&#129485;Friend Only</option>
+                  <option value="only_me" style={{color : "black"}}>	&#128274;Only Me</option>
                 </select>
               </div>
             </div>
@@ -167,14 +172,14 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
               value={newPostData.post_category}
               onChange={(e) => setNewPostData({ ...newPostData, post_category: e.target.value })}
             >
-              <option value="home">Home</option>
-              <option value="media">Media</option>
-              <option value="traval">Traval</option>
-              <option value="food">Food</option>
-              <option value="religions">Religions</option>
-              <option value="tech">Tech</option>
-              <option value="art">Art</option>
-              <option value="news">News</option>
+              <option value="home" style={{color : "black",}}>Home</option>
+              <option value="music" style={{color : "black",}}>Media</option>
+              <option value="travel" style={{color : "black",}}>Travel</option>
+              <option value="food" style={{color : "black",}}>Food</option>
+              <option value="religion" style={{color : "black",}}>Religions</option>
+              <option value="tech" style={{color : "black",}}>Tech</option>
+              <option value="art" style={{color : "black",}}>Art</option>
+              <option value="news" style={{color : "black",}}>News</option>
 
             </Form.Select>
           </div>
@@ -182,7 +187,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated }) => {
             <textarea placeholder="What's on your mind?" className="text-area" value={newPostData.caption} onChange={(e) => setNewPostData({ ...newPostData, caption: e.target.value })}></textarea>
           </div>
           {
-            from !== 'shared-post' &&
+            !sharedPost &&
             <InputFiles accept='.jpg,.mp4,.jpeg,.png' onChange={files => ChangeBase64(files)}>
               <ButtonCom>Choose File</ButtonCom>
             </InputFiles>

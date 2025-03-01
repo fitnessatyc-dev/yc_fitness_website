@@ -14,6 +14,19 @@ export const getAllShopList = createAsyncThunk('shopSlice/getAllShopList', async
     return res.result
   })
 })
+export const getShopReviews = createAsyncThunk('shopSlice/getShopReviews', async (data) => {
+  return await sendAPI('getShopReviews', 'POST', data).then((res) => {
+    console.log('res', res);
+    return res.result
+  })
+})
+
+export const getHistory = createAsyncThunk('shopSlice/getHistory', async (data) => {
+  return await sendAPI('getHistory', 'POST', data).then((res) => {
+    console.log('res', res);
+    return res.result
+  })
+})
 
 export const getAllShopPostList = createAsyncThunk('shopSlice/getAllShopPostList', async (data) => {
   return await sendAPI('shopPostList', 'POST', data).then((res) => {
@@ -62,6 +75,12 @@ export const commentList = createAsyncThunk('shopSlice/commentList', async (data
     return res.result
   })
 })
+
+export const getSingleShop = createAsyncThunk('shopSlice/singleShop', async (data) => {
+  return await sendAPI('singleShop', 'POST', data).then((res) => {
+    return res.result
+  })
+})
 export const createShop = createAsyncThunk('shopSlice/createShop', async (data) => {
   return await sendAPI('createShopAPI', 'POST', data).then((res) => {
     return res.result
@@ -69,6 +88,7 @@ export const createShop = createAsyncThunk('shopSlice/createShop', async (data) 
 })
 export const updateShop = createAsyncThunk('shopSlice/updateShop', async (data) => {
   const { shopID, ...props } = data
+  // console.log('body', shopID, props)
   return await sendAPI('updateShopAPI', 'POST', props, `/${shopID}/update`).then((res) => {
     return res.result
   })

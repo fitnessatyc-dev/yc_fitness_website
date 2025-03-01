@@ -11,22 +11,24 @@ export default defineConfig({
   server: {
     proxy: {
       '^/v2/api/.*': {
+        target: 'https://odoo.ycfitness.xyz',
         // target: 'https://odoo.yc.fitness',
-        target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path.replace(/^\/api/, ''),
         
       },
       '^/mail/.*': {
-        target: 'https://odoo.yc.fitness',
+        target: 'https://odoo.ycfitness.xyz',
+        // target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path.replace(/^\//, ''),
         
       },
       '^/web/.*': {
-        target: 'https://odoo.yc.fitness',
+        target: 'https://odoo.ycfitness.xyz',
+        // target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,
         rewrite: (path) => path.replace(/^\//, ''),

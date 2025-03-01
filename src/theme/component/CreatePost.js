@@ -8,7 +8,7 @@ export const StyledCreatePost = styled.div`
     min-width: 500px;
     max-width: 50vw;
     /* overflow-y: scroll; */
-    overflow: auto;
+    // overflow: auto;
     padding: 37px;
     height: 92vh;
     .scrollable {

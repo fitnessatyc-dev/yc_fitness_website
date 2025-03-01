@@ -74,3 +74,16 @@ a {
 .zIndex-30 {
   z-index: 30;
 }
+
+.green{
+  width: 8px;
+  height: 8px;
+  background-color: green;
+  border-radius: 50%;
+}
+.red{
+  width: 8px;
+  height: 8px;
+  background-color: red;
+  border-radius: 50%;
+}

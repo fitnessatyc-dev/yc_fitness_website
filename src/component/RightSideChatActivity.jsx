@@ -15,10 +15,13 @@ import { TextCom } from "./TextCom";
 import { ButtonCom } from "./ButtonCom";
 import { CheckMediaWidth } from "./CheckMediaWidth";
 import { StyledRightSideChatActivity } from "../theme/component/RightSideChatActivity";
-import { getCheckFriendList } from "../store";
+import {  getCheckFriendList, userBlockUnblock } from "../store";
+import { archiveChat } from "../store/chat/chatSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { callAllChannel } from "../store/chat/chatSlice";
 import { Link } from "react-router-dom";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import Swal from "sweetalert2";
 
 
 const RightSideChatActivity = ({changeCategory = null}) => {
@@ -42,24 +45,94 @@ const RightSideChatActivity = ({changeCategory = null}) => {
     setFriendList(res.payload.data.results)
   }
   const allChatList = async ()=>{
+    
     const res = await dispatch(callAllChannel())
     const obj = [...res.payload.channels]
-    console.log('results',obj)
+    
+    console.log("chat icon",
+      obj
+    )
     setGroupList(obj.reverse())
   }
+
+  const handleArchiveChat = async (item,e) => {
+    e.stopPropagation()
+    const obj = {
+      "channel_id": item.channel.id,
+      "partner_id": userData.partner_id
+    }
+    console.log(item)
+    try {
+      const res = await dispatch(archiveChat(obj))
+      console.log("archive chat", res)
+      if(res.payload.isFullFilled){
+        const Toast = Swal.mixin({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+          }
+        });
+        Toast.fire({
+          icon: "success",
+          title: "Successfully archived chat!!"
+        });
+        allChatList()
+      }
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  const handleBlock = async (action,item) => {
+            
+            if(item.partner.id){
+        
+              const obj = {
+                "action": action,
+                "block_partner_id": item.partner.id
+              }
+              const res = await dispatch(userBlockUnblock(obj))
+              console.log("block item",res)
+              
+              if(res.payload.isFullFilled){
+                const Toast = Swal.mixin({
+                  toast: true,
+                  position: "top-end",
+                  showConfirmButton: false,
+                  timer: 3000,
+                  timerProgressBar: true,
+                  didOpen: (toast) => {
+                    toast.onmouseenter = Swal.stopTimer;
+                    toast.onmouseleave = Swal.resumeTimer;
+                  }
+                });
+                Toast.fire({
+                  icon: "success",
+                  title: `Successfully ${action === "create" ? "blocked" : "unblocked"}!!`
+                });
+                allChatList('reset')
+              }
+            }
+          }
   useEffect(()=>{
     friendListFunc()
     allChatList()
   },[])
   const FriendInfo = ({ img, name, online,item }) => {
-    console.log('item',item)
+    // console.log('item',item)
+    console.log(online)
     return (
       <Link to={`/profile/${item.id}/${item.partner_id}`} className="cursor-pointer d-flex justify-content-between align-items-center mx-3 mb-3">
         <div className="d-flex justify-content-start align-items-center gap-3">
-          <img src={img}  width={50}  style={{borderRadius:'50%'}} alt="" />
+          <img src={img}  width={50} height={50}  style={{borderRadius:'50%', objectFit:'cover'}} alt="" />
           <TextCom color={'#D4AF37'}>{name}</TextCom>
         </div>
-        <div className={`${online ? 'green' : 'red'}`}></div>
+        <div className={`${online === "offline" ? 'red' : 'green'}`}></div>
       </Link>
     )
   }
@@ -128,8 +201,9 @@ const RightSideChatActivity = ({changeCategory = null}) => {
           <div className="friend-list">
           {
               friendList.length > 0 && friendList.map((item,idx)=>{
+                console.log(item)
                 if(idx<3){
-                  return( FriendInfo({ img: item.image_1920, name: item.name, item }))}
+                  return( FriendInfo({ img: item.image_1920, name: item.name, online: item.im_status, item }))}
 })
             }
           </div>
@@ -143,17 +217,64 @@ const RightSideChatActivity = ({changeCategory = null}) => {
           </div>
           <div className="group">
             {
-              groupList.map((item,idx)=>(
-            <Link to={`/message/${item.id}`}  className="groupItem mx-3 mb-3" key={idx}>
+              groupList && groupList.length > 0 && groupList.slice(0, 4).map((item,idx)=>{
+                // console.log("chat icon",
+                console.log("message channel",item ,Number(item.channel.serverMessageUnreadCounter),Number(item.channel.serverMessageUnreadCounter) > 0)
+                  const chatMembers = item.channel.channelMembers[0][1].filter((person, index) => {
+                    if(person.persona.partner.user.id !== userData.id){
+                      return person
+                    }
+                  })
+
+                  console.log("chat icon",chatMembers)
+                // )
+            return <div className="groupItem mx-3 mb-3">
+            <Link to={`/message/${item.id}`} className="groupItem" key={idx}>
               <div className="group-circle">
-                <HiMiniUserGroup size={30} fill="black" />
+                {
+                  item.channel?.channel_type === "channel" ? 
+                  <HiMiniUserGroup size={30} fill="black" />
+                  :
+                  
+                  <img src={chatMembers.length > 0 ? chatMembers[0].persona.partner.image_1920 : ""} style={{width : "50px", height: "50px", borderRadius : "50%"}}/>
+                }
+                
               </div>
               <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                <TextCom color={'#D4AF37'} size={'18'}>{item.name}</TextCom>
+                <TextCom color={'#D4AF37'} size={'18'}>
+                {item.channel?.channel_type === "channel" ? item.name : chatMembers.length > 0 ? item.block_from.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? "user@yc" : chatMembers.map((member) => {return member.persona.partner.name}) : ""
+              }
+                  </TextCom>
                 {/* <TextCom color={'#D4AF37'}>Hi all</TextCom> */}
               </div>
+              {
+                item.channel.serverMessageUnreadCounter && Number(item.channel.serverMessageUnreadCounter) > 0 ? <p className="unseen-msg-counter">{item.channel.serverMessageUnreadCounter}</p> : <></>
+              }
             </Link>
-              ))
+              <div className='position-relative hover-func'>
+                <BsThreeDotsVertical fill='#D4AF37' size={25} />
+            
+                
+                <div className="comment-func-block">
+                  <TextCom size={16} className={'fw-bold'} onClick={(e) => handleArchiveChat(item,e)}>Archive</TextCom>
+                  {item.channel?.channel_type !== "channel" ? !item.block_to.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? <TextCom color='#e83333' size={16} className={'fw-bold font-red'} onClick={(e) => {
+                    if(chatMembers.length > 0 && chatMembers[0].persona) {
+                      handleBlock("create",chatMembers[0].persona)
+                    }
+                    }}>Block</TextCom> : 
+                    <TextCom color='#e83333' size={16} className={'fw-bold font-red'} onClick={(e) => {
+                      if(chatMembers.length > 0 && chatMembers[0].persona) {
+                        handleBlock("unblock",chatMembers[0].persona)
+                      }
+                      }}>Unblock</TextCom>
+                    : 
+                    ""
+                  }
+                </div>
+                
+              </div>
+            </div>
+          })
             }
           </div>
         </section>
@@ -175,9 +296,10 @@ const RightSideChatActivity = ({changeCategory = null}) => {
             <br />
             {
               friendList.length > 0 && friendList.map((item,idx)=>(
-                <div className='d-flex justify-content-start align-items-start gap-3 mb-3'>
-                <img src={item.cover_photo} width={50} height='auto' style={{borderRadius:'50%'}} key={idx} alt="" />
+                <div className='d-flex justify-content-start align-items-center gap-3 mb-3'>
+                <img src={item.cover_photo} width={50} height={50}  style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
                 <TextCom>{item.name}</TextCom>
+                <div className={`${item.im_status === "offline" ? 'red' : 'green'}`}></div>
                 <br />
                 </div>
               ))

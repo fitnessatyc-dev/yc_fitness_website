@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BsFillPeopleFill } from "react-icons/bs";
+import { BsFillPeopleFill, BsThreeDotsVertical } from "react-icons/bs";
 import { BiRightArrowAlt } from "react-icons/bi";
-import { FaThumbsUp } from "react-icons/fa6";
+import { FaThumbsUp, FaUsersRays, FaUsersRectangle } from "react-icons/fa6";
 import { MdBlock } from "react-icons/md";
+import { FaBoxArchive } from "react-icons/fa6";
 import { IoMdPhotos } from "react-icons/io";
 import { StyledProfileHome } from '../../theme'
 import SquareAungAung from '../../../assets/sqaungaung.svg'
 import PureModal from 'react-pure-modal';
+import {  RiSortAsc } from "react-icons/ri";
 
 import { TextCom, ButtonCom, Post, ProfileBlock } from '../../component'
 import { useDispatch, useSelector } from 'react-redux';
-import { getBlockList, getCheckFriendList, getMainPost, getPartnerImage, sendFeedBack, userBlockUnblock } from '../../store';
-import { useNavigate, useParams } from 'react-router-dom';
+import { deleteFollow, followerList, followingList, getBlockList, getCheckFriendList, getMainPost, getPartnerImage, getSavedPostsList, sendFeedBack, unSavePost, userBlockUnblock } from '../../store';
+import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
+import Swal from 'sweetalert2';
+import { FaSearch } from 'react-icons/fa';
 
 const MainProfile = () => {
   const dispatch = useDispatch()
@@ -27,6 +31,14 @@ const MainProfile = () => {
   const [blockList,setBlockList] = useState([])
   const [feedbackText,setFeedBackText] = useState('')
   const [imageList,setImageList]=useState([])
+
+  const [showSavedPosts, setShowSavedPosts] = useState(false)
+  const [currentTab, setCurrentTab] = useState("posts")
+  const [savedPosts, setSavedPosts] = useState([])
+  const [followers , setFollowers] = useState([])
+  const [following , setFollowing] = useState([])
+  const [followingSearch, setFollowingSearch] = useState("")
+  const [followersSearch, setFollowersSearch] = useState("")
   const apiCalling = async () => {
     const obj = {
       filters: `[('partner_id','=',${userData?.partner_id})]`,
@@ -35,9 +47,10 @@ const MainProfile = () => {
       order: "create_date desc"
     }
     const result = await dispatch(getMainPost(obj))
+    console.log("own posts", result)
     setPostData(result.payload.data.results)
   }
-  const FriendListApiCalling = async ()=>{
+  const FriendListApiCalling = async () => {
     const res =await dispatch(getCheckFriendList(userData.id))
   }
   console.log('friendList',friendList)
@@ -47,6 +60,8 @@ const MainProfile = () => {
   useEffect(() => {
     apiCalling()
     FriendListApiCalling()
+    fetchFollowers()
+    fetchFollowing()
   }, [])
   const sendFeedback =async ()=>{
     const obj ={
@@ -71,6 +86,27 @@ const MainProfile = () => {
     setBlockList(res.payload.data.results)
   }
 
+  const ShowSavedPosts = async () => {
+    setCurrentTab("savedPosts")
+    const obj = {
+      filters: `[('create_uid','=',${userData?.id})]`,
+       
+      order: "create_date desc"
+    }
+    const res = await dispatch(getSavedPostsList(obj))
+    if(res.payload.isFullFilled){
+      setSavedPosts(res.payload.data.results)
+    }
+    console.log("saved posts" , res)
+  }
+
+  const showFollowers = async () => {
+    setCurrentTab("followers")
+  }
+  const showFollowing = async () => {
+    setCurrentTab("following")
+  }
+
   const CheckPhotos = async ()=>{
     const obj = {
       filters: `[('id','=',${userData.partner_id})]`,
@@ -91,6 +127,68 @@ const MainProfile = () => {
     setBlockListModal(false)
 
   }
+
+  const unSavePostFun = async (id) => {
+    // console.log(id)
+    const res = await dispatch(unSavePost(id))
+    if(res.payload.isFullFilled){
+      const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.onmouseenter = Swal.stopTimer;
+          toast.onmouseleave = Swal.resumeTimer;
+        }
+      });
+      Toast.fire({
+        icon: "success",
+        title: "Successfully unsaved post!!"
+      });
+      ShowSavedPosts()
+    }
+  }
+
+  const fetchFollowers = async () => {
+    const obj = {
+      "offset":0,
+      "limit":10,
+      "user_id" : userData.id,
+      "search_name":followersSearch
+    }
+    const res = await dispatch(followerList(obj))
+    console.log("followers",res)
+    if(res.payload.isFullFilled){
+      setFollowers(res.payload.data)
+    }
+  }
+
+  const fetchFollowing = async () => {
+    const obj = {
+      "offset":0,
+      "limit":10,
+      "user_id" : userData.id,
+      "search_name":followingSearch
+    }
+    const res = await dispatch(followingList(obj))
+    console.log("following",res)
+    if(res.payload.isFullFilled){
+      setFollowing(res.payload.data)
+    }
+  }
+
+  const handleUnfollow = async (id) => {
+    // const obj = {}
+    try {
+      const res = await dispatch(deleteFollow(id))
+      console.log("unfollow",res)
+      fetchFollowing()
+    } catch (error) {
+      console.log(error)
+    }
+  }
   return (
     <StyledProfileHome>
       <ProfileBlock getFriendList={setFriendList}/>
@@ -109,7 +207,7 @@ const MainProfile = () => {
           {
             friendList.length > 0 && friendList.map((item,idx)=>(
           <div className="friend cursor-pointer" key={idx} onClick={()=>navigate(`/profile/${item.id}/${item.partner_id}`)}>
-            <img src={item.cover_photo} width={80} height={80} alt="" />
+            <img src={item.image_1920} width={80} height={80} alt="" style={{objectFit : 'cover'}}/>
             <TextCom color={'#D4AF37'}>{item.name}</TextCom>
           </div>
             ))
@@ -121,6 +219,9 @@ const MainProfile = () => {
           <ButtonCom icon={<IoMdPhotos size={25} />} className='py-1' onClick={()=>CheckPhotos()}>&nbsp;Photos&nbsp;</ButtonCom>
           {/* </Link> */}
           <ButtonCom icon={<MdBlock size={25} />} className='py-1' onClick={()=>ShowBlockList()}>Blocked&nbsp;</ButtonCom>
+          <ButtonCom icon={<FaBoxArchive size={22} />} className='py-1' onClick={()=>ShowSavedPosts()}>Saved Posts&nbsp;</ButtonCom>
+          <ButtonCom icon={<FaUsersRays size={22} />} className='py-1' onClick={()=>showFollowers()}>Followers</ButtonCom>
+          <ButtonCom icon={<FaUsersRectangle size={22} />} className='py-1' onClick={()=>showFollowing()}>Following</ButtonCom>
           {/* <ButtonCom icon={<FaThumbsUp size={25} />} className='py-1' onClick={()=> setFeedbackModal(true)}>FeedBack</ButtonCom> */}
         </div>
 
@@ -132,14 +233,153 @@ const MainProfile = () => {
           ))
         }
         <div className="post-and-activites">
-          <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
+          {
+            currentTab === "savedPosts" &&
+            <TextCom color={'#D4AF37'} className={'mb-3'}>Saved Posts</TextCom>
+          }
+          {
+            currentTab === "posts" && <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
+          }
 
           {
+            currentTab === "followers" && <TextCom color={'#D4AF37'} className={'mb-3'}>Followers</TextCom>
+          }
+          {
+            currentTab === "following" && <TextCom color={'#D4AF37'} className={'mb-3'}>Following</TextCom>
+          }
+          
 
-            postData && postData.map((item) => (
+          {
+            currentTab === "savedPosts" && 
+            savedPosts && savedPosts.length > 0 && savedPosts.map((item) => (
+              <div className="crQxoA p-3 d-flex justify-content-between align-items-center mb-3">
+                <div className='d-flex align-items-center gap-3'>
+                  <img src={item.post_media ? item.post_media : ''} style={{width : "100px", height : '100px', objectFit : 'cover' , borderRadius : '4px'}}/>
+                  <div>
+                    <TextCom color={'black'} className={'mb-3'}>{item.caption ? item.caption : ''}</TextCom>
+                    <TextCom color={'black'} className={'mb-3'}>Posted by {item.create_user ? item.create_user : ''}</TextCom>
+                  </div>
+                </div>
+                {/* <div className='position-relative hover-func'>
+                  <BsThreeDotsVertical fill='#D4AF37' size={25} />
+                  <div className="comment-func-block">
+                    <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('own', item)}>Edit</TextCom>
+                    <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
+                  </div>
+                </div> */}
+                <div className='d-flex gap-3'>
+                <Link to={`/post/post-detail/${item.social_post_id.id ? item.social_post_id.id : item.shop_post_id.id}`} color='#e83333' style={{cursor : 'pointer'}} size={16} className={'fw-bold'} >View Post</Link>
+                <TextCom color='#e83333' style={{cursor : 'pointer'}} size={16} className={'fw-bold'} onClick={() => unSavePostFun(item.id)}>Unsave</TextCom>
+                </div>
+              </div>
+            )) 
+          }
+           {
+            currentTab === "posts" && postData && postData.map((item) => (
               <Post item={item} sharepost={item.share_post_id.id !== null ? true : false} loggedPartnerID={userData?.partner_id} sendCreated={setMakeFunc} />
             ))
-          }
+            
+           } 
+
+           {
+            currentTab === "followers" && 
+            <div className=''>
+              <div className='d-flex align-items-center gap-2'>
+                <div className='relative search-box-container'>
+                  <FaSearch className="icon"/>
+                  <input type='text' value={followersSearch} onChange={(e) => setFollowersSearch(e.target.value)}></input>
+                </div>
+                <ButtonCom onClick={() => fetchFollowers()} style={{height:"40px"}}>Search</ButtonCom>
+              </div>
+
+              <div className='d-flex align-items-center justify-content-between mt-4'>
+                <TextCom as='h4' size='30px' color="#D4AF37">{followers && followers.length > 0 ? followers.length : 0} Followers</TextCom>
+                
+              </div>
+
+              <div className='mt-4'>
+                {
+                  followers && followers.length > 0 ? 
+                  followers.map((item,index) => {
+                    return(
+                      <div className='d-flex align-items-center justify-content-between my-4'>
+                        <div className='d-flex gap-2 align-items-center'>
+                          <img src={item.image_1920} width="50px" height="50px" className='rounded-circle' style={{objectFit:"cover"}}></img>
+                          <TextCom as='h6' size='16px' color="#D4AF37">{item.name}</TextCom>
+                        </div>
+                        {/* <BsThreeDotsVertical color="#D4AF37"  size="20px"/> */}
+                        {/* <div className='position-relative hover-func'>
+                        <BsThreeDotsVertical fill='#D4AF37' size={25} />
+                        <div className="comment-func-block">
+                          <TextCom size={16} className={'fw-bold'} >Edit</TextCom>
+                          <TextCom color='#e83333' size={16} className={'fw-bold'} >Delete </TextCom>
+                        </div>
+                      </div> */}
+                      <ButtonCom><Link className='text-black' to={`/profile/${item.id}/${item.partner_id}`}>View</Link></ButtonCom>
+                      </div>
+                    )
+                  })
+                  :
+                  <TextCom color="#D4AF37">No Followers Found!</TextCom>
+                }
+                
+              </div>
+            </div>
+           }
+           {
+            currentTab === "following" && 
+            <div className=''>
+            <div className='d-flex align-items-center gap-2'>
+              <div className='relative search-box-container'>
+                <FaSearch className="icon"/>
+                <input type='text' value={followingSearch} onChange={(e) => setFollowingSearch(e.target.value)}></input>
+              </div>
+              <ButtonCom onClick={() => fetchFollowing()} style={{height:"40px"}}>Search</ButtonCom>
+            </div>
+
+            <div className='d-flex align-items-center justify-content-between mt-4'>
+              <TextCom as='h4' size='30px' color="#D4AF37">{following && following.length > 0 ? following.length : 0} Following</TextCom>
+              <RiSortAsc color="#D4AF37"  size="20px"/>
+            </div>
+
+            <div className='mt-4'>
+              {
+                following && following.length > 0 ? 
+                following.map((item,index) => {
+                  return(
+                    <div className='d-flex align-items-center justify-content-between my-4' style={{objectFit:"cover"}}>
+                      <div className='d-flex gap-2 align-items-center'>
+                        <img src={item.image_1920} width="50px" height="50px" className='rounded-circle'></img>
+                        <TextCom as='h6' size='16px' color="#D4AF37">{item.name}</TextCom>
+                      </div>
+                      {/* <BsThreeDotsVertical color="#D4AF37"  size="20px"/> */}
+                      {/* <div className='position-relative hover-func'>
+                      <BsThreeDotsVertical fill='#D4AF37' size={25} />
+                      <div className="comment-func-block">
+                        <TextCom size={16} className={'fw-bold'} >Edit</TextCom>
+                        <TextCom color='#e83333' size={16} className={'fw-bold'} >Delete </TextCom>
+                      </div>
+                    </div> */}
+                    <div className='d-flex align-items-center gap-2'>
+                    <ButtonCom><Link className='text-black' to={`/profile/${item.id}/${item.partner_id}`}>View</Link></ButtonCom>
+                    <ButtonCom onClick={() => handleUnfollow(item.follower_id)}>Unfollow</ButtonCom>
+                    </div>
+                    </div>
+                  )
+                })
+                :
+                <TextCom color="#D4AF37">No Following Found!</TextCom>
+              }
+              
+            </div>
+          </div>
+           }
+
+
+            
+            
+            
+          
 
           {/* <Post />
           <Post sharepost={true} /> */}
@@ -155,16 +395,16 @@ const MainProfile = () => {
         }}
       >
 
-        <div className="modalForm">
+        <div className="modalForm yellow-modalform">
 
           <div className='cursor-pointer'>
             <TextCom as='h2' size='40px'>All Blocked List</TextCom>
             <br />
             {
               blockList.length > 0 && blockList.map((item,idx)=>(
-                <div className="d-flex justify-content-between align-items-start">
-                <div className='d-flex gap-2 mb-4 justify-content-start align-items-center'>
-                <img src={item.to_partner_id.image_1920} width={50} height={50} style={{borderRadius:'50%'}} key={idx} alt="" />
+                <div className="d-flex justify-content-between align-items-center mb-4">
+                <div className='d-flex gap-2  justify-content-start align-items-center'>
+                <img src={item.to_partner_id.image_1920} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
                 <TextCom>{item.to_partner_id.name}</TextCom>
                 {/* <br /> */}
                 </div>
@@ -186,16 +426,17 @@ const MainProfile = () => {
         }}
       >
 
-        <div className="modalForm">
+        <div className="modalForm yellow-modalform">
 
           <div className='cursor-pointer'>
             <TextCom as='h2' size='40px'>All Friend List</TextCom>
             <br />
             {
               friendList.length > 0 && friendList.map((item,idx)=>(
-                <div className='d-flex justify-content-start align-items-start gap-3 mb-3'>
-                <img src={item.cover_photo} width={50} height='auto' style={{borderRadius:'50%'}} key={idx} alt="" />
+                <div className='d-flex justify-content-start align-items-center gap-3 mb-3'>
+                <img src={item.cover_photo} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
                 <TextCom>{item.name}</TextCom>
+                <div className={`${item.im_status === "offline" ? 'red' : 'green'}`}></div>
                 <br />
                 </div>
               ))
@@ -214,7 +455,7 @@ const MainProfile = () => {
         }}
       >
 
-        <div className="modalForm">
+        <div className="modalForm yellow-modalform">
 
           <div className='cursor-pointer'>
             <TextCom as='h2' size='40px'>Feedback To This User</TextCom>

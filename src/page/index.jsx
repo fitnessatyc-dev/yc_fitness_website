@@ -7,10 +7,12 @@ import { useDispatch,useSelector } from 'react-redux';
 import YCBanner from '../../assets/ycbanner.jpeg'
 import { StyledHome } from '../theme';
 import { TextCom } from '../component/TextCom';
+import { getTokenFun } from '../firebase';
 
 export default function Index() {
   const user = useSelector((state)=>state.auth)
   const dispatch = useDispatch()
+  const [isTokenFound, setTokenFound] = useState(false);
 
   const [formData, setFormData] = useState({
     login: 'waiyan',
@@ -34,6 +36,20 @@ export default function Index() {
     // })
     // You can add your login logic here
   };
+
+  useEffect(() => {
+    Notification.requestPermission().then((permission) => {
+      if (permission === 'granted') {
+          console.log('Notification permission granted.');
+          // TODO(developer): Retrieve a registration token for use with FCM.
+          // In many cases once an app has been granted notification permission,
+          // it should update its UI reflecting this.
+          getTokenFun(setTokenFound);
+      } else {
+          console.log('Unable to get permission to notify.');
+      }
+      });
+  },[])
   return (
     <StyledHome>
       <div className='position-relative'>

@@ -48,6 +48,26 @@ height: 100%;
   &:focus-visible{
     outline: none;
   }
+  textarea{
+    border : none !important;
+    color : white !important;
+  }
+
+  .text-area__suggestions {
+    .text-area__suggestions__list {
+      backgroundColor: white;
+      border: 1px solid rgba(0,0,0,0.15);
+      fontSize: 16;
+      color : black;
+    }
+    .text-area__suggestions__item {
+      padding: 5px 15px;
+      borderBottom: 1px solid rgba(0,0,0,0.15);
+      &focused {
+        backgroundColor: '#cee4e5';
+      }
+    }
+  }
 
 }
 .comment-sector{

@@ -11,6 +11,8 @@ import { StyledRegister } from '../theme';
 import { userLogin, userOtp, userRegister } from '../store';
 import { TextCom, ButtonCom } from '../component';
 import SignUp from '../../assets/signup.svg'
+import 'intl-tel-input/build/css/intlTelInput.css'
+import intlTelInput from 'intl-tel-input';
 
 export default function Login() {
   const dispatch = useDispatch();
@@ -30,6 +32,34 @@ export default function Login() {
   const [result, setResult] = useState({
     status: null, showHide: false, message: null
   })
+  const [registerWith, setRegisterWith] = useState('phone')
+  let iti
+  useEffect(() => {
+    const input = document.querySelector("#login");
+
+    if(input){
+      iti = intlTelInput(input, {
+        utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.7.0/build/js/utils.js",
+        initialCountry: 'mm',
+        separateDialCode: true
+      });
+  
+      input.addEventListener('change', () => {
+        console.log(iti.getNumber())
+        setFormData((prevFormData) => ({
+          ...prevFormData,
+          login: iti.getNumber()
+        }));
+      });
+    }
+    
+
+    // Cleanup function to destroy intlTelInput instance when component unmounts
+    // return () => {
+    //   if (iti) iti.destroy();
+    // };
+  },[registerWith])
+  
   useEffect(() => {
     downtime !== '' && CounterText(downtime)
   }, [downtime])
@@ -37,22 +67,55 @@ export default function Login() {
     const data = e.target
     setFormData({ ...formData, [data.name]: data.value })
   }
+  const validatePassword = (password, confirmPassword) => {
+    const passwordCriteria = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
+  
+    if (password !== confirmPassword) {
+      return { isValid: false, message: "Passwords do not match." };
+    }
+  
+    if (!passwordCriteria.test(password)) {
+      return {
+        isValid: false,
+        message: "Password must be at least 8 characters long, contain at least one uppercase letter, one number, and one special character.",
+      };
+    }
+  
+    return { isValid: true, message: "Password is valid." };
+  }
   const HandleRegister = async () => {
-    downtime === '' ? setDownTime(3) : setDownTime((prev) => prev + 10)
-    setapiCall(true)
+    
+    
     const obj = formData
     delete obj.otp
-    const res = await dispatch(userRegister(obj))
-    console.log('res regis:>> ', res);
-    if (res.payload.isFullFilled) {
-      setResult({ status: true, showHide: true, message: `Otp sent! Please verify your account is "${res.payload.data.otp}"` })
+    if(registerWith === "phone"){
+      obj.email = ''
+    }else{
+      obj.login = ''
+    }
+    console.log(obj)
+    const result = validatePassword(obj.password, obj.confirm_password);
+    if (result.isValid) {
+      downtime === '' ? setDownTime(3) : setDownTime((prev) => prev + 10)
+      setapiCall(true)
+      const res = await dispatch(userRegister(obj))
+      console.log('res regis:>> ', res);
+      if (res.payload.isFullFilled) {
+        setResult({ status: true, showHide: true, message: `Otp sent! Please verify your account is "${res.payload.data.otp}"` })
+      } else {
+        setapiCall(false)
+        setResult({ status: false, showHide: true, message: res.payload.message })
+        setTimeout(() => {
+          setResult({ status: null, showHide: false, message: null })
+        }, 5000)
+      }
     } else {
-      setapiCall(false)
-      setResult({ status: false, showHide: true, message: res.payload.message })
+      setResult({ status: false, showHide: true, message: result.message })
       setTimeout(() => {
         setResult({ status: null, showHide: false, message: null })
-      }, 1500)
+      }, 5000)
     }
+    
   }
 
   function CounterText(value) {
@@ -103,6 +166,14 @@ export default function Login() {
               <TextCom align='center' fontfamily='Times New Roman' color='#D4AF37' size='30' className={'mb-4'}>
                 Register
               </TextCom>
+              <div className='d-flex justify-content-center align-items-center gap-4 mb-3'>
+                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                  Login with Phone
+                </div>
+                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                  Login with Email
+                </div>
+              </div>
               <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>
                 <AiOutlineUser size={23} />
                 <input
@@ -115,19 +186,22 @@ export default function Login() {
                   onChange={(e) => HandleInputChange(e)}
                 />
               </div>
-              <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>
-                <BsFillTelephoneFill size={23} />
+              {
+                registerWith === "phone" && <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>
+                {/* <BsFillTelephoneFill size={23} /> */}
                 <input
                   type="text"
                   id="login"
                   name="login"
-                  placeholder='Phone'
+                  placeholder=''
                   required
 
                   onChange={(e) => HandleInputChange(e)}
                 />
               </div>
-              <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>
+              }
+              {
+                registerWith === "email" && <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>
                 <AiOutlineMail size={23} />
                 <input
                   type="email"
@@ -138,6 +212,8 @@ export default function Login() {
                   onChange={(e) => HandleInputChange(e)}
                 />
               </div>
+              }
+              
               <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>
                 <PiAddressBookLight size={23} />
                 <input

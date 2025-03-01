@@ -8,12 +8,15 @@ import ErrorPage from '../error-page';
 import Register from '../page/register';
 
 import Login from '../page/login';
-import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, Shop, ShopDetail, ShopItemDetail, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5, UMP6, UMP7, UMP8, UMP9, UpgradeMemberPlan, Workout, logout, } from '../page/feed';
+import { AddWater, Addfood, BecomeATrainer, FeedHome, FeedRoot, loader as FeedRootloader, Shop, ShopDetail,ShopRatings, ShopItemDetail, TrainingCenter, UMP1, UMP2, UMP3, UMP4, UMP5, UMP6, UMP7, UMP8, UMP9, UpgradeMemberPlan, Workout, logout, RentHistory, MemberHistory,Search, SearchAll } from '../page/feed';
 import { ProfileRoot, MainProfile, ProfileFitness, ProfileShop, OtherProfile, OtherProfileFitness, OtherProfileShop } from '../page/profile';
 import { PostDetail } from '../page/post';
 import ForgotPassword from '../page/forgotPassword';
 import { PrivacyAndTerms } from '../page/privacyAndTerms';
 import { MessageList, OneToOneChat } from '../page/message';
+import Notifications from '../page/notifications';
+// import { Search } from '../page/feed/search';
+// import { ShopRatings } from '../page/feed/shopRatings';
 
 export const router = createBrowserRouter(createRoutesFromElements(
   <>
@@ -43,10 +46,7 @@ export const router = createBrowserRouter(createRoutesFromElements(
           path="message/:id"
           element={<OneToOneChat/>}
         />
-        <Route
-          path="chat-list"
-          element={<MessageList />}
-        />
+        
 
         {/* <Route
         path="bank-info"
@@ -115,6 +115,41 @@ export const router = createBrowserRouter(createRoutesFromElements(
         <Route
           path="shop/:partnerID/:shopID"
           element={<ShopDetail />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path="search"
+          element={<Search />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path="searchAll"
+          element={<SearchAll />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path="shopRatings/:partnerID/:shopID"
+          element={<ShopRatings />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path="rentHistory/:partnerID"
+          element={<RentHistory />}
+          // loader={FeedRootloader}
+          // action={rootAction}
+          errorElement={<ErrorPage />}
+        />
+        <Route
+          path="memberHistory/:partnerID"
+          element={<MemberHistory />}
           // loader={FeedRootloader}
           // action={rootAction}
           errorElement={<ErrorPage />}
@@ -260,6 +295,14 @@ export const router = createBrowserRouter(createRoutesFromElements(
         />
       </Route>
     </Route>
+    <Route
+          path="notifications"
+          element={<Notifications />}
+        />
+    <Route
+        path="chat-list"
+        element={<MessageList />}
+      />
   </>
 )
 );

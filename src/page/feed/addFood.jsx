@@ -8,6 +8,7 @@ import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import styled from 'styled-components';
 import { AiOutlineSearch, AiOutlineHome, AiOutlineQuestionCircle, AiOutlineShoppingCart } from "react-icons/ai"
+import { FaRegQuestionCircle } from "react-icons/fa";
 import { FaRegSave } from "react-icons/fa";
 import { StyledAddFood } from "../../theme"
 import { PageHeader, TextCom, ButtonCom, FoodBox } from "../../component"
@@ -16,6 +17,64 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "reac
 import { useDispatch, useSelector } from 'react-redux';
 import { getDailyMealInfo, getMealInformation, setCreatePersonalMeal } from '../../store';
 import { cutString, formatDate } from '../../utils';
+import PureModal from 'react-pure-modal';
+import { RxCross2 } from 'react-icons/rx';
+
+const CurvedLine = ({ max, value }) => {
+  const radius = 50;
+  const circumference = Math.PI * radius;
+  const fillPercentage = Math.min((value / max) * 100, 100);
+  const strokeDashoffset = circumference - (fillPercentage / 100) * circumference;
+
+  return (
+    <svg width="300" height="150" viewBox="0 0 120 60">
+      {/* Background half-circle */}
+      <path
+        d={`M 10,60 A 50,50 0 1,1 110,60`}
+        fill="none"
+        stroke="lightgray"
+        strokeWidth="3"
+      />
+      {/* Foreground half-circle fill */}
+      <path
+        d={`M 10,60 A 50,50 0 1,1 110,60`}
+        fill="none"
+        stroke="#d4af37"
+        strokeWidth="3"
+        strokeDasharray={circumference}
+        strokeDashoffset={strokeDashoffset}
+      />
+    </svg>
+  );
+};
+
+const HorizontalLineFill = ({ max, value }) => {
+  // Cap the fill percentage at 100%
+  const fillPercentage = Math.min((value / max) * 100, 100);
+
+  return (
+    <svg width="100%" height="20" viewBox="0 0 100 10">
+      {/* Background line */}
+      <line
+        x1="0"
+        y1="5"
+        x2="100"
+        y2="5"
+        stroke="lightgray"
+        strokeWidth="3"
+      />
+      {/* Foreground line fill */}
+      <line
+        x1="0"
+        y1="5"
+        x2={fillPercentage}
+        y2="5"
+        stroke="#d4af37"
+        strokeWidth="3"
+      />
+    </svg>
+  );
+};
 
 const columns = [
   { id: 'no', label: 'No' },
@@ -87,13 +146,18 @@ const Addfood = () => {
   const [finalCarb, setCarb] = useState(0);
   const [finalProtein, setProtein] = useState(0);
   const [finalFat, setFat] = useState(0);
+  const [caloriesAmountModal, setCaloriesAmountModal] = useState(false)
+  // const userData = useSelector((state) => state.auth.user_data);
 
   const CallApi = async () => {
+    const obj = {
+      filters: `[('date','=','${formatDate()}'),('partner_id','=',${userData.partner_id})]`
+    }
     const result = await dispatch(getMealInformation());
-    const resDailyEaten = await dispatch(getDailyMealInfo(formatDate()))
+    const resDailyEaten = await dispatch(getDailyMealInfo(obj))
 
     setDailyEaten(resDailyEaten.payload.data.results)
-    console.log(result, 'res');
+    console.log(resDailyEaten, 'meal res');
     setAllData(result.payload.data.results)
   }
 
@@ -203,6 +267,15 @@ const Addfood = () => {
     console.log(chooseData, 'chooseData');
     let meal_info_line = []
 
+    if(dailyEaten.length > 0){
+      dailyEaten.map((item) => {
+        meal_info_line.push({
+          meal_id: item.meal_id.id,
+          count: item.count
+        })
+      })
+    }
+
     chooseData.map((item) => {
       meal_info_line.push({
         meal_id: item.id,
@@ -223,10 +296,11 @@ const Addfood = () => {
           <div className="trackfood">
             <PageHeader header={'Track Food'} />
             <div className="d-flex justify-content-center align-items-center w-100 my-5 position-relative">
-              <img src={TrackFood} alt="" className="img-fluid" />
+              {/* <img src={TrackFood} alt="" className="img-fluid" /> */}
+              <CurvedLine max={5200} value={finalCalories} />
               <div className="d-flex justify-content-center align-items-center flex-column gap-2 main-calc-calories">
                 <TextCom color={'#D4AF37'} size={24}>{finalCalories}</TextCom>
-                <TextCom color={'#D4AF37'} size={18}>of 2500 calories</TextCom>
+                <TextCom color={'#D4AF37'} size={18}>of 5200 calories</TextCom>
               </div>
             </div>
             <div className="container-fluid">
@@ -234,23 +308,20 @@ const Addfood = () => {
               <div className="d-flex justify-content-between align-items-center">
                 <div className="d-flex justify-content-center align-items-center flex-column carbs">
                   <TextCom color={'#D4AF37'} size={20}>Carbs</TextCom>
-                  <div className="baseline">
+                  {/* <div className="baseline">
                     <div className="animation-line"></div>
-                  </div>
+                  </div> */}
+                  <HorizontalLineFill max={5200} value={finalCarb} />
                   <TextCom color={'#D4AF37'}>{finalCarb} g</TextCom>
                 </div>
                 <div className="d-flex justify-content-center align-items-center flex-column protein">
                   <TextCom color={'#D4AF37'} size={20}>Protein</TextCom>
-                  <div className="baseline">
-                    <div className="animation-line"></div>
-                  </div>
+                  <HorizontalLineFill max={5200} value={finalProtein} />
                   <TextCom color={'#D4AF37'}>{finalProtein}g</TextCom>
                 </div>
                 <div className="d-flex justify-content-center align-items-center flex-column fats">
                   <TextCom color={'#D4AF37'} size={20}>Fats</TextCom>
-                  <div className="baseline">
-                    <div className="animation-line"></div>
-                  </div>
+                  <HorizontalLineFill max={5200} value={finalFat} />
                   <TextCom color={'#D4AF37'}>{finalFat}g</TextCom>
                 </div>
               </div>
@@ -260,7 +331,10 @@ const Addfood = () => {
 
         <div className="col-md-4 pr-0">
           <div className="log-everything">
-            <TextCom color={'#D4AF37'} size={18} className={'mb-3'}>Log Everything you eat today</TextCom>
+            <div className='d-flex align-items-center justify-content-between mb-3'>
+              <TextCom color={'#D4AF37'} size={18} >Log Everything you eat today</TextCom>
+              <FaRegQuestionCircle color={'#D4AF37'} className='cursor-pointer' onClick={() => setCaloriesAmountModal(true)}/>
+            </div>
             <div className="the-list">
               <div className="search">
                 <input
@@ -328,7 +402,7 @@ const Addfood = () => {
                           {/* {quantityButton(row.quantity ?? 1, index)} */}
                         </StyledTableCell>
                         <StyledTableCell>
-                          Eated
+                          Ate
                           {/* <ButtonCom bgColor='transparent' className='bd-r deleteButton' onClick={() => deleteButton(index, row)}> Delete </ButtonCom> */}
                         </StyledTableCell>
                         {/* );
@@ -394,6 +468,29 @@ const Addfood = () => {
           </div>
         </div>
       </div>
+      <PureModal
+        replace={true}
+        isOpen={caloriesAmountModal}
+        scrollable={true}
+        onClose={() => {
+          setCaloriesAmountModal(false);
+          return true;
+        }}
+      >
+
+        <div className="modalForm">
+          <div className="d-flex justify-content-center align-items-center cross-sign" onClick={() => { setCaloriesAmountModal(false); return true }}>
+            <RxCross2 size={25} />
+          </div>
+          
+            <TextCom as='h4' size='40px' color={'#D4AF37'} className="text-center">Amount of calories</TextCom>
+            <br />
+            <TextCom as='h5' size='30px' color={'#D4AF37'} className="text-center">Weight Gain - 8000 calories</TextCom>
+            <TextCom as='h5' size='30px' color={'#D4AF37'} className="text-center">Weight Loss - 3000 calories</TextCom>
+            <TextCom as='h5' size='30px' color={'#D4AF37'} className="text-center">Body Beauty - 5000 calories</TextCom>
+          
+        </div>
+      </PureModal>
     </StyledAddFood>
   )
 }

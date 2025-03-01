@@ -1,7 +1,7 @@
 import { PageHeader, TextCom } from "../../component"
 import { StyledaddWater } from "../../theme/page/feed"
 import PlusButton from '../../../assets/plusbutton.svg'
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { useEffect, useState } from "react"
 import { addWaterChecks, checkDailyWater } from "../../store"
 import { formatDate } from "../../utils"
@@ -9,7 +9,8 @@ import { formatDate } from "../../utils"
 const AddWater = () => {
   const dispatch = useDispatch()
   const [data, setData] = useState()
-
+  const [loading, setLoading] = useState(false)
+  const userData = useSelector((state) => state.auth.user_data);
 
 
   const WaterFillFunc = async (value) => {
@@ -37,18 +38,20 @@ const AddWater = () => {
 
   const CallApi = async () => {
     const obj = {
-      filters: `[('date','=','${formatDate()}')]`
+      filters: `[('date','=','${formatDate()}'),('partner_id','=',${userData.partner_id})]`
     }
     const response = await dispatch(checkDailyWater(obj))
-    console.log('result', response)
+    console.log('water result', response)
     WaterFillFunc(response.payload.data.count)
     setData(response.payload.data)
   }
   const handleSubmit = async () => {
+    setLoading(true)
     const addWater = await dispatch(addWaterChecks({ daily_water: 12 }))
-    console.log(addWater);
+    console.log('add water',addWater);
     if (addWater.meta.requestStatus === "fulfilled") {
       CallApi()
+      setLoading(false)
     }
   }
   useEffect(() => {
@@ -75,7 +78,7 @@ const AddWater = () => {
           </div>
           <TextCom color='#D4AF37'>No Water Today?</TextCom>
           <TextCom color='#D4AF37'>Let's Drink</TextCom>
-          <div className={`cursor-pointer ${data?.count >= 12 && 'd-none'}`}>
+          <div className={`cursor-pointer ${data?.count >= 12 || loading ? 'd-none' : ''}`}>
             <img src={PlusButton} alt="" width="40px" height="40px" onClick={() => handleSubmit()} />
           </div>
         </div>

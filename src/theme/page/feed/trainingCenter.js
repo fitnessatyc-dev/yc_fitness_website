@@ -105,4 +105,26 @@ overflow-y:scroll;
     border-radius: 10px;
     width: 400px;
 }
+    .pure-modal-backdrop {
+    background-color: #808080ba;
+    overflow-y: scroll;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  .pure-modal {
+    max-width: 100%;
+    width: auto;
+  }
+  .cross-sign {
+    position: absolute;
+    top: 2%;
+    right: 2%;
+    background-color: #d4af37;
+    width: fit-content;
+    border-radius: 50%;
+    padding: 2px;
+    z-index: 30;
+    cursor: pointer;
+  }
 `

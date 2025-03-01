@@ -18,8 +18,37 @@ import Motorcycle from '../../../assets/motorcycle.svg'
 import paris from '../../../assets/paris.jpeg'
 import ycbanner from '../../../assets/ycbanner.jpeg'
 import { useLayoutEffect, useMemo, useState } from "react";
-import { useDispatch } from "react-redux";
-import { commentList, createRemoveReact, getMainPost, mainCommentCreate } from "../../store";
+import { useDispatch, useSelector } from "react-redux";
+import { commentList, createRemoveReact, getCheckFriendList, getMainPost, mainCommentCreate } from "../../store";
+import { Mention, MentionsInput } from 'react-mentions';
+
+const TextWithToggle = ({ text, maxLength = 100 }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  const renderText = () => {
+    if (isExpanded || text?.length <= maxLength) {
+      return text;
+    }
+    return text?.substring(0, maxLength) + '...';
+  };
+
+  return (
+    <div>
+      <TextCom size={18} color={'#D4AF37'}>{renderText()}</TextCom>
+      {text?.length > maxLength && (
+        <div className="d-flex align-items-center justify-content-end">
+        <button onClick={toggleExpand} style={{backgroundColor : "transparent", border : 'none', color : '#D4AF37'}}>
+          {isExpanded ? 'See Less' : 'See More'}
+        </button>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const PostDetail = () => {
   const dispatch = useDispatch();
@@ -27,8 +56,43 @@ const PostDetail = () => {
   const [postInfo, setPostInfo] = useState([])
   const [reacted, isReacted] = useState(false)
   const [commentText, sentCommentText] = useState('')
+  const [commentPlainText, sentCommentPlainText] = useState('')
   const [reactCount, setReactCount] = useState(0);
   const [listComment, setListComment] = useState([])
+  const [mentionedUser, setMentionedUsers] = useState('')
+  const [friendList,setFriendList] = useState([])
+  const userData = useSelector((state) => state.auth.user_data);
+
+  const users = [
+		{
+			id: '1',
+			display: 'Isaac Newton',
+		},
+		{
+			id: '2',
+			display: 'Sam Victor',
+		},
+		{
+			id: '3',
+			display: 'emmanuel@nobody.com',
+		},
+    {
+			id: '4',
+			display: 'emmanuel@nobody.com',
+		},
+    {
+			id: '5',
+			display: 'emmanuel@nobody.com',
+		},
+    {
+			id: '6',
+			display: 'emmanuel@nobody.com',
+		},
+    {
+			id: '7',
+			display: 'emmanuel@nobody.com',
+		},
+	];
 
   const ApiCall = useMemo(async () => {
     const obj = {
@@ -47,13 +111,27 @@ const PostDetail = () => {
     let resultObj = []
     const data = result.payload?.data?.results;
     setListComment(data)
-    console.log('commentList', resultObj)
+    console.log('commentList', result)
   }
   useLayoutEffect(() => {
     CallListComment()
   }, [])
+
+  const friendListFunc = async ()=>{
+    const res = await dispatch(getCheckFriendList(userData.id))
+    // console.log("mention", res.payload.isFullFilled)
+    if(res.payload.isFullFilled){
+      const friends = res.payload.data.results.map(item => ({
+        id: item.id.toString(),
+        display: item.name
+      }));
+      console.log("mention", friends)
+      setFriendList(friends)
+    }
+  }
   useLayoutEffect(() => {
     ApiCall
+    friendListFunc()
   }, [])
   const CreateRemoveReact = async () => {
     const obj = {
@@ -72,13 +150,19 @@ const PostDetail = () => {
     // setisReacted((prev) => !prev);
   }
   const sendComment = async () => {
+    // let mentioned_users = ""
+    // if(mentionedUser && mentionedUser.length > 0){
+    //   mentioned_users =  mentionedUser.map(mention => mention.display).join(',');
+    // }
     const obj = {
-      name: commentText,
-      mentioned_users: "",
+      name: commentPlainText,
+      mentioned_users: mentionedUser,
       social_post_id: Number(postID)
     }
+    console.log('mention', obj)
     const res = await dispatch(mainCommentCreate(obj))
     sentCommentText('')
+    sentCommentPlainText('')
     CallListComment()
   }
   console.log('postInfo', postInfo)
@@ -96,7 +180,8 @@ const PostDetail = () => {
                 </div>
                 <TextCom color={'#D4AF37'} size={16}>{postInfo.create_date}</TextCom>
                 <br />
-                <TextCom color={'#D4AF37'} size={16}>{postInfo.caption}</TextCom>
+                {/* <TextCom color={'#D4AF37'} size={16}>{postInfo.caption}</TextCom> */}
+                <TextWithToggle text={postInfo.caption ? postInfo.caption : ''} maxLength={100} />
               </div>
             </div>
             {/* <BsThreeDotsVertical fill='#D4AF37' size={25} /> */}
@@ -167,7 +252,21 @@ const PostDetail = () => {
         </div>
         <div className="add-comment">
           <div className="d-flex justify-content-between align-items-center gap-2">
-            <textarea placeholder="Add a comment..." className="text-area" value={commentText} onChange={(e) => sentCommentText(e.target.value)} />
+            <MentionsInput placeholder="Add a comment..." value = {commentText} className="text-area" onChange={(event, newValue, newPlainTextValue, mentions) => {
+              sentCommentText(event.target.value)
+              sentCommentPlainText(newPlainTextValue)
+              let mentioned_users = []
+              if(mentions && mentions.length > 0){
+                mentioned_users = mentions.map(mention => mention.id)
+                mentioned_users = [...new Set(mentioned_users)]
+              }
+              console.log("mention", mentions)
+              setMentionedUsers(mentioned_users)
+              }} >
+              <Mention data={friendList} markup='@[__display__](__id__)' appendSpaceOnAdd = 'true' displayTransform={(id, display) => {return `@${display}`}} onAdd={(id, display, startPos, endPos) => {
+                // console.log(id)
+              }}/>
+            </MentionsInput>
             <IoIosSend fill="#D4AF37" size={30} onClick={() => sendComment()} />
           </div>
 

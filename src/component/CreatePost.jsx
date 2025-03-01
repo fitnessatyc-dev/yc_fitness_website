@@ -16,7 +16,7 @@ import { GiCutDiamond } from 'react-icons/gi'
 import { useDispatch, useSelector } from "react-redux";
 import { sendCreatePost } from "../store/social/socialSlice";
 
-const CreatePost = ({ modal, from, data, setModal, setSendCreated }) => {
+const CreatePost = ({ modal, from, data, setModal, setSendCreated, apiCalling, setOffset, setPostList }) => {
   const dispatch = useDispatch()
   const userData = useSelector((state) => state.auth.user_data);
   const [uploadFile, setuploadFile] = useState([])
@@ -112,6 +112,9 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated }) => {
     console.log('response', res);
     setModal(false)
     setuploadFile([])
+    setOffset(0)
+    setPostList([])
+    apiCalling()
     setSendCreated((prev) => !prev);
   }
   return (
@@ -141,12 +144,12 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated }) => {
                 <select name="privacy" id="privacy"
                   onChange={(e) => setNewPostData({ ...newPostData, view_type: e.target.value })}
                 >
-                  <option value="public">
+                  <option value="public" style={{color : 'black'}}>
                     &#x1F310;
                     Public
                   </option>
-                  <option value="friend">&#129485;Friend Only</option>
-                  <option value="only">	&#128274;Only Me</option>
+                  <option value="friend" style={{color : 'black'}}>&#129485;Friend Only</option>
+                  <option value="only_me" style={{color : 'black'}}>	&#128274;Only Me</option>
                 </select>
               </div>
             </div>
@@ -157,14 +160,14 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated }) => {
               value={newPostData.post_category}
               onChange={(e) => setNewPostData({ ...newPostData, post_category: e.target.value })}
             >
-              <option value="home">Home</option>
-              <option value="media">Media</option>
-              <option value="traval">Traval</option>
-              <option value="food">Food</option>
-              <option value="religions">Religions</option>
-              <option value="tech">Tech</option>
-              <option value="art">Art</option>
-              <option value="news">News</option>
+              <option value="home" style={{color : "black",}}>Home</option>
+              <option value="music" style={{color : "black",}}>Media</option>
+              <option value="travel" style={{color : "black",}}>Travel</option>
+              <option value="food" style={{color : "black",}}>Food</option>
+              <option value="religion" style={{color : "black",}}>Religions</option>
+              <option value="tech" style={{color : "black",}}>Tech</option>
+              <option value="art" style={{color : "black",}}>Art</option>
+              <option value="news" style={{color : "black",}}>News</option>
 
             </Form.Select>
           </div>

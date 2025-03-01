@@ -19,6 +19,10 @@ import FirebaseToast from './component/firebaseToast';
 //   },
 // });
 // initializeApp(firebaseConfig);
+// Polyfill for `global` in the browser
+// if (typeof global === 'undefined') {
+//   var global = window;
+// }
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   

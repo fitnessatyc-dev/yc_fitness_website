@@ -39,6 +39,13 @@ export const sendWhoShared = createAsyncThunk('socialSlice/whoShared', async (da
 })
 export const getMainPost = createAsyncThunk('socialSlice/mainPost', async (data) => {
   return await sendAPI('mainPost', 'POST', data).then((res) => {
+    console.log("post search",res)
+    return res.result
+  })
+})
+export const getUsers = createAsyncThunk('socialSlice/getUsers', async (data) => {
+  return await sendAPI('getUsers', 'POST', data).then((res) => {
+    console.log("post search",res)
     return res.result
   })
 })
@@ -65,14 +72,43 @@ export const getCheckFriendList =  createAsyncThunk('socialSlice/checkFriendList
   })
 })
 
+
 export const getBlockList =  createAsyncThunk('socialSlice/blockList', async (data) => {
   return await sendAPI('blockList', 'POST', data).then((res) => {
     return res.result
   })
 })
 
+export const getSavedPostsList =  createAsyncThunk('socialSlice/savedPostsList', async (data) => {
+  return await sendAPI('savedPostsList', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+
 export const userBlockUnblock =  createAsyncThunk('socialSlice/createBlockUnblock', async (data) => {
   return await sendAPI('createBlockUnblock', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+export const savePost =  createAsyncThunk('socialSlice/savePost', async (data) => {
+  return await sendAPI('savePost', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+
+export const unSavePost =  createAsyncThunk('socialSlice/unSavePost', async (data) => {
+  return await sendAPI('unSavePost', 'POST', null,`/${data}/delete`).then((res) => {
+    return res.result
+  })
+})
+
+export const followerList =  createAsyncThunk('socialSlice/followerList', async (data) => {
+  return await sendAPI('followerList', 'POST',data).then((res) => {
+    return res.result
+  })
+})
+export const followingList =  createAsyncThunk('socialSlice/followingList', async (data) => {
+  return await sendAPI('followingList', 'POST',data).then((res) => {
     return res.result
   })
 })

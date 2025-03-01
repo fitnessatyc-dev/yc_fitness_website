@@ -209,6 +209,19 @@ transition: all 0.5s ease;
    width: 100%;
    height:100%;
 }
+
+.green{
+  width: 8px;
+  height: 8px;
+  background-color: green;
+  border-radius: 50%;
+}
+.red{
+  width: 8px;
+  height: 8px;
+  background-color: red;
+  border-radius: 50%;
+}
 @media(max-width:1121px) {
   .changeDirection {
     flex-direction: column;

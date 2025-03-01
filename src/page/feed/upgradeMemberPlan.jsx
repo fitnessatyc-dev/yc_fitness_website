@@ -1,15 +1,17 @@
 import { useEffect, useLayoutEffect, useState } from "react"
-import { useLocation } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
 import { MemberPlanCard, PageHeader } from "../../component"
 import { StyledUpgradeMemberPlan } from "../../theme"
-import { useDispatch } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import { memberPlanDuration, memberPlanType } from "../../store"
+import { MdOutlineManageHistory } from "react-icons/md";
 
 const UpgradeMemberPlan = () => {
   const dispatch = useDispatch()
   const [Result, setResult] = useState([])
   const [state, setState] = useState()
   const location = useLocation()
+  const userData = useSelector((state) => state.auth.user_data);
 
   useLayoutEffect(() => {
     const CallApi = async () => {
@@ -44,6 +46,21 @@ const UpgradeMemberPlan = () => {
   return (
     <StyledUpgradeMemberPlan className="container-fluid">
       <PageHeader text={'Choose Member Plan'} />
+      <div className="d-flex my-3 justify-content-end">
+        {
+          state === 'shop' &&
+          <Link to={`/app/rentHistory/${userData.partner_id}`} className="p-1 rounded" style={{whiteSpace : 'nowrap', color : 'black',backgroundColor : '#D4AF37'}}>
+            <MdOutlineManageHistory  size={25} style={{marginRight : '5px'}}/>
+            Rent History</Link>
+        }
+        {
+          !state && 
+          <Link to={`/app/memberHistory/${userData.partner_id}`} className="p-1 rounded" style={{whiteSpace : 'nowrap', color : 'black',backgroundColor : '#D4AF37'}}>
+            <MdOutlineManageHistory  size={25} style={{marginRight : '5px'}}/>
+            Member History</Link>
+        }
+        
+      </div>
       <div className="container-fluid mt-3">
         <div className="row">
           {Result &&

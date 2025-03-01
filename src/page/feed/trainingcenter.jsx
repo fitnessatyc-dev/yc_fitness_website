@@ -14,15 +14,15 @@ import { StyledTrainingCenter } from "../../theme"
 import { CheckMediaWidth, PageHeader, TextCom } from "../../component"
 
 import Muscle from '../../../assets/muscle.svg'
-import GymvideoImg from '../../../assets/gymvideo.svg'
-import ProfileImg from '../../../assets/profileimg.svg'
+
 import Training from '../../../assets/training.svg'
 import TrainerProfile from '../../../assets/trainerprofile.svg'
 import ChangeMemberPlan from '../../../assets/changememberplan.svg'
-import AddWater from '../../../assets/addwater.svg'
 import AddFood from '../../../assets/addfood.svg'
 import WaterCup from '../../../assets/cup.png'
 import Workout from '../../../assets/workout.svg'
+import { callAllChannel } from '../../store/chat/chatSlice';
+import { HiMiniUserGroup } from 'react-icons/hi2';
 
 const TrainingCenter = () => {
   const navigate = useNavigate()
@@ -33,6 +33,8 @@ const TrainingCenter = () => {
   const [modal, setModal] = useState(false)
   const [trainer,setTrainer]=useState([])
   const [trainerListModal,setTrainerListModal] = useState(false)
+  const [trainingChatModal,setTrainingChatModal] = useState(false)
+  const [trainingChatList, setTrainingChatList] = useState([])
     const CallApi =async ()=>{
         await dispatch(bankInfoAPI());
       
@@ -58,6 +60,20 @@ const TrainingCenter = () => {
     setModal(true)
   }
 
+  const onTrainingClick = async () => {
+    const obj = {
+            
+      trainer_chat : true
+    }
+    const res = await dispatch(callAllChannel(obj))
+    console.log("chat details",res)
+    if(res.payload && res.payload.channels.length > 0){
+        console.log("chat details 101", res.payload)
+        setTrainingChatList(res.payload.channels)
+        setTrainingChatModal(true)
+    }
+  }
+
 
   return (
     <StyledTrainingCenter className='container-fluid'>
@@ -71,7 +87,7 @@ const TrainingCenter = () => {
         <>
       <div className="container-fluid d-flex justify-content-between align-items-center mb-4">
         <div className="cursor-pointer d-flex justify-content-center align-items-center gap-2 pe-auto">
-          <div className='d-flex justify-content-center align-items-center gap-3' onClick={() => navigate('/app/upgrade-member-plan', { state: { from: 'upgrade' } })}>
+          <div className='d-flex justify-content-center align-items-center gap-3' onClick={() => navigate('/app/become-a-trainer', { state: { from: 'upgrade' } })}>
             <div className="muscle">
               <img src={Muscle} alt="" className='img-fluid' />
             </div>
@@ -119,7 +135,7 @@ const TrainingCenter = () => {
       <div className="container-fluid mb-5">
         <div className="d-flex justify-content-between align-items-center gap-5 w-100 mb-4">
           {
-            userData.client_type === 'gym_member' &&
+            userData.client_type === 'gym_member' && (userData?.member_plan_id?.res_video_group === null) && 
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate("/app/workout")}>
             <div className="workout-function">
               <img src={Workout} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
@@ -127,11 +143,20 @@ const TrainingCenter = () => {
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Workout</TextCom>
           </div>
           }
+          {
+            userData.client_type === 'gym_member' && (userData?.member_plan_id?.res_video_group === true) && 
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => onTrainingClick()}>
+            <div className="workout-function">
+              <img src={Training} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
+            </div>
+            <TextCom color={'#D4AF37'} align={'center'} size={16}>Training</TextCom>
+          </div>
+          }
           
 
           {
             userData.client_type === 'trainer' &&
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3">
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => onTrainingClick()}>
             <div className="workout-function">
               <img src={Training} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
@@ -154,10 +179,14 @@ const TrainingCenter = () => {
           </div>
         </div>
         <div className="d-flex justify-content-between align-items-start gap-3">
-          <div className="workout-video" style={{ width: 'fit-content' }}>
+          {
+            userData.client_type === 'trainer' &&
+          
+          <Link to="/app/become-a-trainer" className="workout-video text-black" style={{ width: 'fit-content' }}>
             <img src={TrainerProfile} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
             <TextCom size={18}>Trainer Profile</TextCom>
-          </div>
+          </Link>
+          }
           {
              userData.client_type !== 'trainer' &&
           <Link to={'/app/upgrade-member-plan'} className="workout-video" style={{ width: 'fit-content' }}>
@@ -240,6 +269,56 @@ const TrainingCenter = () => {
           </div>
         </div>
       </PureModal>
+
+      <PureModal
+        replace={true}
+        isOpen={trainingChatModal}
+        scrollable={true}
+        onClose={() => {
+          setTrainerListModal(false);
+          return true;
+        }}
+      >
+
+        <div className="modalForm tainer-list-modal">
+          <div className="d-flex justify-content-center align-items-center cross-sign" onClick={() => { setTrainingChatModal(false); return true }}>
+            <RxCross2 size={25} />
+          </div>
+          <TextCom as='h2' size='40px' className="p-2">Training Chat List</TextCom>
+          {
+            trainingChatList && trainingChatList.length > 0 ?
+            trainingChatList.map((chat,idx) => {
+              const chatMembers = chat.channel.channelMembers[0][1].filter((person, index) => {
+                if(person.persona.partner.user.id !== userData.id){
+                  return person
+                }
+              })
+              return <Link to={`/message/${chat.id}`} state={"trainer_chat"}  className="groupItem mx-3 mb-3 d-flex align-items-center gap-2 text-black" key={idx}>
+              <div className="group-circle">
+                {
+                  chat.channel?.channel_type === "channel" ? 
+                  <HiMiniUserGroup size={30} fill="black" />
+                  :
+                  
+                  <img src={chatMembers.length > 0 ? chatMembers[0].persona.partner.image_1920 : ""} style={{width : "50px", height: "50px", borderRadius : "50%"}}/>
+                }
+                
+              </div>
+              <div className="d-flex justify-content-start align-items-start flex-column gap-1">
+                <TextCom color={'balck'} size={'18'}>
+                {chat.channel?.channel_type === "channel" ? chat.name : chatMembers.length > 0 ? chatMembers.map((member) => {return member.persona.partner.name}) : ""
+              }
+                  </TextCom>
+                {/* <TextCom color={'#D4AF37'}>Hi all</TextCom> */}
+              </div>
+            </Link>
+            })
+            :
+            <TextCom as='h3' size='40px' color='black'>No Training Chat</TextCom>
+          }
+        </div>
+
+        </PureModal>
 
     </StyledTrainingCenter>
   )

@@ -41,9 +41,124 @@ export const StyledMainHome = styled.div`
   padding: 15px 25px;
   border-radius: 8px;
   margin-bottom: 10px;
+  overflow-x : auto;
+  /* width */
+  &::-webkit-scrollbar {
+    height: 7px;
+  }
+
+  /* Track */
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  /* Handle */
+  &::-webkit-scrollbar-thumb {
+    background: #D4AF37;
+  }
+}
+.addPost-searchAll{
+  background-color: black;
+  padding: 15px 25px;
+  border-radius: 8px;
+  
 }
 .custom-borderbottom{
   width: 70%;
   border-bottom: 1px solid #D4AF37;
+}
+
+.search{
+  display : flex;
+  align-items : center;
+  justify-content : center;
+  gap : 20px;
+  input{
+    height : 40px;
+    width : 230px;
+    border-radius : 5px;
+    background-color : transparent;
+    border : 2px solid #D4AF37;
+    color : #D4AF37;
+    padding : 0 5px;
+  }
+  button{
+    height : 40px;
+    border-radius : 5px;
+    background-color : transparent;
+    border : 2px solid #D4AF37;
+  }
+}
+.hover-func{
+  cursor: pointer;
+  position : relative;
+  .comment-func-block{
+  transition: all 0.3s ease-in-out;
+    overflow: hidden;
+    background-color: #D4AF37;
+    border-radius: 8px;
+    height: 0;
+    z-index : 100;
+    position : absolute;
+    left : 50%;
+    transform : translateX(-50%);
+    p{
+      white-space : nowrap;
+    }
+    .blocked{
+      &:active{
+        color: red;
+      }
+      &:visited{
+        color: red;
+      }
+    }
+  }
+  &:hover{
+    .comment-func-block{
+      padding: 10px;
+      height: fit-content;
+    }
+  }
+}
+.accounts-list-container{
+  display : flex;
+ 
+  
+  gap: 10px;
+  padding-bottom : 10px;
+  
+  .account{
+    // padding : 10px;
+    width : 130px;
+    flex-shrink : 0;
+    border-radius : 5px;
+    background-color : #D4AF37;
+    padding-bottom : 5px;
+    .profile{
+      width : 100%;
+      height : 100px;
+      border-top-left-radius : 5px;
+      border-top-right-radius : 5px;
+      border-bottom-right-radius : 0px;
+      border-bottom-left-radius : 0px;
+    }
+    .name{
+      color : black;
+      font-size : 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width : 60px;
+      overflow : hidden;
+    }
+  } 
+}
+
+.accounts-list-container-all{
+    display : grid;
+    grid-template-columns : 1fr 1fr 1fr 1fr 1fr;
 }
 `

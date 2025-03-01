@@ -28,11 +28,11 @@ export const StyledOneToOneChat = styled.div`
   .sent-msg {
     background: #D4AF37;
     padding: 6px;
-    border-radius: 50px;
+    border-radius:10px;
   }
   .receive-msg{
     border: 1px solid #D4AF37;
-    border-radius: 50px;
+    border-radius: 10px;
     padding: 6px;
     p{
         color: #D4AF37;
@@ -200,4 +200,129 @@ export const StyledOneToOneChat = styled.div`
   .three-dot{
     opacity: 0;
   }
+
+.image-preview-container{
+  position : fixed;
+  bottom : 60px;
+  left:20px;
+}
+
+.image-preview-container img, .image-preview-container video{
+  width : 100px;
+  height : 100px;
+  object-fit : cover;
+}
+
+.file-select{
+  position : relative;
+  cursor : pointer;
+}
+
+.file-select input{
+  // width : 1px;
+  // height : 1px;
+  display : none;
+  position : absolute;
+  left:0;
+}
+.typing-block{
+  position : absolute;
+  bottom : 80px;
+  left : 50%;
+  transform : translateX(-50%);
+  color : #d4af37;
+}
+
+.chat-medias{
+  display : grid;
+  grid-template-columns : 1fr 1fr 1fr;
+  max-height : 300px;
+  overflow : auto;
+}
+
+.chat-medias-item{
+  width : 100%;
+  height: 100px;
+  object-fit : cover;
+
+}
+.image {
+  max-width: 100px;
+  max-height : 100px;
+  width : 100%;
+  height : 100px;
+  object-fit : cover;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.full-screen {
+  transform: scale(1.5);
+}
+
+/* Overlay background */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Full screen image container */
+.full-screen-container {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  text-align: center;
+}
+
+/* Full screen image */
+.full-screen-image {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0px 8px;
+  border-radius: 50%;
+}
+
+.close-btn:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.blocked-users-modal{
+  position : fixed;
+  top : 40px;
+  left : 50%;
+  transform : translateX(-50%);
+  width : 400px;
+  border : 2px solid  #d4af37;
+  padding : 10px 20px 20px 20px;
+  border-radius : 10px;
+}
+
+.chat-request-prompt{
+  border : 2px solid  #d4af37;
+  padding : 20px;
+  position : fixed;
+  bottom : 0;
+  width : 100%;
+  left : 0;
+}
 `

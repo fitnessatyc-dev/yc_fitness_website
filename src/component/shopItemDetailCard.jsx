@@ -21,16 +21,47 @@ import { CheckMediaWidth } from './CheckMediaWidth';
 import { PostFuncModal } from './PostFuncModal';
 import { SharePreview } from './SharePreview';
 import ErkeShoes from '../../assets/erkeshoes.svg'
-import { useDispatch } from 'react-redux';
-import { commentList, createRemoveReact, deletePost, editPost, mainCommentCreate, reactedList } from '../store';
+import { useDispatch, useSelector } from 'react-redux';
+import { commentList, createRemoveReact, deletePost, editPost, getSingleShop, mainCommentCreate, reactedList } from '../store';
 import { CommentSection } from './Comment';
 import { ButtonCom } from './ButtonCom';
+import { Mention, MentionsInput } from 'react-mentions';
+
+const TextWithToggle = ({ text, maxLength = 100 }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  const renderText = () => {
+    if (isExpanded || text?.length <= maxLength) {
+      return text;
+    }
+    return text?.substring(0, maxLength) + '...';
+  };
+
+  return (
+    <div>
+      <TextCom size={18} color={'black'}>{renderText()}</TextCom>
+      {text?.length > maxLength && (
+        <div className="d-flex align-items-center justify-content-end">
+        <button onClick={toggleExpand} style={{backgroundColor : "transparent", border : 'none', color : 'black'}}>
+          {isExpanded ? 'See Less' : 'See More'}
+        </button>
+        </div>
+      )}
+    </div>
+  );
+};
 
 
-const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) => {
+const PostAction = ({ react_count, comment_count, share_count, shop_post_id, partnerID,reacted,CallShopDetails,data }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate()
-  const [isReacted, setisReacted] = useState(false);
+  const userData = useSelector((state) => state.auth.user_data);
+  const [isReacted, setisReacted] = useState(reacted);
+  // console.log("single shop", isReacted)
   const [reactedPeople, setReactedPeople] = useState([])
   const [showModal, setShowModal] = useState(false)
   const [images, setImages] = useState([]);
@@ -45,28 +76,17 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
     show: false
   })
   const [editPostData, seteditPostData] = useState({
-    caption: "",
-    price: "",
+    caption: data.caption ? data.caption : "",
+    price: data.price,
     view_type: "",
     currency: "ks",
   })
+ 
 
-  // const checkReacted = async () => {
-  //   const obj = {
-  //     filters: `[('shop_post_id','=',${shop_post_id})]`
-  //   }
-  //   const result = await dispatch(reactedList(obj))
-  //   let reactedObj = []
-  //   result.payload?.data?.results.map((item) => {
-  //     reactedObj.push({ name: item.partner_id.name, img: item.partner_id.img_1920 })
-  //   })
-  //   setReactedPeople(reactedObj)
-  //   // const addVal = useMemo(() => {
-  //   // }, [result.payload?.data?.result])
-  // }
-  // useEffect(()=>{
-  //   checkReacted()
-  // },[])
+
+  useEffect(() => {
+    setisReacted(reacted)
+  } , [reacted])
 
   const CreateRemoveReact = async () => {
     const obj = {
@@ -75,7 +95,12 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
       type: 'shop'
     }
     const res = await dispatch(createRemoveReact(obj))
-    setisReacted((prev) => !prev);
+    // setisReacted((prev) => !prev);
+    console.log("single" ,res.payload)
+    if(res.payload.isFullFilled){
+      CallShopDetails()
+    }
+
   }
   const deletePostFunc = async () => {
     const res = await dispatch(deletePost(shop_post_id)).then(async (res) => {
@@ -112,20 +137,22 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
       <div className="d-flex justify-content-between align-items-center w-100">
         <div className='d-flex justify-content-start align-items-center gap-2'>
           <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1">
-            <IoIosHeart fill={isReacted ? 'red' : 'transparent'} strokeWidth='30px' size={25} onClick={() => CreateRemoveReact()} />
-            <TextCom onClick={() => [setModalData({ from: 'reacted', data: reactedPeople, show: true })]}>{react_count + (isReacted ? 1 : 0)}</TextCom>
+            <IoIosHeart fill={isReacted === true ? 'red' : 'transparent'} strokeWidth='30px' size={25} onClick={() => CreateRemoveReact()} />
+            <TextCom onClick={() => [setModalData({ from: 'reacted', data: reactedPeople, show: true })]}>{react_count}</TextCom>
           </div>
 
-          <Link to={`/post/post-detail/${1}`} className="cursor-pointer d-flex justify-content-start align-items-center gap-1 c-unset">
+          <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1 c-unset">
             <FiMessageCircle size={25} />
             <TextCom>{comment_count}</TextCom>
-          </Link>
+          </div>
           {/* <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1">
             <RiShareForwardLine size={25} onClick={() => setShareData({ from: 'sharePost', data: SharedPeople, show: true })} />
             <TextCom onClick={() => setModalData({ from: 'shared', data: SharedPeople, show: true })}>{share_count}</TextCom>
           </div> */}
         </div>
-        <div className="cursor-pointer three-dot-hover">
+        {
+          Number(partnerID) === Number(userData.partner_id) &&
+          <div className="cursor-pointer three-dot-hover" style={{zIndex : 100}}>
           <BsThreeDotsVertical size={25} />
           <div className='setting cursor-pointer'>
             <div className="d-flex mx-3 justify-content-center align-items-center gap-2" onClick={() => setShowModal(true)}>
@@ -139,6 +166,8 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
             </div>
           </div>
         </div>
+        }
+        
         {/* </div> */}
 
       </div>
@@ -154,7 +183,7 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
       >
         <div className="modalForm">
           <div className="d-flex justify-content-between align-items-center headerOfmodal">
-            <TextCom className={'fw-bold'} size={22}>Fill require field to create Post</TextCom>
+            <TextCom className={'fw-bold'} size={22}>Fill required fields to edit post</TextCom>
             <div className="cursor-pointer">
               <RxCross2 size={20} onClick={() => setShowModal(false)} className="" />
             </div>
@@ -169,6 +198,8 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
                   type="text"
                   id="caption"
                   name="caption"
+                  value={editPostData.caption}
+                  style={{color : "black"}}
                   onChange={(e) => seteditPostData({ ...editPostData, caption: e.target.value })}
                 />
               </div>
@@ -180,6 +211,8 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
                   type="text"
                   id="price"
                   name="price"
+                  value={editPostData.price}
+                  style={{color : "black"}}
                   onChange={(e) => seteditPostData({ ...editPostData, price: e.target.value })}
                 />
               </div>
@@ -260,13 +293,35 @@ const PostAction = ({ react_count, comment_count, share_count, shop_post_id }) =
 }
 
 const ShopItemDetailCard = ({ data }) => {
-  console.log('data', data)
+  console.log('shop post data', data)
   const shopid = data.id
+  
   const dispatch = useDispatch();
   const [modal, setModal] = useState(false);
   const [imgData, setImgData] = useState()
   const [mainCommet, setmainComment] = useState()
   const [listComment, setListComment] = useState([])
+  const [shopPostDetails, setShopPostDetails] = useState({})
+  const userData = useSelector((state) => state.auth.user_data);
+
+  const [commentText, sentCommentText] = useState('')
+  const [commentPlainText, sentCommentPlainText] = useState('')
+
+  const [friendList,setFriendList] = useState([])
+
+  const friendListFunc = async ()=>{
+    const res = await dispatch(getCheckFriendList(userData.id))
+    // console.log("mention", res.payload.isFullFilled)
+    if(res.payload.isFullFilled){
+      const friends = res.payload.data.results.map(item => ({
+        id: item.id.toString(),
+        display: item.name
+      }));
+      console.log("mention", friends)
+      setFriendList(friends)
+    }
+  }
+
 
   const CallListComment = async () => {
     const obj = {
@@ -278,8 +333,23 @@ const ShopItemDetailCard = ({ data }) => {
     setListComment(data)
     console.log('commentList', resultObj)
   }
+
+  const CallShopDetails = async () => {
+    const obj = {
+      filters: `[('id','=',${shopid})]`
+    }
+    const result = await dispatch(getSingleShop(obj))
+    const data = result.payload?.data?.results ;
+    console.log('single shop', data)
+    if(result.payload?.data?.results && result.payload?.data?.results.length > 0){
+
+      setShopPostDetails(data[0])
+    }
+  }
   useEffect(() => {
     CallListComment()
+    CallShopDetails()
+    friendListFunc()
   }, [])
 
 
@@ -319,8 +389,9 @@ const ShopItemDetailCard = ({ data }) => {
     <StyledShopItemDetailCard>
       <div className="shop-item-detail-card mt-3">
         <div className={`d-flex flex-column`}>
-          <div className='bgColor text-head d-flex flex-column justify-content-between align-items-start mb-2'>
-            <TextCom size={24}>{data?.caption}</TextCom>
+          <div className='bgColor text-head d-flex flex-column justify-content-between align-items-start mb-2 pt-3'>
+            {/* <TextCom size={24}>{data?.caption}</TextCom> */}
+            <TextWithToggle text={data?.caption ? data.caption : ''} maxLength={100} />
             <TextCom>{data?.price} {data?.currency}</TextCom>
           </div>
           <div>
@@ -351,14 +422,29 @@ const ShopItemDetailCard = ({ data }) => {
                 </div> */}
               </Carousel>
             </div>
-            <PostAction react_count={data.react_count} comment_count={data.comment_count} share_count={data.share_count} shop_post_id={data.id} />
+            <PostAction react_count={shopPostDetails ? shopPostDetails.react_count : ''} comment_count={shopPostDetails ? shopPostDetails.comment_count : ''} share_count={shopPostDetails ? shopPostDetails.share_count : ''} shop_post_id={shopPostDetails ? shopPostDetails.id : ''} partnerID = {shopPostDetails.partner_id?.id} reacted={shopPostDetails ? shopPostDetails.is_react : ''} CallShopDetails={CallShopDetails} data = {data} />
             <div className="add-comment mt-3 mx-3 mb-3">
               <div className="d-flex justify-content-between align-items-center gap-2">
                 <textarea placeholder="Add a comment..." className="text-area" value={mainCommet} onChange={(e) => setmainComment(e.target.value)} />
+                {/* <MentionsInput placeholder="Add a comment..." value = {commentText} className="text-area" onChange={(event, newValue, newPlainTextValue, mentions) => {
+                  sentCommentText(event.target.value)
+                  sentCommentPlainText(newPlainTextValue)
+                  let mentioned_users = []
+                  if(mentions && mentions.length > 0){
+                    mentioned_users = mentions.map(mention => mention.display)
+                    mentioned_users = [...new Set(mentioned_users)]
+                  }
+                  console.log("mention", mentions)
+                  setMentionedUsers(mentioned_users)
+                  }} >
+                  <Mention data={friendList} markup='@[__display__](__id__)' appendSpaceOnAdd = 'true' displayTransform={(id, display) => {return `@${display}`}} onAdd={(id, display, startPos, endPos) => {
+                    // console.log(id)
+                  }}/>
+                </MentionsInput> */}
                 <IoIosSend fill="#D4AF37" size={30} onClick={() => sendMainComment()} className='cursor-pointer' />
               </div>
 
-              <CommentSection listComment={listComment} callList={CallListComment} />
+              <CommentSection listComment={listComment} callList={CallListComment} type='shop' />
             </div>
           </div>
         </div>

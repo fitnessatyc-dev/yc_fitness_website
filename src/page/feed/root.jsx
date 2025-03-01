@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react"
-import { NavLink, Outlet, redirect, useLocation } from "react-router-dom"
+import { Link, NavLink, Outlet, redirect, useLocation } from "react-router-dom"
 import { FaRegBell } from "react-icons/fa"
 import { AiOutlineSearch, AiOutlineHome, AiOutlineQuestionCircle, AiOutlineShoppingCart } from "react-icons/ai"
 import { GiCutDiamond, GiWeightLiftingUp } from 'react-icons/gi'
@@ -15,6 +15,8 @@ import ProfileImg from '../../../assets/profileimg.svg'
 import Paint from '../../../assets/paint.svg'
 import bmiImage from '../../../assets/bmiImage.svg'
 import { useSelector } from "react-redux"
+import { onMessageListener } from "../../firebase"
+import Swal from "sweetalert2"
 
 
 
@@ -28,7 +30,10 @@ export async function loader() {
 }
 const HideRightSideDynamicURL = [
   '/post/post-detail',
-  '/app/shop'
+  '/app/shop',
+  '/app/shopRatings',
+  '/app/rentHistory',
+  '/app/memberHistory',
 ]
 const HideRightSideURl = [
   '/post/post-detail/',
@@ -46,7 +51,10 @@ const HideRightSideURl = [
   '/app/add-food',
   '/app',
   '/app/shop/',
-  '/app/shop'
+  '/app/shopRatings',
+  '/app/shop',
+  '/app/search',
+  '/app/searchAll',
 ]
 const FeedRoot = () => {
   const userData = useSelector((state) => state.auth.user_data)
@@ -54,6 +62,29 @@ const FeedRoot = () => {
   const [dimensions, setDimensions] = useState(0);
   const [hideRightSide, setHideRightSide] = useState(false)
   const location = useLocation();
+  useEffect(() => {
+    console.log("feed root")
+    onMessageListener((payload) => {
+      // toast("You received a notification!");
+      console.log(payload);
+      const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.onmouseenter = Swal.stopTimer;
+          toast.onmouseleave = Swal.resumeTimer;
+        }
+      });
+      Toast.fire({
+        icon: "",
+        title: payload.notification.title,
+        text : payload.notification.body,
+      });
+    });
+  } ,[location])
   useLayoutEffect(() => {
     if (HideRightSideURl.includes(location.pathname) || HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -1).join('/')) || HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -3).join('/')) || HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -2).join('/')) || HideRightSideDynamicURL.includes(location.pathname.split('/').slice(0, -4).join('/'))) {
       setHideRightSide(true)
@@ -88,6 +119,10 @@ const FeedRoot = () => {
           <GiCutDiamond fill="#ffd500 " />
         </>
       )
+    }else{
+      return (
+        <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+      )
     }
   }
   return (
@@ -96,7 +131,7 @@ const FeedRoot = () => {
         <div className="row w-100">
           <div className="col-md-4"></div>
           <div className="col-md-4">
-            <div className="search">
+            <div className="search" id="post-search">
               <input
                 type="text"
                 name="search"
@@ -108,7 +143,8 @@ const FeedRoot = () => {
           </div>
           <div className="col-md-4">
             <div className="w-100 d-flex justify-content-end align-items-center gap-3">
-              <FaRegBell fill="#D4AF37" size={30} />
+              {/* <Link to="/app/search"><AiOutlineSearch fill="#D4AF37" size={30} /></Link> */}
+              <Link to="/notifications"><FaRegBell fill="#D4AF37" size={30} /></Link>
               <img src={MyanmarFlag} alt="" className="img-fluid" style={{ maxWidth: '10%' }} />
               <TextCom color='white'>Logo</TextCom>
             </div>

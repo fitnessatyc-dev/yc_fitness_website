@@ -10,10 +10,11 @@ import { StyledBecomeTrainer } from "../../theme/page"
 import { TextCom, ButtonCom, PageHeader } from "../../component"
 import { useDispatch, useSelector } from "react-redux";
 import Swal from "sweetalert2";
-import { trainerRequestUpdate } from "../../store";
+import { fetchTrainerProfile, trainerRequestUpdate } from "../../store";
 
 const BecomeATrainer = () => {
   const { data } = useSelector((state) => state.auth.userLogin_data)
+  const userData = useSelector((state) => state.auth.user_data); 
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const [popup, setpopup] = useState(false)
@@ -37,9 +38,10 @@ const BecomeATrainer = () => {
     arms: null,
     waist: null,
     thigh: null,
-    trainer_photo_line: null,
+    trainer_photo_line: [],
     certificate: 0
   })
+  const [isUpdate, setIsUpdate] = useState(false)
   const maxNumber = 10;
 
   const ControlValue = (name, value) => {
@@ -52,7 +54,8 @@ const BecomeATrainer = () => {
     setImages(imageList);
     let trainer_photo_line = []
     imageList.map((item, idx) => {
-      trainer_photo_line.push({ photo: item.split(',')[1] })
+      console.log(item)
+      trainer_photo_line.push({ photo: item.data_url.split(',')[1] })
     })
     ControlValue("trainer_photo_line", trainer_photo_line);
   };
@@ -100,39 +103,78 @@ const BecomeATrainer = () => {
   }, [pdf])
   const ChangeRoute = async () => {
     setapiCalling(true)
-    formData.trainer_photo_line = undefined
+    // formData.trainer_photo_line = undefined
     const NotHaveNull = Object.values(formData).every(x => x !== null)
+    
+    console.log(formData)
     if (NotHaveNull) {
-      const obj = {
-        trainer_name: data?.user?.name,
-        phone: data?.user?.login,
-        gmail: "dummy@gmail.com",
-        year_of_experience: formData.year_of_experience,
-        certificate: formData.certificate,
-        join_purpose: formData.join_purpose,
-        age: formData.age,
-        // gender: formData.gender,
-        height_ft: formData.height_ft,
-        height_inch: formData.height_inch,
-        weight: formData.weight,
-        chest: formData.chest,
-        neck: formData.neck,
-        hip: formData.hip,
-        calf: formData.calf,
-        shoulders: formData.shoulders,
-        wrist: formData.wrist,
-        arms: formData.arms,
-        waist: formData.waist,
-        thigh: formData.thigh,
-        state: 'approve',
-        trainer_photo_line: formData.trainer_photo_line
-      }
-      const result = await Promise.all([
-        dispatch(trainerRequestUpdate(obj))
-      ])
-      if (result[0].payload.isFullFilled) {
-        navigate('/app/ump-9', { state: { from: 'becomeTrainer' } })
-      } else {
+      if(formData.trainer_photo_line.length > 0){
+        const obj = {
+          trainer_name: data?.user?.name,
+          phone: data?.user?.login,
+          gmail: "dummy@gmail.com",
+          year_of_experience: formData.year_of_experience,
+          certificate: formData.certificate,
+          join_purpose: formData.join_purpose,
+          age: formData.age,
+          // gender: formData.gender,
+          height_ft: formData.height_ft,
+          height_inch: formData.height_inch,
+          weight: formData.weight,
+          chest: formData.chest,
+          neck: formData.neck,
+          hip: formData.hip,
+          calf: formData.calf,
+          shoulders: formData.shoulders,
+          wrist: formData.wrist,
+          arms: formData.arms,
+          waist: formData.waist,
+          thigh: formData.thigh,
+          state: 'approve',
+          trainer_photo_line: formData.trainer_photo_line
+        }
+        const result = await Promise.all([
+          dispatch(trainerRequestUpdate(obj))
+        ])
+        if (result[0].payload.isFullFilled) {
+          if(isUpdate){
+            const Toast = Swal.mixin({
+              toast: true,
+              position: "top-end",
+              showConfirmButton: false,
+              timer: 3000,
+              timerProgressBar: true,
+              didOpen: (toast) => {
+                toast.onmouseenter = Swal.stopTimer;
+                toast.onmouseleave = Swal.resumeTimer;
+              }
+            });
+            Toast.fire({
+              icon: "success",
+              title: "Trainer profile updated successfully"
+            });
+          }else{
+  
+            navigate('/app/ump-9', { state: { from: 'becomeTrainer' } })
+          }
+        } else {
+          const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.onmouseenter = Swal.stopTimer;
+              toast.onmouseleave = Swal.resumeTimer;
+            }
+          });
+          Toast.fire({
+            icon: "error",
+            title: "Something went wrong!"
+          });
+        }
+      }else{
         const Toast = Swal.mixin({
           toast: true,
           position: "top-end",
@@ -146,9 +188,10 @@ const BecomeATrainer = () => {
         });
         Toast.fire({
           icon: "error",
-          title: "Something went wrong!"
+          title: "Please upload some photoes of you!!"
         });
       }
+      
     } else {
       const Toast = Swal.mixin({
         toast: true,
@@ -169,6 +212,34 @@ const BecomeATrainer = () => {
     }
     setapiCalling(false)
   }
+
+  const fetchTrainerDetails = async () => {
+    const obj = {
+      filters: `[('user_id','=',${userData.id})]`
+    }
+    const response = await dispatch(fetchTrainerProfile(obj))
+    console.log('tainer result', response)
+    if(response.payload && response.payload.length > 0){
+      const payloadData = response.payload[0]; // Assuming the first element in payload
+      setFormData((prevFormData) => {
+        const updatedFormData = { ...prevFormData, ...payloadData };
+      
+        // Handle the 'gender' key specifically
+        if (payloadData.gender === null) {
+          updatedFormData.gender = userData.gender; // Set a default value or take specific action
+        }
+
+        updatedFormData.trainer_photo_line = []
+      
+        return updatedFormData;
+      });
+      setIsUpdate(true)
+    }
+  }
+
+  useEffect(() => {
+    fetchTrainerDetails()
+  },[])
   return (
     <StyledBecomeTrainer className={`container-fluid ${apiCalling && 'opacity-7 pointer-none'}`}>
       <PageHeader />
@@ -202,6 +273,7 @@ const BecomeATrainer = () => {
                         type="number"
                         id="yoe"
                         name="yoe"
+                        value={formData.year_of_experience}
                         onChange={(e) => ControlValue("year_of_experience", e.target.value)}
                       />
                     </div>
@@ -290,6 +362,7 @@ const BecomeATrainer = () => {
                         type="text"
                         id="yoe"
                         name="yoe"
+                        value={formData.join_purpose}
                         onChange={(e) => ControlValue("join_purpose", e.target.value)}
 
                       />
@@ -306,6 +379,7 @@ const BecomeATrainer = () => {
                           type="text"
                           id="yoe"
                           name="yoe"
+                          value={formData.age}
                           onChange={(e) => ControlValue("age", e.target.value)}
                         />
                       </div>
@@ -318,6 +392,7 @@ const BecomeATrainer = () => {
                           type="text"
                           id="yoe"
                           name="yoe"
+                          value={formData.height_ft}
                           onChange={(e) => ControlValue("height_ft", e.target.value)}
 
                         />
@@ -326,6 +401,7 @@ const BecomeATrainer = () => {
                           type="text"
                           id="yoe"
                           name="yoe"
+                          value={formData.height_inch}
                           onChange={(e) => ControlValue("height_inch", e.target.value)}
 
                         />
@@ -344,6 +420,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.weight}
                                 onChange={(e) => ControlValue("weight", e.target.value)}
 
                               />
@@ -360,6 +437,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.neck}
                                 onChange={(e) => ControlValue("neck", e.target.value)}
 
                               />
@@ -377,6 +455,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.calf}
                                 onChange={(e) => ControlValue("calf", e.target.value)}
 
                               />
@@ -394,6 +473,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.wrist}
                                 onChange={(e) => ControlValue("wrist", e.target.value)}
 
                               />
@@ -410,6 +490,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.waist}
                                 onChange={(e) => ControlValue("waist", e.target.value)}
 
                               />
@@ -430,6 +511,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.chest}
                                 onChange={(e) => ControlValue("chest", e.target.value)}
 
                               />
@@ -447,6 +529,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.hip}
                                 onChange={(e) => ControlValue("hip", e.target.value)}
                               />
                             </div>
@@ -463,6 +546,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.shoulders}
                                 onChange={(e) => ControlValue("shoulders", e.target.value)}
 
                               />
@@ -480,6 +564,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.arms}
                                 onChange={(e) => ControlValue("arms", e.target.value)}
 
                               />
@@ -497,6 +582,7 @@ const BecomeATrainer = () => {
                                 type="text"
                                 id="yoe"
                                 name="yoe"
+                                value={formData.thigh}
                                 onChange={(e) => ControlValue("thigh", e.target.value)}
 
                               />

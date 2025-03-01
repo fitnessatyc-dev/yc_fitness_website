@@ -100,6 +100,8 @@ export const StyledPost = styled.div`
     background-color: #D4AF37;
     border-radius: 8px;
     height: 0;
+    z-index : 100;
+    position : relative;
     .blocked{
       &:active{
         color: red;

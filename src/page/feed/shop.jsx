@@ -15,7 +15,7 @@ import { FaArrowUp } from "react-icons/fa";
 import { HiPencil } from "react-icons/hi";
 import { PiPaintBrushDuotone } from "react-icons/pi";
 import { ImNewspaper } from "react-icons/im";
-import { TbHomePlus } from "react-icons/tb";
+import { TbHomePlus, TbHome } from "react-icons/tb";
 import { AiOutlineSearch } from "react-icons/ai"
 import { ImStarEmpty } from "react-icons/im";
 import { ImStarFull } from "react-icons/im";
@@ -49,12 +49,23 @@ const Shop = () => {
     updateSize();
     return () => window.removeEventListener("resize", updateSize);
   }, [])
-  const CallFunc = async () => {
-    const obj = {
-      offset: 0,
-      limit: 10,
-      order: "create_date desc"
+  const CallFunc = async (search) => {
+    var obj 
+    if(search && search  !== ""){
+      obj = {
+        filters: `['|','|',('partner_id.client_code','=','${search}'),('partner_id.name','=','${search}'),('name','ilike','${search}')]`,
+        offset: 0,
+        limit: 0,
+        order: "create_date desc"
+      }
+    }else{
+      obj = {
+        offset: 0,
+        limit: 0,
+        order: "create_date desc"
+      }
     }
+    
     const resShop = await dispatch(getAllShopList(obj));
     if (resShop.payload.isFullFilled) {
       console.log('resShop.payload.', resShop.payload)
@@ -79,6 +90,13 @@ const Shop = () => {
 
     console.log('shopList', shopList)
     CallFunc()
+    // document.querySelector("#post-search button").addEventListener("click" , function (){
+    //   const searchInput = document.querySelector("#post-search input").value
+    //   // console.log(searchInput)
+    //   setShopList([])
+    //   CallFunc(searchInput)
+      
+    // })
   }, [])
   const onChange = (imageList, addUpdateIndex) => {
     // data for submit
@@ -112,11 +130,13 @@ const Shop = () => {
       name: shopName,
       image: images[0]?.data_url?.split(',')[1]
     }
-
+    console.log("body" , isCreate)
     const res = isCreate ? await dispatch(createShop(obj)).then(async () => {
+      setShopList([])
       await CallFunc()
       setShowModal(false)
     }) : await dispatch(updateShop({ shopID: editID, ...obj })).then(async () => {
+      setShopList([])
       await CallFunc()
       setShowModal(false)
     });
@@ -139,34 +159,51 @@ const Shop = () => {
               <div className="d-flex justify-content-between align-items-center">
                 <TextCom color={'#D4AF37'} size={24}>Shop</TextCom>
                 <TextCom color={'#D4AF37'}></TextCom>
-                <div className="d-flex justify-content-center align-items-center">
+                {/* <div className="d-flex justify-content-center align-items-center">
                   <textarea placeholder="Search in Shop" className="text-area"></textarea>
                   <AiOutlineSearch fill="#D4AF37" size={30} />
-                </div>
+                </div> */}
               </div>
 
               <div className="mt-4 d-flex justify-content-end align-items-center">
                 {/* <TextCom color={'#D4AF37'}>Your remaining post count : 2</TextCom> */}
                 <div className="d-flex align-items-center gap-3">
-                  <div className="bg-color cursor-pointer" onClick={() => navigate('/app/upgrade-member-plan', { state: { from: 'shop' } })}>
+                  {/* <div className="bg-color cursor-pointer" onClick={() => navigate('/app/upgrade-member-plan', { state: { from: 'shop' } })}>
                     <FaArrowUp size={24} />
+                  </div> */}
+                  <div className="d-flex justify-content-center align-items-center gap-2 bg-color cursor-pointer" onClick={() => {
+                    hadShop ? navigate('/app/upgrade-member-plan', { state: { from: 'shop' } }) : CreateUpdateShop(true)}}>
+                      <TbHomePlus size={24} />
+                      <TextCom >Rent</TextCom>
                   </div>
                   {
                     !hadShop ?
-                      <div className="d-flex justify-content-center align-items-center gap-2 bg-color cursor-pointer" onClick={() => CreateUpdateShop(true)}>
-                        <TbHomePlus size={24} />
-                        <TextCom >Rent</TextCom>
-                      </div>
+                      // <div className="d-flex justify-content-center align-items-center gap-2 bg-color cursor-pointer" onClick={() => CreateUpdateShop(true)}>
+                      //   <TbHomePlus size={24} />
+                      //   <TextCom >Rent</TextCom>
+                      // </div>
+                      <></>
                       :
-                      <div className="d-flex justify-content-center align-items-center gap-2 bg-color cursor-pointer" onClick={() => CreateUpdateShop(false)}>
-                        <HiPencil size={24} />
-                        <TextCom >Edit</TextCom>
-                      </div>
+                      // {
+                        shopList && shopList.length > 0 ? shopList?.map((item, key) => {
+                          if(item.partner_id.id === userData.partner_id){
+                            return (
+                              <div onClick={() => goTo(item.partner_id.id, item.id, item.name)} className="d-flex justify-content-center align-items-center gap-2 bg-color cursor-pointer">
+                                <TbHome size={24} />
+                                <TextCom >My Shop</TextCom>
+                              </div>
+                            )
+                          }
+                          
+                          })
+                          :
+                          <></>
+                      // }
                   }
                 </div>
               </div>
               {
-                shopList?.map((item, key) => {
+                shopList && shopList.length > 0 ? shopList?.map((item, key) => {
 
                   return (
                     <div key={key} className="position-relative ">
@@ -174,7 +211,7 @@ const Shop = () => {
                         item.partner_id.id === userData.partner_id &&
                         <div className="position-absolute top-1 z-index-2 w-100 d-flex justify-content-end align-items-end gap-3" >
                           <HiPencil size={24} onClick={() => CreateUpdateShop(false)} className="cursor-pointer" />
-                          <IoTrashBin size={24} onClick={() => DeleteShop()} className="cursor-pointer" />
+                          
                         </div>
                       }
                       <div onClick={() => goTo(item.partner_id.id, item.id, item.name)} className="cursor-pointer">
@@ -198,6 +235,8 @@ const Shop = () => {
                     </div>
                   )
                 })
+                :
+                <TextCom color={'#D4AF37'} size={24}>No Posts Found!!</TextCom>
               }
             </div>
           </div>

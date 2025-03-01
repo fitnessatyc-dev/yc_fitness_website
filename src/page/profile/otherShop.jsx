@@ -12,6 +12,34 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getAllShopList, getAllShopPostList, getMainPost } from '../../store';
 import { useNavigate, useParams } from 'react-router-dom';
 
+const TextWithToggle = ({ text, maxLength = 100 }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  const renderText = () => {
+    if (isExpanded || text?.length <= maxLength) {
+      return text;
+    }
+    return text?.substring(0, maxLength) + '...';
+  };
+
+  return (
+    <div>
+      <TextCom size={18} color={'black'}>{renderText()}</TextCom>
+      {text?.length > maxLength && (
+        <div className="d-flex align-items-center justify-content-end">
+        {/* <button onClick={toggleExpand} style={{backgroundColor : "transparent", border : 'none', color : 'black'}}>
+          {isExpanded ? 'See Less' : 'See More'}
+        </button> */}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const OtherProfileShop = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
@@ -90,7 +118,8 @@ const OtherProfileShop = () => {
                           </div>
                         </div>
                         <div className="w-100 h-100 d-flex flex-column justify-content-between align-items-start">
-                          <TextCom size={24}>{item?.caption}</TextCom>
+                          {/* <TextCom size={24}>{item?.caption}</TextCom> */}
+                          <TextWithToggle text={item?.caption ? item.caption : ''} maxLength={20} />
                           <TextCom>{item.price} {item.currency}</TextCom>
                           <TextCom align={'end'} className='w-100 cursor-pointer' onClick={() => navigate(`/app/shop/${userData.partnerID}/${item.id}/shop-item-detail/${item.id}`, { state: { ownerName: userData.name } })}>View all</TextCom>
                         </div>

@@ -10,6 +10,9 @@ import { StyledLogin } from '../theme';
 import { GetUser, forgotPassword, otpValidate, userLogin } from '../store';
 import { TextCom, ButtonCom } from '../component';
 
+import 'intl-tel-input/build/css/intlTelInput.css'
+import intlTelInput from 'intl-tel-input';
+
 export default function ForgotPassword() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -66,6 +69,32 @@ export default function ForgotPassword() {
 
     }, 2500)
   }
+
+  let iti
+  useEffect(() => {
+    const input = document.querySelector("#forgotPassword");
+
+    if(input){
+    iti = intlTelInput(input, {
+      utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@24.7.0/build/js/utils.js",
+      initialCountry: 'mm',
+      separateDialCode: true
+    });
+
+    input.addEventListener('change', () => {
+      console.log(iti.getNumber())
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        forgotPassword: iti.getNumber()
+      }));
+    });
+
+    // Cleanup function to destroy intlTelInput instance when component unmounts
+    return () => {
+      if (iti) iti.destroy();
+    };
+  }
+  },[checkForgotOrResetPass])
   return (
     <StyledLogin>
       <div className='position-relative'>
