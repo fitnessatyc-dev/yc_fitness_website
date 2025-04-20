@@ -127,4 +127,33 @@ overflow-y:scroll;
     z-index: 30;
     cursor: pointer;
   }
+.count-bubble{
+  position : absolute;
+  top : -20px;
+  right : 0;
+  width : 25px;
+  height : 25px;
+  border-radius : 50%;
+  display : grid;
+  place-items : center;
+  color : white;
+}
+
+.member-card{
+  background-color: #d4af37;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.member-card h2{
+  text-align: center;
+  font-size: 20px;
+}
+.member-card h1{
+  text-align: center;
+  font-size: 40px;
+  font-weight: 600;
+  margin: 20px 0;
+}
 `

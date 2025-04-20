@@ -50,7 +50,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
     image_1920: null
   })
   const [followStatus, setFollowStatus] = useState(false)
-  const webSocket = WebSocketManager();
+  // const webSocket = WebSocketManager();
   const CallApi = async()=>{
    
     const res = await dispatch(checkFriendStatus(otherUserID))

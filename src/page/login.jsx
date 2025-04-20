@@ -21,7 +21,7 @@ export default function Login() {
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
-  const webSocketManager = WebSocketManager()
+  // const webSocketManager = WebSocketManager()
   const [formData, setFormData] = useState({
     phone: "",
     password: "",
@@ -118,7 +118,7 @@ export default function Login() {
     console.log('object');
     setapiCall(true)
 
-    // console.log(formData)
+    console.log(formData)
     const obj = formData
     // if(registerWith === "phone"){
     //   delete obj.email

@@ -8,11 +8,13 @@ import { AiOutlineUser, AiOutlineMail } from 'react-icons/ai'
 import { PiAddressBookLight } from 'react-icons/pi'
 import YCBanner from '../../assets/ycbanner.jpeg'
 import { StyledRegister } from '../theme';
-import { userLogin, userOtp, userRegister } from '../store';
+import { GetUser, userLogin, userOtp, userRegister } from '../store';
 import { TextCom, ButtonCom } from '../component';
 import SignUp from '../../assets/signup.svg'
 import 'intl-tel-input/build/css/intlTelInput.css'
 import intlTelInput from 'intl-tel-input';
+import { getTokenFun } from '../firebase';
+import Swal from 'sweetalert2';
 
 export default function Login() {
   const dispatch = useDispatch();
@@ -33,6 +35,8 @@ export default function Login() {
     status: null, showHide: false, message: null
   })
   const [registerWith, setRegisterWith] = useState('phone')
+  const [firebaseToken, setFirebaseToken] = useState("")
+  const [isTokenFound, setTokenFound] = useState(false);
   let iti
   useEffect(() => {
     const input = document.querySelector("#login");
@@ -94,6 +98,7 @@ export default function Login() {
       obj.login = ''
     }
     console.log(obj)
+    // HandleLogin()
     const result = validatePassword(obj.password, obj.confirm_password);
     if (result.isValid) {
       downtime === '' ? setDownTime(3) : setDownTime((prev) => prev + 10)
@@ -110,13 +115,91 @@ export default function Login() {
         }, 5000)
       }
     } else {
-      setResult({ status: false, showHide: true, message: result.message })
-      setTimeout(() => {
-        setResult({ status: null, showHide: false, message: null })
-      }, 5000)
+      // setResult({ status: false, showHide: true, message: result.message })
+      // setTimeout(() => {
+      //   setResult({ status: null, showHide: false, message: null })
+      // }, 5000)
+      const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.onmouseenter = Swal.stopTimer;
+          toast.onmouseleave = Swal.resumeTimer;
+        }
+      });
+      Toast.fire({
+        icon: "error",
+        title: result.message
+      });
     }
     
   }
+
+  const requestNoti = () => {
+      Notification.requestPermission().then((permission) => {
+      if (permission === 'granted') {
+          console.log('Notification permission granted.');
+          // TODO(developer): Retrieve a registration token for use with FCM.
+          // In many cases once an app has been granted notification permission,
+          // it should update its UI reflecting this.
+          getTokenFun(setTokenFound);
+      } else {
+          console.log('Unable to get permission to notify.');
+      }
+      });
+    }
+
+  useEffect(() => {
+    requestNoti()
+      const fireBaseToken = sessionStorage.getItem("yc-firebase-token")
+      // console.log("firebase",fireBaseToken)
+      if(fireBaseToken){
+        // console.log("firebase",fireBaseToken)
+        setFirebaseToken( fireBaseToken )
+      }
+      console.log('hello world')
+    }, [])
+
+  const HandleLogin = async () => {
+      // console.log('object');
+      // setapiCall(true)
+  
+      // console.log(formData)
+      // const obj = formData
+      // if(registerWith === "phone"){
+      //   delete obj.email
+      // }else{
+      //   delete obj.phone
+      // }
+      // console.log(obj)
+      let obj = {
+        phone: "",
+        password: formData.password,
+        firebase_token: firebaseToken
+      }
+      if(registerWith === "phone"){
+        obj.phone = formData.login
+      }else{
+        obj.phone = formData.email
+      }
+      
+      const res = await dispatch(userLogin(obj))
+      if (res.payload === undefined || !res.payload.message  || res.payload.success === false) {
+        setResult({ status: false, showHide: true, message: 'Username or Password was wrong!' })
+      } else {
+        console.log('res.payload.data', res.payload.data)
+        await dispatch(GetUser(res.payload.data?.user?.id || res.payload.data?.data?.user?.id))
+        setResult({ status: true, showHide: true, message: 'Login SuccessFull!' })
+        navigate('/app', { state: { message: `${obj.phone} Logged In` } })
+      }
+      setTimeout(() => {
+        setResult({ status: null, showHide: false, message: null })
+  
+      }, 1500)
+    }
 
   function CounterText(value) {
     console.log('value :>> ', value);
@@ -131,6 +214,7 @@ export default function Login() {
 
   }
   const CheckOTPwithRegister = async () => {
+    
     const obj = {
       otp: formData.otp
     }
@@ -138,7 +222,8 @@ export default function Login() {
     console.log('res register=== :>> ', res);
     if (res.payload.isFullFilled) {
       // redirect('/app/home')
-      navigate('/app',{state:{message:`${formData.name} Registration Successfullly!`}})
+      // navigate('/app',{state:{message:`${formData.name} Registration Successfullly!`}})
+      HandleLogin()
       // setResult({ status: true, showHide: true, message: 'Registe' })
     } else {
       // setapiCall(false)
@@ -168,10 +253,10 @@ export default function Login() {
               </TextCom>
               <div className='d-flex justify-content-center align-items-center gap-4 mb-3'>
                 <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
-                  Login with Phone
+                  Register with Phone
                 </div>
                 <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
-                  Login with Email
+                  Register with Email
                 </div>
               </div>
               <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>

@@ -72,7 +72,7 @@ if(formData === true){
         
         credentials: 'same-origin',
         headers : headers,
-        
+        body: formData === true ? finalObj : JSON.stringify(finalObj)
       }).then(async(response)=>{
         console.log('response.headers :>> ', response.headers.get('Content-Type'));
         let data

@@ -75,6 +75,9 @@ export const StyledOneToOneChat = styled.div`
     border-radius: 50px;
     border: 1px solid #D4AF37;
   }
+  .small-padding{
+    padding: 20px !important;
+  }
   .modalForm{
     background-color: black;
     border-radius: 8px;
@@ -84,6 +87,10 @@ export const StyledOneToOneChat = styled.div`
     padding: 37px;
     border: 1px solid #D4AF37;
     min-width: 400px;
+    position : fixed;
+    left : 50%;
+    top : 50%;
+    transform : translate(-50%,-50%);
     .scrollable {
       overflow: auto;
       height: 70vh;
@@ -105,12 +112,15 @@ export const StyledOneToOneChat = styled.div`
       border: 0;
       color: white;
       border-bottom: 1px solid #d4af37;
+      color : #d4af37;
       border-radius: 5px;
       background-color: black;
       &:focus-visible {
         outline: none;
       }
     }
+
+    
     .custom-select {
       min-width: 20px;
       position: relative;
@@ -247,10 +257,10 @@ export const StyledOneToOneChat = styled.div`
 
 }
 .image {
-  max-width: 100px;
-  max-height : 100px;
-  width : 100%;
+  width: 100px;
   height : 100px;
+  // width : 100%;
+  // height : 100px;
   object-fit : cover;
   cursor: pointer;
   transition: transform 0.3s ease;
@@ -277,15 +287,20 @@ export const StyledOneToOneChat = styled.div`
 /* Full screen image container */
 .full-screen-container {
   position: relative;
-  max-width: 90%;
-  max-height: 90%;
+  width: 90vw;
+  height: 90vh;
   text-align: center;
 }
 
 /* Full screen image */
 .full-screen-image {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  // position: absolute;
+  // left: 50%;
+  // top: 50%;
+  // transform: translate(-50%, -50%);
+  object-fit: contain;
 }
 
 /* Close button */
@@ -324,5 +339,108 @@ export const StyledOneToOneChat = styled.div`
   bottom : 0;
   width : 100%;
   left : 0;
+}
+
+.msg-react-trig-container{
+  position : relative;
+}
+
+.msg-react-trig{
+  width : 30px;
+  height : 30px;
+  border-radius : 50%;
+  display : grid;
+  place-items : center;
+  border : 1px solid #d4af37;
+}
+
+.msg-react-icons{
+  position : absolute;
+  top : -50px;
+  left : 0;
+  padding : 10px;
+  border-radius : 10px;
+  background-color : #d4af37;
+  display : flex;
+  gap : 10px;
+}
+
+.reacted-list-icon{
+  padding : 5px;
+  border-radius : 5px;
+  background-color : gray;
+}
+
+.reacted-list-icon.active{
+  background-color : #d4af37;
+}
+
+.reacted-user{
+  display : flex;
+  align-items : center;
+  justify-content : space-between;
+}
+
+.reacted-user-profile{
+  display : flex;
+  align-items : center;
+  gap : 10px;
+}
+
+.reacted-user-profile img{
+  width : 30px;
+  height : 30px;
+  border-radius : 50%;
+}
+
+.reacted-user-profile p{
+  color : #d4af37;
+}
+
+.reply-msg-block{
+  top : -60px;
+  left : 20px;
+  padding : 10px;
+  background-color : #d4af37;
+  border-radius : 10px;
+  display : flex;
+  align-items : center;
+  gap : 10px;
+}
+
+.parent-msg-block{
+  padding : 5px 10px;
+  background-color :rgba(212, 175, 55,0.6);
+  border-radius : 10px;
+  display : flex;
+  gap : 10px;
+}
+
+.parent-msg-block img{
+  width : 80px;
+  height : 80px;
+  border: 1px solid white;
+  object-fit : cover;
+}
+
+.parent-msg-block p{
+// color : black;
+}
+
+.text-area textarea{
+    color : #d4af37 !important;
+    border : none !important;
+    outline : none !important;
+    }
+
+.highlighted {
+  animation: flash 2s ease;
+  background-color: rgba(212, 175, 55, 0.3);
+  border-radius: 8px;
+}
+
+@keyframes flash {
+  0% { background-color: rgba(212, 175, 55, 0.5); }
+  100% { background-color: transparent; }
 }
 `

@@ -12,6 +12,8 @@ import { TextCom, ButtonCom } from '../component';
 
 import 'intl-tel-input/build/css/intlTelInput.css'
 import intlTelInput from 'intl-tel-input';
+import { AiOutlineMail } from 'react-icons/ai';
+import Swal from 'sweetalert2';
 
 export default function ForgotPassword() {
   const dispatch = useDispatch();
@@ -21,11 +23,29 @@ export default function ForgotPassword() {
     setNewpassword: "",
     otp: ""
   })
+  const [registerWith, setRegisterWith] = useState('phone')
   const [checkForgotOrResetPass, setCheckForgotOrResetPass] = useState(true);
   const [apiCall, setapiCall] = useState(false)
   const [result, setResult] = useState({
     status: null, showHide: false, message: null
   })
+
+  const validatePassword = (password) => {
+    const passwordCriteria = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
+  
+    // if (password !== confirmPassword) {
+    //   return { isValid: false, message: "Passwords do not match." };
+    // }
+  
+    if (!passwordCriteria.test(password)) {
+      return {
+        isValid: false,
+        message: "Password must be at least 8 characters long, contain at least one uppercase letter, one number, and one special character.",
+      };
+    }
+  
+    return { isValid: true, message: "Password is valid." };
+  }
 
   const HandleInputChange = (e) => {
     const data = e.target
@@ -34,13 +54,40 @@ export default function ForgotPassword() {
   const HandleLogin = async () => {
     setapiCall(true)
     let res;
+    console.log(formData)
     if (checkForgotOrResetPass) {
-      const obj = { phone: formData.forgotPassword }
+      let obj
+      if(registerWith === "phone"){
+        obj = { phone: formData.forgotPassword }
+
+      }else{
+        obj = { email: formData.forgotPassword }
+      }
 
       res = await dispatch(forgotPassword(obj))
     } else {
-      const obj = { otp: formData.otp, forget_pwd: formData.setNewpassword }
-      res = await dispatch(otpValidate(obj))
+      const result = validatePassword(formData.setNewpassword);
+      if (result.isValid){
+        const obj = { otp: formData.otp, forget_pwd: formData.setNewpassword }
+        res = await dispatch(otpValidate(obj))
+      }else{
+        const Toast = Swal.mixin({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+          }
+        });
+        Toast.fire({
+          icon: "error",
+          title: result.message
+        });
+      }
+      
     }
 
     console.log('res :>> ', res);
@@ -72,6 +119,7 @@ export default function ForgotPassword() {
 
   let iti
   useEffect(() => {
+    setFormData({ forgotPassword: "", setNewpassword: "", otp: "" })
     const input = document.querySelector("#forgotPassword");
 
     if(input){
@@ -94,7 +142,7 @@ export default function ForgotPassword() {
       if (iti) iti.destroy();
     };
   }
-  },[checkForgotOrResetPass])
+  },[checkForgotOrResetPass, registerWith])
   return (
     <StyledLogin>
       <div className='position-relative'>
@@ -111,6 +159,14 @@ export default function ForgotPassword() {
               <TextCom align='center' fontfamily='Times New Roman' color='#D4AF37' size='30' className={'mb-4'}>
                 Forgot Password
               </TextCom>
+              <div className='d-flex justify-content-center align-items-center gap-4 mb-3'>
+                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                  Reset with Phone
+                </div>
+                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                  Reset with Email
+                </div>
+              </div>
               {
                 !checkForgotOrResetPass &&
                 <div className='input-style'>
@@ -124,7 +180,8 @@ export default function ForgotPassword() {
                   />
                 </div>
               }
-              <div className='input-style'>
+              {
+                registerWith === "phone" && <div className='input-style'>
                 <input
                   type="text"
                   id={checkForgotOrResetPass ? `forgotPassword` : 'setNewpassword'}
@@ -135,6 +192,23 @@ export default function ForgotPassword() {
                 />
 
               </div>
+              }
+              {
+                registerWith === "email" && <div className={`input-style ${apiCall && 'pe-none opacity-75'}`}>
+                  
+                {checkForgotOrResetPass && <AiOutlineMail size={23} />}
+                <input
+                  type="email"
+                  id="email"
+                  name={checkForgotOrResetPass ? `forgotPassword` : 'setNewpassword'}
+                  placeholder={checkForgotOrResetPass ? 'Email' : 'Set New Password'}
+                  value={checkForgotOrResetPass ? formData.forgotPassword : formData.setNewpassword}
+                  required
+                  onChange={(e) => HandleInputChange(e)}
+                />
+              </div>
+              }
+              
               <div className="d-flex justify-content-center align-items-center gap-3">
                 <ButtonCom icon={<TbLogin size={20} />} className={'p-1'} onClick={() => HandleLogin()}>{checkForgotOrResetPass ? 'Request OTP' : 'Submit'}</ButtonCom>
                 <div className="actionButton">

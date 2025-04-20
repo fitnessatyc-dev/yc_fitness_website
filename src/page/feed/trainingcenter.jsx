@@ -28,6 +28,7 @@ const TrainingCenter = () => {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const userData = useSelector((state) => state.auth.user_data)
+  const memberInfo = useSelector((state) => state.auth.userLogin_data?.data?.user)
   const [data, setData] = useState([])
   const [onPlay, setOnPlay] = useState(0)
   const [modal, setModal] = useState(false)
@@ -79,7 +80,17 @@ const TrainingCenter = () => {
     <StyledTrainingCenter className='container-fluid'>
       <PageHeader />
 
-
+      {
+        userData.client_type === 'gym_member' && 
+        <div className='member-card'>
+          <h2>YC Fitness Member Card</h2>
+          <h1>{memberInfo && memberInfo.member_info && memberInfo.member_info.member_plan}</h1>
+          <div className='d-flex justify-content-between align-items-center gap-3'>
+            <p>{memberInfo && memberInfo.client_code && memberInfo.client_code}</p>
+            <p>Expire Date  - {memberInfo && memberInfo.member_info && memberInfo.member_info.expired_date}</p>
+          </div>
+        </div>
+      }
 
       {
         
@@ -136,31 +147,40 @@ const TrainingCenter = () => {
         <div className="d-flex justify-content-between align-items-center gap-5 w-100 mb-4">
           {
             userData.client_type === 'gym_member' && (userData?.member_plan_id?.res_video_group === null) && 
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate("/app/workout")}>
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3 position-relative" onClick={() => navigate("/app/workout")}>
             <div className="workout-function">
               <img src={Workout} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={18}>Workout</TextCom>
+            {/* <div className='count-bubble bg-danger'>
+              {userData.total_trainer_unread_count}
+            </div> */}
           </div>
           }
           {
             userData.client_type === 'gym_member' && (userData?.member_plan_id?.res_video_group === true) && 
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => onTrainingClick()}>
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3 position-relative" onClick={() => onTrainingClick()}>
             <div className="workout-function">
               <img src={Training} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={16}>Training</TextCom>
+            <div className='count-bubble bg-danger'>
+              {userData.total_trainer_unread_count}
+            </div>
           </div>
           }
           
 
           {
             userData.client_type === 'trainer' &&
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => onTrainingClick()}>
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3 position-relative" onClick={() => onTrainingClick()}>
             <div className="workout-function">
               <img src={Training} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
             <TextCom color={'#D4AF37'} align={'center'} size={16}>Training</TextCom>
+            <div className='count-bubble bg-danger'>
+              {userData.total_trainer_unread_count}
+            </div>
           </div>
           }
 

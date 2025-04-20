@@ -94,6 +94,7 @@ export const StyledRightSideChatActivity = styled.div`
       height: 50px;
       border-radius: 50%;
       background-color: #D4AF37;
+  
     }
   }
 }
@@ -129,5 +130,17 @@ export const StyledRightSideChatActivity = styled.div`
       height: fit-content;
     }
   }
+}
+
+.unread-count{
+  position : absolute;
+  top : -20px;
+  right : 0;
+  width : 25px;
+  height : 25px;
+  border-radius : 50%;
+  display : grid;
+  place-items : center;
+  color : white;
 }
 `

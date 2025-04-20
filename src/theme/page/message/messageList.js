@@ -63,6 +63,7 @@ overflow-y: scroll;
       height: 50px;
       border-radius: 50%;
       background-color: #D4AF37;
+      position: relative;
     }
   }
 }
@@ -203,8 +204,18 @@ overflow-y: scroll;
   color : white;
   display : grid;
   place-items : center;
-  top : -20px;
+  top : -15px;
   right : 0;
+  }
+.mentioned-bubble{
+  width : 25px;
+  height : 25px;
+  color : white;
+  display : grid;
+  place-items : center;
+  top : -15px;
+  left : 0;
+  
   }
 .chat-row{
   border-bottom : 1px solid #d4af37;

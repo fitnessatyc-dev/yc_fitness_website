@@ -90,6 +90,12 @@ export const userBlockUnblock =  createAsyncThunk('socialSlice/createBlockUnbloc
     return res.result
   })
 })
+export const getReactionIcons =  createAsyncThunk('socialSlice/getReactionIcons', async (data) => {
+  return await sendAPI('getReactionIcons', 'POST', data).then((res) => {
+    return res.result
+  })
+})
+
 export const savePost =  createAsyncThunk('socialSlice/savePost', async (data) => {
   return await sendAPI('savePost', 'POST', data).then((res) => {
     return res.result

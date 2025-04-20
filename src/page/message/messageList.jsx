@@ -10,7 +10,7 @@ import { LefColumn, ButtonCom, CheckMediaWidth, TextCom, RightSideChatActivity }
 import { StyledMessageList, StyledOneToOneChat } from "../../theme"
 import { useDispatch, useSelector } from "react-redux";
 import WebSocketManager from "../../component/SocketController";
-import { acceptChatRequest, archiveChat, callAllChannel, callGroupChatID, rejectChatRequest, unarchiveChat } from "../../store/chat/chatSlice";
+import { acceptChatRequest, archiveChat, callAllChannel, callGroupChatID, deleteConvo, rejectChatRequest, unarchiveChat } from "../../store/chat/chatSlice";
 import { HiMiniUserGroup } from 'react-icons/hi2'
 import { FaUserPlus } from "react-icons/fa6";
 import Swal from "sweetalert2";
@@ -212,6 +212,37 @@ const MessageList = () => {
               console.log(error)
             }
       }
+      const handleDeleteConvo = async (item) => {
+          const obj = {
+            "channel_id": Number(item.channel.id),
+            "partner_id": Number(userData.partner_id)
+          }
+          console.log("delete chat", obj)
+          try {
+            const res = await dispatch(deleteConvo(obj))
+            console.log("delete chat", res)
+            if(res.payload.isFullFilled){
+              const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                  toast.onmouseenter = Swal.stopTimer;
+                  toast.onmouseleave = Swal.resumeTimer;
+                }
+              });
+              Toast.fire({
+                icon: "success",
+                title: "Successfully deleted conversation!!"
+              });
+              allChatList('reset')
+            }
+          } catch (error) {
+            console.log(error)
+          }
+        }
 
       const handleBlock = async (action,item) => {
           
@@ -369,7 +400,12 @@ const MessageList = () => {
 
                 </div>
                 <div className="d-flex align-items-center justify-content-around mb-4">
-                  <TextCom color={'#D4AF37'} size={'18'} onClick={() => setCurrentTab("chats")} style={{borderBottom : currentTab === "chats" ? "2px solid #D4AF37" : ""}} className={`px-3 cursor-pointer`} >Chats</TextCom>
+                  <div className="position-relative">
+                    <TextCom color={'#D4AF37'} size={'18'} onClick={() => setCurrentTab("chats")} style={{borderBottom : currentTab === "chats" ? "2px solid #D4AF37" : ""}} className={`px-3 cursor-pointer`} >Chats</TextCom>
+                    <p className="bg-danger rounded-circle position-absolute count-bubble">
+                      {userData.total_unread_count}
+                    </p>
+                  </div>
                   <div className="position-relative">
                     <TextCom color={'#D4AF37'} size={'18'} onClick={() => setCurrentTab("requests")} style={{borderBottom : currentTab === "requests" ? "2px solid #D4AF37" : ""}} className="px-3 cursor-pointer">Requests</TextCom>
                     <p className="bg-danger rounded-circle position-absolute count-bubble">
@@ -390,45 +426,54 @@ const MessageList = () => {
                           }
                         })
 
-                        // console.log("chat icon",item)
+                        console.log("chat icon",item)
                       // )
-                  return <div className="d-flex align-items-center justify-content-between groupItem mx-3 mb-3 chat-row">
-                  <Link to={`/message/${item.id}`}  className=" d-flex align-items-center gap-2 " key={idx}>
-                    <div className="group-circle">
-                      {
-                        item.channel?.channel_type === "channel" ? 
-                        <HiMiniUserGroup size={30} fill="black" />
-                        :
-                        
-                        <img src={chatMembers.length > 0 ? chatMembers[0].persona.partner.image_1920 : ""} style={{width : "50px", height: "50px", borderRadius : "50%"}}/>
-                      }
-                      
-                    </div>
-                    <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                      <TextCom color={'#D4AF37'} size={'18'}>
-                      {item.channel?.channel_type === "channel" ? item.name : chatMembers.length > 0 ? item.block_from.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? "user@yc" : chatMembers.map((member) => {return member.persona.partner.name}) : ""
-                    }
-                        </TextCom>
-                      {/* <TextCom color={'#D4AF37'}>Hi all</TextCom> */}
-                    </div>
-                  </Link>
-                  <div className="d-flex align-items-center justify-content-center gap-2">
-                    <ButtonCom onClick={() => handleArchive(item.id)}>Archive</ButtonCom>
-                    {item.channel?.channel_type !== "channel" ? !item.block_to.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? <ButtonCom color='#e83333' size={16} className={'fw-bold font-red'} onClick={(e) => {
-                        if(chatMembers.length > 0 && chatMembers[0].persona) {
-                          handleBlock("create",chatMembers[0].persona)
-                        }
-                        }}>Block</ButtonCom> : 
-                        <ButtonCom color='#e83333' size={16} className={'fw-bold font-red'} onClick={(e) => {
-                          if(chatMembers.length > 0 && chatMembers[0].persona) {
-                            handleBlock("unblock",chatMembers[0].persona)
+                      if(item.name !== "general"){
+                        return <div className="d-flex align-items-center justify-content-between groupItem mx-3 mb-3 chat-row">
+                        <Link to={`/message/${item.id}`}  className=" d-flex align-items-center gap-2 " key={idx}>
+                          <div className="group-circle">
+                          {
+                            item.is_mentioned && item.is_mentioned === true ? <div className="position-absolute bg-danger rounded-circle mentioned-bubble">@</div> : ""
                           }
-                          }}>Unblock</ButtonCom>
-                        : 
-                        ""
+                          {
+                            item.channel?.serverMessageUnreadCounter && item.channel?.serverMessageUnreadCounter > 0 ? <div className="position-absolute bg-danger rounded-circle count-bubble">{item.channel?.serverMessageUnreadCounter}</div> : ""
+                          }
+                            {
+                              item.channel?.channel_type === "channel" ? 
+                              <HiMiniUserGroup size={30} fill="black" />
+                              :
+                              
+                              <img src={chatMembers.length > 0 ? chatMembers[0].persona.partner.image_1920 : ""} style={{width : "50px", height: "50px", borderRadius : "50%"}}/>
+                            }
+                            
+                          </div>
+                          <div className="d-flex justify-content-start align-items-start flex-column gap-1">
+                            <TextCom color={'#D4AF37'} size={'18'}>
+                            {item.channel?.channel_type === "channel" ? item.name : chatMembers.length > 0 ? item.block_from.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? "user@yc" : chatMembers.map((member) => {return member.persona.partner.name}) : ""
+                          }
+                              </TextCom>
+                            {/* <TextCom color={'#D4AF37'}>Hi all</TextCom> */}
+                          </div>
+                        </Link>
+                        <div className="d-flex align-items-center justify-content-center gap-2">
+                          <ButtonCom onClick={() => handleArchive(item.id)}>Archive</ButtonCom>
+                          {item.channel?.channel_type !== "channel" ? !item.block_to.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? <ButtonCom  size={16} onClick={(e) => {
+                              if(chatMembers.length > 0 && chatMembers[0].persona) {
+                                handleBlock("create",chatMembers[0].persona)
+                              }
+                              }}>Block</ButtonCom> : 
+                              <ButtonCom size={16}  onClick={(e) => {
+                                if(chatMembers.length > 0 && chatMembers[0].persona) {
+                                  handleBlock("unblock",chatMembers[0].persona)
+                                }
+                                }}>Unblock</ButtonCom>
+                              : 
+                              ""
+                            }
+                            <ButtonCom color='#e83333' className={'fw-bold font-red'} onClick={(e) => handleDeleteConvo(item,e)}>Delete</ButtonCom>
+                        </div>
+                        </div>
                       }
-                  </div>
-                  </div>
                     })
                     }
                     </div>
@@ -450,7 +495,7 @@ const MessageList = () => {
                           })
                           return (
                             <div className="d-flex align-items-center justify-content-between groupItem mx-3 mb-3 chat-row">
-                              <Link to={`/message/${item.id}`}  className=" d-flex align-items-center gap-2 " key={idx}>
+                              <Link to={`/message/${item.id}`} state={"chat_request"}  className=" d-flex align-items-center gap-2 " key={idx}>
                                 <div className="group-circle">
                                 {
                                   item.channel?.channel_type === "channel" ? 

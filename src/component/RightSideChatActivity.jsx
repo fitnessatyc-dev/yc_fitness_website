@@ -15,23 +15,27 @@ import { TextCom } from "./TextCom";
 import { ButtonCom } from "./ButtonCom";
 import { CheckMediaWidth } from "./CheckMediaWidth";
 import { StyledRightSideChatActivity } from "../theme/component/RightSideChatActivity";
-import {  getCheckFriendList, userBlockUnblock } from "../store";
-import { archiveChat } from "../store/chat/chatSlice";
+import {  getCheckFriendList, GetUser, userBlockUnblock } from "../store";
+import { archiveChat, deleteConvo } from "../store/chat/chatSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { callAllChannel } from "../store/chat/chatSlice";
 import { Link } from "react-router-dom";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import Swal from "sweetalert2";
+import WebSocketManager from "./SocketController";
 
 
 const RightSideChatActivity = ({changeCategory = null}) => {
   const dispatch = useDispatch()
+  const { user, pwd } = useSelector((state) => state.auth.userLogin_data)
   const userData = useSelector((state) => state.auth.user_data);
+  console.log("user data",userData)
   const [dimensions, setDimensions] = useState(0);
   const [activeTab,setActiveTab] = useState(null)
   const [friendList,setFriendList] = useState([])
   const [friendListsModal,setFriendListModal] = useState(false)
   const [groupList,setGroupList] = useState([])
+  const webSocketManager = WebSocketManager();
   useLayoutEffect(() => {
     function updateSize() {
       setDimensions(window.innerHeight);
@@ -119,9 +123,56 @@ const RightSideChatActivity = ({changeCategory = null}) => {
               }
             }
           }
+
+  const handleDeleteConvo = async (item) => {
+    const obj = {
+      "channel_id": Number(item.channel.id),
+      "partner_id": Number(userData.partner_id)
+    }
+    console.log("delete chat", obj)
+    try {
+      const res = await dispatch(deleteConvo(obj))
+      console.log("delete chat", res)
+      if(res.payload.isFullFilled){
+        const Toast = Swal.mixin({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 3000,
+          timerProgressBar: true,
+          didOpen: (toast) => {
+            toast.onmouseenter = Swal.stopTimer;
+            toast.onmouseleave = Swal.resumeTimer;
+          }
+        });
+        Toast.fire({
+          icon: "success",
+          title: "Successfully deleted conversation!!"
+        });
+        allChatList()
+      }
+    } catch (error) {
+      console.log(error)
+    }
+  }
   useEffect(()=>{
     friendListFunc()
     allChatList()
+
+    webSocketManager.connect(user, pwd)
+    webSocketManager.addMessageHandler(async (data) => {
+        const incomingData =await JSON.parse(data)
+        // const incomingData =incomingDataRes.reverse()
+        console.log('incoming data', incomingData)
+        
+        if(incomingData[0].message.type === 'mail.channel/total_serverMessageUnreadCounter'){
+            // setMessage( message.filter((item)=>item.id!== incomingData[0].message.payload.message_id[0]))
+            console.log("incoming unread")
+            dispatch(GetUser(userData?.id))
+        } 
+        
+        // CallApi()
+    })
   },[])
   const FriendInfo = ({ img, name, online,item }) => {
     // console.log('item',item)
@@ -194,6 +245,7 @@ const RightSideChatActivity = ({changeCategory = null}) => {
           <div className="d-flex justify-content-between align-items-center mx-3 my-3">
             <TextCom color={'#D4AF37'} className={'mb-3'} size={'20'}>Friends</TextCom>
             <div className="cursor-pointer d-flex justify-content-center align-items-center mb-3" onClick={()=>setFriendListModal(true)}>
+              
               <TextCom color={'#D4AF37'} size={'20'}>See all</TextCom>
               <BiRightArrowAlt fill="#D4AF37" size={25} />
             </div>
@@ -208,12 +260,15 @@ const RightSideChatActivity = ({changeCategory = null}) => {
             }
           </div>
           <div className="break"></div>
-          <div className="d-flex justify-content-between align-items-center mx-3 my-3">
+          <div className="d-flex justify-content-between align-items-center mx-3 mt-4 mb-3 position-relative">
             <TextCom color={'#D4AF37'} className={'mb-3'} size={'20'}>Messages</TextCom>
             <Link to={`/chat-list`} className="d-flex justify-content-center align-items-center mb-3">
               <TextCom color={'#D4AF37'} size={'20'}>See all</TextCom>
               <BiRightArrowAlt fill="#D4AF37" size={25} />
             </Link>
+            <div className="unread-count bg-danger ">
+                {userData.total_unread_count}
+              </div>
           </div>
           <div className="group">
             {
@@ -228,52 +283,58 @@ const RightSideChatActivity = ({changeCategory = null}) => {
 
                   console.log("chat icon",chatMembers)
                 // )
-            return <div className="groupItem mx-3 mb-3">
-            <Link to={`/message/${item.id}`} className="groupItem" key={idx}>
-              <div className="group-circle">
-                {
-                  item.channel?.channel_type === "channel" ? 
-                  <HiMiniUserGroup size={30} fill="black" />
-                  :
-                  
-                  <img src={chatMembers.length > 0 ? chatMembers[0].persona.partner.image_1920 : ""} style={{width : "50px", height: "50px", borderRadius : "50%"}}/>
-                }
-                
-              </div>
-              <div className="d-flex justify-content-start align-items-start flex-column gap-1">
-                <TextCom color={'#D4AF37'} size={'18'}>
-                {item.channel?.channel_type === "channel" ? item.name : chatMembers.length > 0 ? item.block_from.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? "user@yc" : chatMembers.map((member) => {return member.persona.partner.name}) : ""
-              }
-                  </TextCom>
-                {/* <TextCom color={'#D4AF37'}>Hi all</TextCom> */}
-              </div>
-              {
-                item.channel.serverMessageUnreadCounter && Number(item.channel.serverMessageUnreadCounter) > 0 ? <p className="unseen-msg-counter">{item.channel.serverMessageUnreadCounter}</p> : <></>
-              }
-            </Link>
-              <div className='position-relative hover-func'>
-                <BsThreeDotsVertical fill='#D4AF37' size={25} />
+            if(item.name !== "general"){
+
             
-                
-                <div className="comment-func-block">
-                  <TextCom size={16} className={'fw-bold'} onClick={(e) => handleArchiveChat(item,e)}>Archive</TextCom>
-                  {item.channel?.channel_type !== "channel" ? !item.block_to.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? <TextCom color='#e83333' size={16} className={'fw-bold font-red'} onClick={(e) => {
-                    if(chatMembers.length > 0 && chatMembers[0].persona) {
-                      handleBlock("create",chatMembers[0].persona)
-                    }
-                    }}>Block</TextCom> : 
-                    <TextCom color='#e83333' size={16} className={'fw-bold font-red'} onClick={(e) => {
-                      if(chatMembers.length > 0 && chatMembers[0].persona) {
-                        handleBlock("unblock",chatMembers[0].persona)
-                      }
-                      }}>Unblock</TextCom>
-                    : 
-                    ""
+              return <div className="groupItem mx-3 mb-3">
+              <Link to={`/message/${item.id}`} className="groupItem" key={idx}>
+                <div className="group-circle">
+                  {
+                    item.channel?.channel_type === "channel" ? 
+                    <HiMiniUserGroup size={30} fill="black" />
+                    :
+                    
+                    <img src={chatMembers.length > 0 ? chatMembers[0].persona.partner.image_1920 : ""} style={{width : "50px", height: "50px", borderRadius : "50%"}}/>
                   }
+                  
                 </div>
-                
+                <div className="d-flex justify-content-start align-items-start flex-column gap-1">
+                  <TextCom color={'#D4AF37'} size={'18'}>
+                  {item.channel?.channel_type === "channel" ? item.name : chatMembers.length > 0 ? item.block_from.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? "user@yc" : chatMembers.map((member) => {return member.persona.partner.name}) : ""
+                }
+                    </TextCom>
+                  {/* <TextCom color={'#D4AF37'}>Hi all</TextCom> */}
+                </div>
+                {
+                  item.channel.serverMessageUnreadCounter && Number(item.channel.serverMessageUnreadCounter) > 0 ? <p className="unseen-msg-counter">{item.channel.serverMessageUnreadCounter}</p> : <></>
+                }
+              </Link>
+                <div className='position-relative hover-func'>
+                  <BsThreeDotsVertical fill='#D4AF37' size={25} />
+              
+                  
+                  <div className="comment-func-block">
+                    <TextCom size={16} className={'fw-bold'} onClick={(e) => handleArchiveChat(item,e)}>Archive</TextCom>
+                    
+                    {item.channel?.channel_type !== "channel" ? !item.block_to.includes(Number(chatMembers.length > 0 ? chatMembers[0].persona.partner.id : 0)) ? <TextCom color='#e83333' size={16} className={'fw-bold font-red'} onClick={(e) => {
+                      if(chatMembers.length > 0 && chatMembers[0].persona) {
+                        handleBlock("create",chatMembers[0].persona)
+                      }
+                      }}>Block</TextCom> : 
+                      <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={(e) => {
+                        if(chatMembers.length > 0 && chatMembers[0].persona) {
+                          handleBlock("unblock",chatMembers[0].persona)
+                        }
+                        }}>Unblock</TextCom>
+                      : 
+                      ""
+                    }
+                    <TextCom size={16} className={'fw-bold font-red'} onClick={(e) => handleDeleteConvo(item,e)}>Delete</TextCom>
+                  </div>
+                  
+                </div>
               </div>
-            </div>
+            }
           })
             }
           </div>

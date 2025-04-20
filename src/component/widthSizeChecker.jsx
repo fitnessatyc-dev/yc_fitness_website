@@ -8,7 +8,7 @@ const widthSizeChecker = (data)=>{
     const checkWindowSize =  ()=>{
       const query = `(max-width: ${data}px)`;
       setMatches(window.matchMedia(query).matches)
-      console.log('alasldk;jf;alsflkjsdlkfj',window.matchMedia(query))
+      // console.log('alasldk;jf;alsflkjsdlkfj',window.matchMedia(query))
     }
     window.addEventListener('resize',checkWindowSize);
 

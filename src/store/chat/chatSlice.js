@@ -41,6 +41,8 @@ export const leaveMember = createAsyncThunk('chatSlice/leaveMember', async (data
 })
 
 
+
+
 export const callGroupChatID = createAsyncThunk('chatSlice/getChannelID',async(data)=>{
   return await sendAPI('getChannelID', 'POST', data,null,true).then((res) => {
     console.log('callGroupChat',res)
@@ -97,9 +99,42 @@ export const archiveChat =  createAsyncThunk('chatSlice/archiveChat', async (dat
     return res.result
   })
 })
+export const deleteConvo =  createAsyncThunk('chatSlice/deleteConvo', async (data) => {
+  return await sendAPI('deleteConvo', 'POST', data,null,true).then((res) => {
+    return res.result
+  })
+})
 export const acceptChatRequest =  createAsyncThunk('chatSlice/acceptChatRequest', async (data) => {
   return await sendAPI('acceptChatRequest', 'POST', data,null,true).then((res) => {
     return res.result
+  })
+})
+export const createReact =  createAsyncThunk('chatSlice/createReact', async (data) => {
+  return await sendAPI('createReact', 'POST', data,null,true).then((res) => {
+    return res.result
+  })
+})
+export const removeReact =  createAsyncThunk('chatSlice/removeReact', async (data) => {
+  return await sendAPI('removeReact', 'POST', data,null,true).then((res) => {
+    return res.result
+  })
+})
+export const getReactionList =  createAsyncThunk('chatSlice/getReactionList', async (data) => {
+  return await sendAPI('getReactionList', 'POST', data,null,true).then((res) => {
+    return res.result
+  })
+})
+export const getReactedUsers =  createAsyncThunk('chatSlice/getReactedUsers', async (data) => {
+  return await sendAPI('getReactedUsers', 'POST', data,null,true).then((res) => {
+    return res.result
+  })
+})
+
+export const ownerTransfer = createAsyncThunk('chatSlice/ownerTransfer', async (data) => {
+  return await sendAPI('ownerTransfer', 'POST', data,null,true).then((res) => {
+    return res.result
+  }).catch((error) => {
+    return error
   })
 })
 export const rejectChatRequest =  createAsyncThunk('chatSlice/rejectChatRequest', async (data) => {

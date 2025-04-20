@@ -49,11 +49,11 @@ export default function Root() {
                   <TextCom color='white'>Logo</TextCom>
                 </div>
               </Link>
-              <div className="logo-group">
+              {/* <div className="logo-group">
                 <img src={MyanmarFlag} alt="" className="img-fluid" style={{maxWidth:'20%'}}/>
                 <ButtonCom icon={<img src={Paint} alt="" className="img-fluid" width={20}/>
                 }>Theme</ButtonCom>
-              </div>
+              </div> */}
             </div>
           </div>
           <div className="col-md-4"></div>

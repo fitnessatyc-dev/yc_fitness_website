@@ -32,7 +32,7 @@ const SearchAll = () => {
   const [offset,setOffset] = useState(0)
   const [apiSending,setApiSending]=useState(false)
   const [category,setCategory] = useState('home')
-  const webSocketManager = WebSocketManager()
+  // const webSocketManager = WebSocketManager()
 
   const [users, setUsers] = useState([])
 
@@ -132,11 +132,11 @@ const SearchAll = () => {
     reportCategoryCalling()
     // offsetChange()
       checkScroll();
-    webSocketManager.connect('09951385842','admin')
+    // webSocketManager.connect('09951385842','admin')
 
-    webSocketManager.addMessageHandler((data)=>{
-      console.log(data,'event')
-    })
+    // webSocketManager.addMessageHandler((data)=>{
+    //   console.log(data,'event')
+    // })
       // if( webSocketManager.websocket!== null) {
       //   webSocketManager.websocket.onmessage = (event) => {
       //  console.log('event',event)

@@ -3,19 +3,23 @@ import { Link, useLocation, useNavigate, useParams } from "react-router-dom"
 import PureModal from 'react-pure-modal';
 import { ButtonCom, DoubleTicks, TextCom } from "../../component"
 import { StyledOneToOneChat } from "../../theme"
-import { IoIosSend } from "react-icons/io";
+import { IoIosHeart, IoIosHeartEmpty, IoIosSend } from "react-icons/io";
 import { FaImage } from "react-icons/fa6";
 import { RxCross2, RxCrossCircled } from "react-icons/rx";
 import ProfileImg from '../../../assets/profileimg.svg'
 import { useDispatch, useSelector } from "react-redux";
-import { callAllChannel, callChatMembers, callGroupChatID, callSpecificMessage, fetchMediasFiles, fetchMsgImage, getDeleteForEveryone, getDeleteForMe, getUpdateMessage, leaveMember, pushMessage, seenMessage, sendHideMessage, startTyping, stopTyping, uploadImage } from "../../store/chat/chatSlice";
+import { acceptChatRequest, callAllChannel, callChatMembers, callGroupChatID, callSpecificMessage, createReact, fetchMediasFiles, fetchMsgImage, getDeleteForEveryone, getDeleteForMe, getReactedUsers, getReactionList, getUpdateMessage, leaveMember, ownerTransfer, pushMessage, rejectChatRequest, removeReact, seenMessage, sendHideMessage, startTyping, stopTyping, uploadImage } from "../../store/chat/chatSlice";
 import WebSocketManager from "../../component/SocketController";
-import { GetOtherUser } from "../../store";
+import {  GetOtherUser, getReactionIcons, GetUser, userBlockUnblock } from "../../store";
 import { FaPlus } from "react-icons/fa6";
 import { debounce } from "../../utils";
 import { BsThreeDots } from "react-icons/bs";
 import { HiMiniUserGroup } from "react-icons/hi2";
 import axios from "axios";
+import Swal from "sweetalert2";
+import { MdCancel } from "react-icons/md";
+import { Mention, MentionsInput } from 'react-mentions';
+import reactStringReplace from 'react-string-replace';
 
 const receivedMessage = "w-100 mb-2 d-flex align-items-center gap-2"
 const sentMessage = "w-100 mb-2 d-flex align-items-center flex-row-reverse gap-2  hover-text"
@@ -23,11 +27,13 @@ const sentMessage = "w-100 mb-2 d-flex align-items-center flex-row-reverse gap-2
 const FullscreenImage = ({ src, alt }) => {
     const [isFullScreen, setIsFullScreen] = useState(false);
   
-    const handleImageClick = () => {
+    const handleImageClick = (e) => {
+        e.stopPropagation()
       setIsFullScreen(!isFullScreen);
     };
   
-    const handleClose = () => {
+    const handleClose = (e) => {
+        e.stopPropagation()
       setIsFullScreen(false);
     };
   
@@ -36,21 +42,41 @@ const FullscreenImage = ({ src, alt }) => {
         <img
           src={src}
           alt={alt}
-          onClick={handleImageClick}
-          className={`image ${isFullScreen ? "full-screen" : ""}`}
+          onClick={(e) => handleImageClick(e)}
+          className={`image m-3 border border-white ${isFullScreen ? "full-screen" : ""}`}
           style={{ cursor: "pointer" }}
         />
         {isFullScreen && (
-          <div className="overlay" onClick={handleClose}>
+          <div className="overlay" onClick={(e) => handleClose(e)}>
             <div className="full-screen-container" onClick={(e) => e.stopPropagation()}>
               <img src={src} alt={alt} className="full-screen-image" />
-              <button className="close-btn" onClick={handleClose}>X</button>
+              <button className="close-btn" onClick={(e) => handleClose(e)}>X</button>
             </div>
           </div>
         )}
       </div>
     );
   };
+
+const formatMessageWithMentions = (body, mention_ids) => {
+    let formatted = body.replace(/<\/?p>/g, ''); // strip <p> tags
+
+    mention_ids.forEach(mention => {
+        const mentionText = `@${mention.partner_name}`;
+        formatted = reactStringReplace(formatted, mentionText, (match, i) => (
+        <Link
+            key={`${mention.user_id}-${i}`}
+            to={`/profile/${mention.user_id}/${mention.partner_id}`}
+            className="mention"
+            data-partner-id={mention.partner_id}
+        >
+            {match}
+        </Link>
+        ));
+});
+
+return formatted;
+};
 
 const OneToOneChat = () => {
     const params = useParams()
@@ -64,6 +90,9 @@ const OneToOneChat = () => {
     const [modal, setModal] = useState(false)
     const [participantsModal, setParticipantsModal] = useState(false)
     const [leaveModal, setLeaveModal] = useState(false)
+    const [adminLeaveModal, setAdminLeaveModal] = useState(false)
+    const [ownerTransferModal, setOwnerTransferModal] = useState(false)
+    const [ownerTransferID,setOwnerTransferID] = useState("")
     const [kickModal, setKickModal] = useState(false)
     const [seenModal, setSeenModal] = useState(false)
     const [kickMemberID, setKickMemberID] = useState("")
@@ -71,6 +100,7 @@ const OneToOneChat = () => {
     const [message, setMessage] = useState([])
     const [uniqueMsg,setUniqueMsg] = useState([])
     const [typeMsg, setTypeMsg] = useState("")
+    const [typeMsgPlain, setTypeMsgPlain] = useState("")
     const [focusMsg, setFocusMsg] = useState({})
     const [searchUserName, setSearchUserName] = useState("")
     const [userNameResult, setUserNameResult] = useState([])
@@ -99,10 +129,37 @@ const OneToOneChat = () => {
     const [mediaFiles, setMediaFiles] = useState([])
 
     const [disableKeyboard, setDisableKeyboard] = useState(false)
+    const [isRequestedChat, setIsRequestedChat] = useState(false)
 
     const [blockedUsers, setBlockedUsers] = useState("")
 
     const [blockedUsersShow, setBlockedUsersShow] = useState(true)
+
+    const [visibleIndex, setVisibleIndex] = useState(null);
+
+    const [reactionIcons, setReactionIcons] = useState([])
+
+    const [loading, setLoading] = useState(false)
+    const isFetching = useRef(false);
+    const [offset,setOffset] = useState(0)
+    const limit = 10;
+
+    const [replyMsg, setReplyMsg] = useState("")
+
+    const toggleIcons = (index) => {
+        // Toggle visibility: close if already open
+        setVisibleIndex((prevIndex) => (prevIndex === index ? null : index));
+    };
+
+    const [reactionListModal, setReactionListModal] = useState(false)
+    const [reactionListIcons, setReactionListIcons] = useState([])
+    const [activeReactionListIcon, setActiveReactionListIcon] = useState("")
+    const [messageID, setMessageID] = useState("")
+    const [reactedUsers, setReactedUsers] = useState("")
+
+    const [mentionedUser, setMentionedUsers] = useState('')
+    const [autoMentionedUser, setAutoMentionedUser] = useState('')
+    const [chatMembersPartners, setMembersPartners] = useState([])
 
     const handleFileChange = (event) => {
         const files = Array.from(event.target.files);
@@ -234,7 +291,6 @@ const OneToOneChat = () => {
             
         }
         await setMessage(result)
-
     }
 
     
@@ -246,7 +302,13 @@ const OneToOneChat = () => {
                 trainer_chat : true,
                 channel_id : Number(params.id)
             }
-        }else{
+        }else if(location.state && location.state === "chat_request"){
+            obj = {
+                request_chat: true,
+                channel_id : Number(params.id)
+            }
+        }
+        else{
             obj = {
                 
                 channel_id : Number(params.id)
@@ -262,6 +324,12 @@ const OneToOneChat = () => {
                 if(person.persona.partner.user.id !== currentUserID){
                     if(res.payload.channels[0].block_from.includes(Number(person.persona.partner ? person.persona.partner.id : 0)) || res.payload.channels[0].block_to.includes(Number(person.persona.partner ? person.persona.partner.id : 0))){
                         setDisableKeyboard(true)
+                    }
+                    
+                }else if(person.persona.partner.user.id === currentUserID){
+                    if(person.chat_action && person.chat_action === "request"){
+                        // console.log("chat details 101",person.chat_action)
+                        setIsRequestedChat(true)
                     }
                 }
             })
@@ -374,6 +442,12 @@ const OneToOneChat = () => {
                 setMessage( message.filter((item)=>item.id!== incomingData[0].message.payload.message_id[0]))
                 return
             }
+            if(incomingData[0].message.type === 'mail.channel/total_serverMessageUnreadCounter'){
+                // setMessage( message.filter((item)=>item.id!== incomingData[0].message.payload.message_id[0]))
+                console.log("incoming unread")
+                dispatch(GetUser(currentUserID))
+            }
+            
             const income_message = incomingData[1] ? incomingData[1]['message']['payload']['message'] : incomingData[0]['message']['payload']['message']
             if (income_message === undefined) return
             if (message.some((item) => item.id === income_message.id)) return
@@ -431,25 +505,55 @@ const OneToOneChat = () => {
         }
     
         // Now proceed to dispatch the message
+        let postData = {
+            "body": typeMsgPlain,
+            "attachment_ids": attachments,
+            "attachment_tokens": [],
+            "canned_response_ids": [],
+            "message_type": "comment",
+            "partner_ids": [],
+            "subtype_xmlid": "mail.mt_comment",
+            "partner_emails": []
+        }
+        if(replyMsg && replyMsg.id){
+            postData = {
+                ...postData,
+                "parent_id":Number(replyMsg.id),
+            }
+        }
+        
+
+        let mention_ids
+
+        if(mentionedUser && mentionedUser.length > 0){
+            mention_ids = mentionedUser.map(item => {
+                const [partner_id, user_id, partner_name] = item.id.split(',');
+                return {
+                    partner_id: Number(partner_id),
+                    partner_name,
+                    user_id: Number(user_id)
+                };
+            });
+
+            postData = {
+                ...postData,
+                "mention_ids": mention_ids,
+            }
+        }
+
         const obj = {
             "thread_id": Number(params.id),
             "thread_model": "mail.channel",
-            "post_data": {
-                "body": typeMsg,
-                "attachment_ids": attachments,
-                "attachment_tokens": [],
-                "canned_response_ids": [],
-                "message_type": "comment",
-                "partner_ids": [],
-                "subtype_xmlid": "mail.mt_comment",
-                "partner_emails": []
-            }
+            "post_data": postData
         };
+
+        // console.log("mentionedUser",mentionedUser, typeMsgPlain)
     
         // Dispatch the message only after all file uploads are done
         const res = await dispatch(pushMessage(obj));
-        console.log(obj);
+        console.log("mentionedUser",obj);
         setTypeMsg("");
+        setReplyMsg("")
         setSelectedFiles([])
         setPreviews([])
     };
@@ -585,11 +689,21 @@ const OneToOneChat = () => {
          setLeaveModal(true)
          setParticipantsModal(false)
       }
+
+      const onAdminLeaveClick = () => {
+        setAdminLeaveModal(true)
+        setParticipantsModal(false)
+      }
       const onKickClick = (id) => {
          setKickModal(true)
-        //  console.log(id)
+      
         setKickMemberID(id)
-        //  setParticipantsModal(false)
+        
+      }
+
+      const onOwnerTransferClick = (id) => {
+        setOwnerTransferModal(true)
+        setOwnerTransferID(id)
       }
 
       const fetchMembers = async () => {
@@ -607,12 +721,29 @@ const OneToOneChat = () => {
         }
             }
             const res = await dispatch(callChatMembers(obj))
-            console.log("chat members",res)
+            console.log("chat members partners",res)
             if(res.payload && res.payload.channelMembers && res.payload.channelMembers[0][1].length > 0){
-                console.log("chat members", res.payload)
+                console.log("chat members partners", res.payload)
                 setChatMembers(res.payload.channelMembers[0][1])
+                const partners = res.payload.channelMembers[0][1]
+                .map(item => {
+                    const partner = item.persona?.partner;
+                    if (!partner) return null;
+                    
+                    return {
+                    id: String(partner.id)+","+String(partner.user.id)+","+String(partner.name),
+                    display: partner.name,
+                    image: partner.image_1920,
+                    };
+                })
+                .filter(Boolean); // remove nulls
+
+                console.log("partners",partners);
+                setMembersPartners(partners)
                 res.payload.channelMembers[0][1].every((member, index) => {
+                    
                     if(member.persona.partner.owner && member.persona.partner.user.id === currentUserID){
+                    
                         setIsOwner(true)
                         return false
                     }
@@ -668,6 +799,26 @@ const OneToOneChat = () => {
             if(res.payload ){
                 // return navigate('/app') 
                 setKickModal(false)
+                fetchMembers()
+            }
+        } catch (error) {
+            console.log(error)
+        }
+      }
+
+      const transferOwnerFunc = async () => {
+        try {
+            const obj = {
+                "channel_id": Number(params.id), 
+                "partner_id": Number(ownerTransferID) 
+            }
+            console.log(obj)
+            const res = await dispatch(ownerTransfer(obj))
+            console.log("owner transfer",res)
+            if(res.payload ){
+                // return navigate('/app') 
+                setOwnerTransferModal(false)
+                setIsOwner(false)
                 fetchMembers()
             }
         } catch (error) {
@@ -735,9 +886,297 @@ const OneToOneChat = () => {
         }
       }
 
-      useEffect(() => {
-        onMediasClick()
-      },[mediaType])
+      const handleRequestAccept = async () => {
+        const obj = {
+        "channel_id": Number(params.id),
+        "partner_id": Number(currentPartnerID)
+        }
+        try {
+        const res = await dispatch(acceptChatRequest(obj))
+        console.log("accept chat request", res)
+        if(res.payload.isFullFilled){
+            const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.onmouseenter = Swal.stopTimer;
+                toast.onmouseleave = Swal.resumeTimer;
+            }
+            });
+            Toast.fire({
+            icon: "success",
+            title: "Successfully accepted chat request!!"
+            });
+            // setOffset(0)
+            // fetchRequests()
+            // allChatList('reset')
+            fetchChatDetails()
+            setIsRequestedChat(false)
+        }
+        } catch (error) {
+        console.log(error)
+        }
+    }
+    const handleRequestRejected = async () => {
+        const obj = {
+        "channel_id": Number(params.id),
+        "partner_id": Number(currentPartnerID)
+        }
+        try {
+        const res = await dispatch(rejectChatRequest(obj))
+        console.log("reject chat request", res)
+        if(res.payload.isFullFilled){
+            const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.onmouseenter = Swal.stopTimer;
+                toast.onmouseleave = Swal.resumeTimer;
+            }
+            });
+            Toast.fire({
+            icon: "success",
+            title: "Successfully rejected chat request!!"
+            });
+            // setOffset(0)
+            // fetchChatDetails()
+            return navigate("/chat-list")
+        }
+        } catch (error) {
+        console.log(error)
+        }
+    }
+
+    const handleBlock = async () => {
+              
+        if(otherUserData.partner_id){
+        const obj = {
+            "action": "create",
+            "block_partner_id": otherUserData.partner_id
+        }
+
+        // console.log(obj, otherUserData)
+        const res = await dispatch(userBlockUnblock(obj))
+        // console.log("block item",res)
+        
+        if(res.payload.isFullFilled){
+          const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.onmouseenter = Swal.stopTimer;
+              toast.onmouseleave = Swal.resumeTimer;
+            }
+          });
+          Toast.fire({
+            icon: "success",
+            title: `Successfully blocked!!`
+          });
+        //   allChatList('reset')
+        return navigate("/chat-list")
+        }
+        }
+    }
+
+    const getReactionIconsFunc = async () => {
+        try {
+            const res = await dispatch(getReactionIcons())
+
+            console.log("reaction icons", res)
+            if(res.payload.isFullFilled && res.payload.data.results && res.payload.data.results.length > 0){
+                setReactionIcons(res.payload.data.results)
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    const handleReactMessage = async (id,icon) => {
+        
+        const obj = {
+            
+            "message_id": Number(id),
+            "content":icon.name,
+            "react_id":Number(icon.id)
+            
+        }
+
+       
+        try {
+            const res = await dispatch(createReact(obj))
+
+            console.log("create React", res)
+            if(res.payload.isFullFilled){
+                CallApi()
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
+    const handleReactRemove = async (id,icon,newIcon) => {
+    
+        const obj = {
+            
+            "message_id": Number(id),
+            "content":icon.content,
+            "react_id":Number(icon.react_id)
+            
+        }
+
+        console.log(icon)
+
+       
+        try {
+            const res = await dispatch(removeReact(obj))
+
+            console.log("delete React", res)
+            if(res.payload.isFullFilled){
+                // CallApi()
+                handleReactMessage(id,newIcon)
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    const onReactCountClick = async (id) => {
+        
+        const obj = {
+            
+            message_id: Number(id),
+            
+        }
+
+       
+        try {
+            const res = await dispatch(getReactionList(obj))
+
+            console.log("React", res)
+            if(res.payload.isFullFilled){
+                // CallApi()
+                setReactionListIcons(res.payload.data)
+                setReactionListModal(true)
+                setActiveReactionListIcon(res.payload.data[0])
+                setMessageID(id)
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    useEffect(() => {
+    onMediasClick()
+    },[mediaType])
+    useEffect(() => {
+    // console.log("otherUserData", otherUserData)
+    getReactionIconsFunc()
+    },[])
+
+    const fetchReactedUsers = async (reset) => {
+        if (isFetching.current) return; // Avoid duplicate API calls
+        isFetching.current = true;
+        setLoading(true);
+        setOffset(0);
+        const obj = {
+                
+            "message_id": Number(messageID),
+            "react_id": Number(activeReactionListIcon.react_id),
+            offset: reset === 'reset' ? 0 : offset,
+            limit: 10,
+        
+        }
+
+        console.log("reacted users",obj)
+        try {
+            const res = await dispatch(getReactedUsers(obj))
+
+            console.log("reacted users", res)
+            if(res.payload.isFullFilled){
+                // CallApi()
+                setReactedUsers(res.payload.data)
+                // if(reset !== "reset"){
+
+                    setOffset((prevOffset) => prevOffset + limit); // Increase offset
+                // }
+                // }else{
+                //     setOffset(0);
+                // }
+                
+            }
+        } catch (error) {
+            console.log(error)
+        }finally {
+            isFetching.current = false;
+            setLoading(false);
+          }
+    }
+    const loadMore = async () => {
+        if (isFetching.current) return; // Avoid duplicate API calls
+        isFetching.current = true;
+        setLoading(true);
+
+        const obj = {    
+            "message_id": Number(messageID),
+            "react_id": Number(activeReactionListIcon.react_id),
+            offset: offset,
+            limit: limit,
+        }
+
+        try {
+            const res = await dispatch(getReactedUsers(obj));
+            console.log("reacted users",obj)
+            if (res.payload.data && res.payload.data.length > 0) {
+            setReactedUsers((prevData) => {
+                
+                return [...prevData, ...res.payload.data]}); 
+            setOffset((prevOffset) => prevOffset + limit);
+            }
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        } finally {
+            isFetching.current = false;
+            setLoading(false);
+        }
+    };
+
+    const onReplyClick = (msg) => {
+        console.log(msg)
+        setReplyMsg(msg)
+        setReceivedMsg({
+            show: false
+        });
+        setFocusMsg({ show: false })
+    }
+
+    const scrollToMessage = (e,messageId) => {
+        e.stopPropagation()
+        const element = document.getElementById(`msg-${messageId}`);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          // Optional: add a highlight or flash effect
+          element.classList.add('highlighted');
+          setTimeout(() => {
+            element.classList.remove('highlighted');
+          }, 2000);
+        }
+      };
+    useEffect(() => {
+        if(activeReactionListIcon !== "" && messageID !== ""){
+            
+            fetchReactedUsers("reset")
+        }
+    },[activeReactionListIcon])
+
+      
 
       
       
@@ -822,14 +1261,30 @@ const OneToOneChat = () => {
                             if (!msg?.body?.includes('</a>')) {
                                 
                                 return (
-                                    <div className={`${currentUserID === msg?.author?.user_id ? sentMessage : receivedMessage} cursor-pointer`}>
+                                    <div id={`msg-${msg.id}`} className={`${currentUserID === msg?.author?.user_id ? sentMessage : receivedMessage}`}>
                                         <img src={currentUserID === msg?.author?.user_id ? currentImg : otherUserData?.image_1920} width='40px' height='40px' alt="" srcset="" style={{ borderRadius: '50px' }} />
                                         {
                                             multiDelete.show &&
                                             <input type="checkbox" onClick={(e) => chooseMultiText(msg.id, e.target.checked)} />
                                         }
-                                        <div className="receive-msg" >
-                                            <TextCom onClick={() => [currentUserID === msg?.author?.user_id ? setFocusMsg({ ...msg, show: true }) : setReceivedMsg({...msg,show:true})]}>{msg?.body.replace(/<\/?p>/g, '')} </TextCom>
+                                        <div className="receive-msg" onClick={() => [currentUserID === msg?.author?.user_id ? setFocusMsg({ ...msg, show: true }) : setReceivedMsg({...msg,show:true})]}>
+                                            {
+                                                msg.parentMessage && msg.parentMessage.id !== "" && 
+                                                <div className="parent-msg-block" onClick={(e) => scrollToMessage(e,msg.parentMessage.id)}>
+                                                    {
+                                                        msg.parentMessage.attachment_ids && msg.parentMessage.attachment_ids.length > 0 &&
+                                                        <img src={`${window.location.origin}/mail/channel/${params.id}/image/${msg.parentMessage.attachment_ids[0].id}`} />
+                                                    }
+                                                    <div>
+                                                        <TextCom color="black">{msg.parentMessage?.author.name}</TextCom>
+                                                        {/* <TextCom color="black">{msg.parentMessage?.body.replace(/<\/?p>/g, '')}</TextCom> */}
+                                                        <TextCom>{formatMessageWithMentions(msg.parentMessage?.body, msg.mention_ids || [])}</TextCom>
+                                                    </div>
+                                                    
+                                                </div>
+                                            }
+                                            {/* <TextCom >{msg?.body.replace(/<\/?p>/g, '')} </TextCom> */}
+                                            <TextCom>{formatMessageWithMentions(msg.body, msg.mention_ids || [])}</TextCom>
                                             
                                             {
                                                 // console.log("attachment",msg.body, msg.attachment_ids)
@@ -859,6 +1314,39 @@ const OneToOneChat = () => {
                                             }
                                             
                                         </div>
+                                        {
+                                            currentUserID !== msg?.author?.user_id && 
+                                            <div className="d-flex gap-2 align-items-center">
+                                                <div className="msg-react-trig-container">
+                                                    <div 
+                                                        className="msg-react-trig cursor-pointer" 
+                                                        onClick={() => toggleIcons(i)}
+                                                    >
+                                                        {
+                                                            msg.already_react ? <IoIosHeart color="#D4AF37" size="20" /> : <IoIosHeartEmpty color="#D4AF37" size="20" />
+                                                        }
+                                                        
+                                                    </div>
+                                                    {visibleIndex === i && reactionIcons.length > 0 && (
+                                                        <div className="msg-react-icons">
+                                                            {
+                                                                reactionIcons.map((icon,index) => {
+                                                                    return <p className="cursor-pointer" onClick={() => {
+                                                                        if(msg.already_react){
+                                                                            handleReactRemove(msg.id,msg.react_info,icon)
+                                                                        }else{
+                                                                            handleReactMessage(msg.id,icon)
+                                                                        }
+                                                                    }}>{icon.name}</p>
+                                                                })
+                                                            }
+                                                            
+                                                        </div>
+                                                    )}
+                                                </div>
+                                                {msg.total_react_count && msg.total_react_count > 0 ? <TextCom color='#D4AF37' className="cursor-pointer" onClick={() => onReactCountClick(msg.id)}>{msg.total_react_count}</TextCom> : ""}
+                                            </div>
+                                        }
                                         {
                                         //    console.log("check seen",aldySeenId?.toString(), Number(msg.author.user_id) === Number(currentUserID))
                                         (msg.seen_ids.length > 0 && Number(msg.author.user_id) === Number(currentUserID) && i === uniqueMsg.length - 1) ?
@@ -890,29 +1378,78 @@ const OneToOneChat = () => {
             <div className="image-preview-container" style={{ display: 'flex', flexWrap: 'wrap' }}>
                 {previews.map(renderPreview)}
             </div>
+            {
+                isRequestedChat ? 
+                 <div className="chat-request-prompt d-flex align-items-center flex-column">
+                
+                <TextCom color='#D4AF37' size="16" className="text-center">If you accept, Mg Mg will be able to call and message you. And he may see info like your Active, Offline status.</TextCom>
+                <div className="d-flex gap-3 align-items-center justify-content-center mt-2">
+                    <ButtonCom bgColor="#D4AF37" onClick={() => handleRequestAccept()}>Accept</ButtonCom>
+                    <ButtonCom bgColor="transparent" bordercolor="#D4AF37" color="#D4AF37" size={16} onClick={() => handleRequestRejected()}>Delete</ButtonCom>
+                    <ButtonCom bgColor="transparent" bordercolor="#D4AF37" color="#D4AF37" size={16} onClick={() => handleBlock()}>Block</ButtonCom>
+                </div>
+            </div> 
+            :
             <div className="message-func d-flex align-items-center">
-                {
-                    multiDelete.show ?
-                        <div className="d-flex justify-content-center w-100 align-items-center gap-4">
-                            <ButtonCom onClick={() => setMultiDelete({ show: false, data: [] })}>Cancel</ButtonCom>
-                            <ButtonCom onClick={() => multiDeleteForEveryOne()}>Delete Selected Message</ButtonCom>
-                        </div>
-                        :
-                        <div style={{opacity : disableKeyboard ? "0.4" : "1"}} className="d-flex align-items-center justify-content-between w-100 px-3">
-                        
-                            <label className="file-select px-3" for="file">
-                                <FaImage fill="#D4AF37" size={30} className="file-select-icon"/>
-                                <input type="file" id="file" accept="image/*,video/*" multiple onChange={handleFileChange}/>  
-                            </label>
-                            <div className="input-style" >
-                                
-                                <input type="text" onFocus={handleFocus}
-                                onBlur={handleBlur} placeholder="Aa"  disabled={disableKeyboard} value={typeMsg} onKeyDown={(e) => handleKeyPress(e)} onChange={(e) => setTypeMsg(e.target.value)} />
+            {
+                multiDelete.show ?
+                    <div className="d-flex justify-content-center w-100 align-items-center gap-4">
+                        <ButtonCom onClick={() => setMultiDelete({ show: false, data: [] })}>Cancel</ButtonCom>
+                        <ButtonCom onClick={() => multiDeleteForEveryOne()}>Delete Selected Message</ButtonCom>
+                    </div>
+                    :
+                    <div style={{opacity : disableKeyboard ? "0.4" : "1"}} className="d-flex align-items-center justify-content-between w-100 px-3 position-relative">
+                        {
+                            replyMsg && replyMsg !== "" && 
+                            <div className="position-absolute reply-msg-block">
+                                <TextCom className="">Replying to <b>"{replyMsg?.body.replace(/<\/?p>/g, '')}"</b></TextCom>
+                                <MdCancel className="cursor-pointer" onClick={() => setReplyMsg("")}/>
                             </div>
-                            <IoIosSend fill="#D4AF37" size={30} onClick={() => submitMsg()} />
+                        }
+                        <label className="file-select px-3" for="file">
+                            <FaImage fill="#D4AF37" size={30} className="file-select-icon"/>
+                            <input type="file" id="file" accept="image/*,video/*" multiple onChange={handleFileChange}/>  
+                        </label>
+                        <div className="input-style" >
+                        {
+                            chatDetails &&
+                            chatDetails.channels[0].channel.channel_type === "channel" ? 
+                                <MentionsInput color="#D4AF37" onFocus={handleFocus}
+                                onBlur={handleBlur} placeholder="Aa" allowSuggestionsAboveCursor={true}  disabled={disableKeyboard} value={typeMsg} onKeyDown={(e) => handleKeyPress(e)} onChange={(event, newValue, newPlainTextValue, mentions) => {
+                                console.log(newValue, newPlainTextValue, mentions,chatMembersPartners)
+                                setTypeMsg(event.target.value)
+                                setTypeMsgPlain(newPlainTextValue)
+                              //   setEditPlainText(newPlainTextValue)
+                                // let mentioned_users = []
+                                // if(mentions && mentions.length > 0){
+                                //   mentioned_users = [...mentioned_users,...mentions.map(mention => mention.id)];
+                                //   mentioned_users = [...new Set(mentioned_users)]
+                                // }
+                                // setMentionedUsers(mentioned_users)
+                                setMentionedUsers(mentions)
+                                console.log("mention", mentions)
+                                }} className="text-area" style={{width : "100%",color:"#D4AF37"}}>
+                                <Mention data={chatMembersPartners} renderSuggestion={(suggestion, search, highlightedDisplay, index, focused) => {
+                                    console.log("highlightedDisplay",suggestion)
+                                    return <div className="mb-2">
+                                        <img src={suggestion.image} width="30px" height="30px" style={{borderRadius:'50px'}} alt="" />
+                                        {highlightedDisplay}</div>
+                                }} markup='@[__display__](__id__)' appendSpaceOnAdd = 'true' displayTransform={(id, display) => {return `@${display}`}}/>
+                              </MentionsInput>
+                            :
+                            <input type="text" onFocus={handleFocus}
+                            onBlur={handleBlur} placeholder="Aa"  disabled={disableKeyboard} value={typeMsg} onKeyDown={(e) => handleKeyPress(e)} onChange={(e) => setTypeMsg(e.target.value)} />
+                        }
+                            
+
+                        
                         </div>
+                        <IoIosSend fill="#D4AF37" size={30} onClick={() => submitMsg()} />
+                    </div>
                 }
             </div>
+            }
+            
 
             {/* <div className="chat-request-prompt d-flex align-items-center flex-column">
                 
@@ -937,6 +1474,7 @@ const OneToOneChat = () => {
             >
                 <div className="modalForm">
                 <div className="d-flex flex-column gap-4">
+                <ButtonCom onClick={()=>{onReplyClick(receiveMsg)}}>Reply</ButtonCom>
                 <ButtonCom onClick={()=>[copyToClipboard(receiveMsg?.body.replace(/<\/?p>/g, ''))]}>Copy</ButtonCom>
                 <ButtonCom onClick={() => requestHideMessage()}>Hide</ButtonCom>
                     </div>
@@ -988,6 +1526,7 @@ const OneToOneChat = () => {
 
                             </> :
                             <div className="d-flex flex-column gap-4">
+                                <ButtonCom onClick={()=>{onReplyClick(focusMsg)}}>Reply</ButtonCom>
                                 <ButtonCom onClick={()=>[copyToClipboard(focusMsg?.body.replace(/<\/?p>/g, ''))]}>Copy</ButtonCom>
                                 <ButtonCom onClick={() => setUpdateMsg({ show: true, text: focusMsg.body.replace(/<\/?p>/g, '') })}>Edit</ButtonCom>
                                 <ButtonCom onClick={() => deleteOnlyme()}>Delete For Me</ButtonCom>
@@ -1027,14 +1566,27 @@ const OneToOneChat = () => {
                               <TextCom color='#D4AF37'>{person.persona.partner.name}</TextCom>
                               {
                                 person.persona.partner.owner &&
+                                <>
                                 <TextCom color='red'>(owner)</TextCom>
+                                
+                                </>
                               }
                               
                               </Link>
                               {
+                                person.persona.partner.owner && person.persona.partner.user.id === currentUserID &&
+                                <ButtonCom onClick={() => onAdminLeaveClick()}>Leave</ButtonCom>
+                              }
+                              {
                                 
                               isOwner ?
-                              person.persona.partner.user.id !== currentUserID && <ButtonCom onClick={() => onKickClick(person.persona.partner.id)}>Kick</ButtonCom>
+                              
+                              person.persona.partner.user.id !== currentUserID && 
+                              <div className="d-flex align-items-center gap-2">
+                                  <ButtonCom onClick={() => onOwnerTransferClick(person.persona.partner.id)}>Transfer</ButtonCom>
+                                  <ButtonCom onClick={() => onKickClick(person.persona.partner.id)}>Kick</ButtonCom>
+                                  
+                              </div>
                                 :
                                 person.persona.partner.user.id === currentUserID && <ButtonCom onClick={() => onLeaveClick()}>Leave</ButtonCom>
                                 
@@ -1065,6 +1617,44 @@ const OneToOneChat = () => {
                     <div className="mt-3 d-flex justify-content-center align-items-center gap-3" style={{height : "100px", overflow : "auto"}}>
                         <ButtonCom className="py-2 px-4" onClick={() => setLeaveModal(false)}>No</ButtonCom>
                         <ButtonCom className="py-2 px-4" onClick={() => leaveMemberFunc()}>Yes</ButtonCom>
+                    </div>
+                </div>
+
+            </PureModal>
+
+            <PureModal
+                replace={true}
+                isOpen={adminLeaveModal}
+                scrollable={true}
+                onClose={() => {
+                    setAdminLeaveModal(false);
+                    return true;
+                }}
+            >
+                <div className="modalForm">
+                    <TextCom color='#D4AF37'>You will have to transfer group owner to be able to leave.</TextCom>
+                    <div className="mt-3 d-flex justify-content-center align-items-center gap-3" >
+                        <ButtonCom className="py-2 px-4" onClick={() => setAdminLeaveModal(false)}>Close</ButtonCom>
+                        
+                    </div>
+                </div>
+
+            </PureModal>
+
+            <PureModal
+                replace={true}
+                isOpen={ownerTransferModal}
+                scrollable={true}
+                onClose={() => {
+                    setOwnerTransferModal(false);
+                    return true;
+                }}
+            >
+                <div className="modalForm">
+                    <TextCom color='#D4AF37'>Transfer group ownership to this user?</TextCom>
+                    <div className="mt-3 d-flex justify-content-center align-items-center gap-3" >
+                        <ButtonCom className="py-2 px-4" onClick={() => setOwnerTransferModal(false)}>No</ButtonCom>
+                        <ButtonCom className="py-2 px-4" onClick={() => transferOwnerFunc()}>Yes</ButtonCom>
                     </div>
                 </div>
 
@@ -1178,6 +1768,57 @@ const OneToOneChat = () => {
                             :
                             <></>
                         }
+                    </div>
+                </div>
+
+            </PureModal>
+
+            <PureModal
+                replace={true}
+                isOpen={reactionListModal}
+                scrollable={true}
+                onClose={() => {
+                    setReactionListModal(false);
+                    return true;
+                }}
+            >
+                
+                <div className="modalForm small-padding">
+                    <TextCom color='#D4AF37' className="text-center">Message Information</TextCom>
+                    <div className="d-flex gap-2 align-items-center mt-3">
+                        {
+                            reactionListIcons && reactionListIcons.length >0 && reactionListIcons.map((icon,index) => {
+                                return (
+                                    <div onClick={() => {
+                                        setActiveReactionListIcon(icon)
+                                        
+                                        }} className={`d-flex gap-2 align-items-center reacted-list-icon cursor-pointer ${icon.react_id === activeReactionListIcon.react_id ? "active" : ""}`}>
+                                        <p>{icon.content}</p>
+                                        <p>{icon.count}</p>
+                                    </div>
+                                )
+                            })
+                        }
+                        
+                    </div>
+                    <div className="mt-3">
+                        {
+                            reactedUsers && reactedUsers.length > 0 && reactedUsers.map((user) => {
+                                return(
+                                    <Link to={`/profile/${user.user_id}/${user.partner_id}`} className="reacted-user mb-2">
+                                        <div className="reacted-user-profile">
+                                            <img src={user.image} />
+                                            <p>{user.partner_name}</p>
+                                        </div>
+                                        <p>{activeReactionListIcon.content}</p>
+                                    </Link>
+                                )
+                            })
+                        }
+                        <TextCom color={'#D4AF37'} size={'18'} onClick={loadMore} disabled={loading} className="text-center">
+                        {loading ? "Loading..." : "Load More"}
+                        </TextCom>
+                        
                     </div>
                 </div>
 
