@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledNotificationsRoot = styled.section`
-background-color: #323232;
+background-color: ${({ theme }) =>  `${theme.superbgColor}`};
 min-height: 93.5vh;
 overflow-x:hidden;
 overflow-y: scroll;
@@ -11,23 +11,23 @@ overflow-y: scroll;
 .outlet{
   padding-right:0;
   padding-left:0;
-  background-color :black;
+  background-color :${({ theme }) =>  `${theme.bgColor}`};
   overflow-y:scroll;
   &::-webkit-scrollbar {
     display: none;
 }
     h1{
         padding : 20px;
-        color : #D4AF37;
+        color : ${({ theme }) =>  `${theme.textColor}`};
         font-size : 30px;
     }
     .noti-list{
       padding : 20px;
       .noti-item{
         margin-bottom : 20px;
-        background-color : #D4AF37;
+        background-color : ${({ theme }) =>  `${theme.primary}`};
         &:hover{
-          background-color : #f0c435;
+          background-color : ${({ theme }) =>  `${theme.primary}`};
         }
         border-radius : 5px;
         padding : 10px;
@@ -42,40 +42,46 @@ overflow-y: scroll;
 }
 .navbar{
   /* position: absolute; */
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   padding: 10px;
   margin-bottom: 8px;
   /* z-index: 2; */
   /* width: 100%; */
   .search{
-    background-color: #E8E9E8;
+    
     display: flex;
     border-radius: 3px;
     padding: 4px 8px;
+    button{
+      background-color: ${({ theme }) =>  `${theme.superbgColor}`};
+      margin-left : 10px;
+    }
   }
   input{
       color: black;
       border:0;
-      background-color: transparent;
+      border-radius : 5px;
+      background-color: #fff;
+      padding : 5px 15px;
       width: 100%;
       &:focus-visible{
         outline: none !important;
       }
       &::placeholder{
-        /* color: #D4AF37 !important; */
+       
         opacity: 1 !important;
       }
     }
 }
 .profile{
-  background-color: black;
+  background-color: ${({ theme }) => `${theme.bgColor}`};
   border-radius: 4px;
   padding: 12px;
   padding-left: 20px;
   margin-bottom: 10px;
 }
 .menu{
-  background-color: black;
+  background-color: ${({ theme }) => `${theme.bgColor}`};
   border-radius: 4px;
   padding: 10px;
   font-size: 20px;
@@ -108,8 +114,16 @@ overflow-y: scroll;
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background-color: #D4AF37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
     }
   }
+}
+
+.theme-select{
+  background-color : transparent;
+  border : ${({ theme }) =>  `1px solid ${theme.textColor}`};
+  color : ${({ theme }) =>  `${theme.textColor}`};
+  width : 100px;
+  border-radius: 5px;
 }
 `

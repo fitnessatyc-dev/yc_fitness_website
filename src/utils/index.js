@@ -1,3 +1,5 @@
+import Swal from "sweetalert2";
+
 export const DelBackSlahN = (data) => {
   return data.split('\n\n')
 }
@@ -20,6 +22,21 @@ export const  copyToClipboard = (text)=> {
   navigator.clipboard.writeText(text)
       .then(() => {
           console.log('Text copied to clipboard successfully.');
+          const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+              toast.onmouseenter = Swal.stopTimer;
+              toast.onmouseleave = Swal.resumeTimer;
+            }
+          });
+          Toast.fire({
+            icon: "success",
+            title: 'Text copied to clipboard successfully.'
+          });
       })
       .catch(err => {
           console.error('Failed to copy text to clipboard:', err);

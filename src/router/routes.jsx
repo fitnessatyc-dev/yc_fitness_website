@@ -1,8 +1,5 @@
 import { createBrowserRouter, RouterProvider, createRoutesFromElements, Route } from 'react-router-dom'
 import Root, { loader as rootLoader, action as rootAction, } from "../page/root";
-// import Contact ,{loader as contactLoader, action as contactAction,}from "../page/contact";
-// import EditContact,{action as editAction,} from "../page/edit";
-// import { action as destroyAction } from "../page/destroy";
 import Index from "../page/index";
 import ErrorPage from '../error-page';
 import Register from '../page/register';
@@ -15,14 +12,13 @@ import ForgotPassword from '../page/forgotPassword';
 import { PrivacyAndTerms } from '../page/privacyAndTerms';
 import { MessageList, OneToOneChat } from '../page/message';
 import Notifications from '../page/notifications';
-// import { Search } from '../page/feed/search';
-// import { ShopRatings } from '../page/feed/shopRatings';
+import AppLayout from '../page/AppLayout';
 
 export const router = createBrowserRouter(createRoutesFromElements(
   <>
     <Route
       path="/"
-      element={<Root />}
+      element={<AppLayout><Root /></AppLayout>}
       loader={rootLoader}
       action={rootAction}
       errorElement={<ErrorPage />}
@@ -46,47 +42,11 @@ export const router = createBrowserRouter(createRoutesFromElements(
           path="message/:id"
           element={<OneToOneChat/>}
         />
-        
-
-        {/* <Route
-        path="bank-info"
-        element={< BankInfoPage/>}
-        loader={bankInfoLoader}
-        action={contactAction}
-      /> */}
-        {/* <Route
-        path="memberplan"
-        element={< MemberPlan/>}
-        loader={contactLoader}
-        action={contactAction}
-      /> */}
-        {/* <Route
-        path="membertype-leave"
-        element={< MemberTypeLeave/>}
-        loader={contactLoader}
-        action={contactAction}
-      /> */}
-        {/* <Route
-        path="contacts/:contactId"
-        element={<Contact />}
-        loader={contactLoader}
-        action={contactAction}
-      />
-      <Route
-        path="contacts/:contactId/edit"
-        element={<EditContact />}
-        loader={contactLoader}
-        action={editAction}
-      />
-      <Route
-        path="contacts/:contactId/destroy"
-        action={destroyAction}
-      /> */}
       </Route>
     </Route>
     <Route
       path="/app"
-      element={<FeedRoot />}
+      element={<AppLayout><FeedRoot /></AppLayout>}
       loader={FeedRootloader}
       // action={rootAction}
       errorElement={<ErrorPage />}
@@ -235,7 +195,7 @@ export const router = createBrowserRouter(createRoutesFromElements(
     </Route>
     <Route
       path='/profile'
-      element={<ProfileRoot />}
+      element={<AppLayout><ProfileRoot /></AppLayout>}
       loader={FeedRootloader}
       errorElement={<ErrorPage />}
     >
@@ -281,11 +241,11 @@ export const router = createBrowserRouter(createRoutesFromElements(
     </Route>
     <Route
       path='/post'
-      element={<FeedRoot />}
+      element={<AppLayout><FeedRoot /></AppLayout>}
       errorElement={<ErrorPage />}
     >
       <Route errorElement={<ErrorPage />}>
-        <Route index element={<FeedHome />} />
+        {/* <Route index element={<FeedHome />} /> */}
         <Route
           path="post-detail/:postID"
           element={<PostDetail />}
@@ -297,11 +257,11 @@ export const router = createBrowserRouter(createRoutesFromElements(
     </Route>
     <Route
           path="notifications"
-          element={<Notifications />}
+          element={<AppLayout><Notifications /></AppLayout>}
         />
     <Route
         path="chat-list"
-        element={<MessageList />}
+        element={<AppLayout><MessageList /></AppLayout>}
       />
   </>
 )

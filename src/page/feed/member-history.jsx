@@ -6,6 +6,7 @@ import { useDispatch } from "react-redux";
 import { getAllShopList, getAllShopPostList, getHistory, getShopReviews } from "../../store/shop/shopSlice";
 import { ImStarFull } from "react-icons/im";
 import { ImStarEmpty } from "react-icons/im";
+import { useTheme } from "styled-components";
 
 const MemberHistory = () => {
   const navigate = useNavigate()
@@ -15,6 +16,7 @@ const MemberHistory = () => {
   const [history, setHistory] = useState([])
   const [filter, setFilter] = useState('latest')
   const stars = Array.from({ length: 5 });
+  const theme = useTheme();
 
   
   async function fetchHistory() {
@@ -48,11 +50,11 @@ const MemberHistory = () => {
           <div className="col-md-8 px-0">
             <div className="shopdetail">
               <div className="d-flex justify-content-start align-items-center">
-                <TextCom color={'#D4AF37'} size={24}>Member History</TextCom>
+                <TextCom color={theme.textColor} size={24}>Member History</TextCom>
               </div>
               
               <div>
-                <select onChange={(e) => setFilter(e.target.value)} style={{backgroundColor : "transparent", color : 'white', border : '2px solid #D4AF37'}} className="rounded p-1 my-3">
+                <select onChange={(e) => setFilter(e.target.value)} style={{backgroundColor : "transparent", color : `${theme.textColor}`, border : `2px solid ${theme.primary}`}} className="rounded p-1 my-3">
                   <option value='latest' style={{color : "black"}}>Latest</option>
                   <option value='oldest' style={{color : "black"}}>Oldest</option>
                 </select>
@@ -62,9 +64,9 @@ const MemberHistory = () => {
                 <table>
                   <thead>
                     <tr>
-                      <th>Member Level</th>
-                      <th>Duration</th>
-                      <th>Start Date</th>
+                      <th style={{color : `${theme.textColor}`}}>Member Level</th>
+                      <th style={{color : `${theme.textColor}`}}>Duration</th>
+                      <th style={{color : `${theme.textColor}`}}>Start Date</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -73,14 +75,14 @@ const MemberHistory = () => {
                       history.map((history,index) => {
                         return ( 
                           <tr>
-                            <td>{history.member_plan_id.member_type}</td>
-                            <td>{history.duration_id.name}</td>
-                            <td>{history.date}</td>
+                            <td style={{color : `${theme.textColor}`}}>{history.member_plan_id.member_type}</td>
+                            <td style={{color : `${theme.textColor}`}}>{history.duration_id.name}</td>
+                            <td style={{color : `${theme.textColor}`}}>{history.date}</td>
                           </tr>
                         )
                       })
                       :
-                      <TextCom color={'#D4AF37'} size={20}>No History</TextCom>
+                      <TextCom color={theme.textColor} size={20}>No History</TextCom>
                     }
                   </tbody>
                 </table>

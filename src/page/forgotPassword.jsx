@@ -14,6 +14,7 @@ import 'intl-tel-input/build/css/intlTelInput.css'
 import intlTelInput from 'intl-tel-input';
 import { AiOutlineMail } from 'react-icons/ai';
 import Swal from 'sweetalert2';
+import { useTheme } from 'styled-components';
 
 export default function ForgotPassword() {
   const dispatch = useDispatch();
@@ -23,6 +24,7 @@ export default function ForgotPassword() {
     setNewpassword: "",
     otp: ""
   })
+  const theme = useTheme();
   const [registerWith, setRegisterWith] = useState('phone')
   const [checkForgotOrResetPass, setCheckForgotOrResetPass] = useState(true);
   const [apiCall, setapiCall] = useState(false)
@@ -156,14 +158,14 @@ export default function ForgotPassword() {
           }
           <div className="middle-text">
             <div className='form-style'>
-              <TextCom align='center' fontfamily='Times New Roman' color='#D4AF37' size='30' className={'mb-4'}>
+              <TextCom align='center' fontfamily='Times New Roman' color={theme.primary} size='30' className={'mb-4'}>
                 Forgot Password
               </TextCom>
               <div className='d-flex justify-content-center align-items-center gap-4 mb-3'>
-                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : theme.primary,color : "black"} : {color : 'white'}}>
                   Reset with Phone
                 </div>
-                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : theme.primary,color : "black"} : {color : 'white'}}>
                   Reset with Email
                 </div>
               </div>

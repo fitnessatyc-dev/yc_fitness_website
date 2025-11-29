@@ -7,14 +7,17 @@ import { ImStarFull } from "react-icons/im";
 import { ImStarEmpty } from "react-icons/im";
 import { AiFillMessage } from "react-icons/ai";
 import SweetAlert2 from "react-sweetalert2";
-import { useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { FaArrowLeftLong } from "react-icons/fa6";
+import { useTheme } from "styled-components";
 
 const ShopItemDetail = () => {
   const shopItemData = useSelector((state) => state.shopSlice.getAllShopPostList_data.data.results);
   const { partnerID, shopItemID } = useParams();
   const location = useLocation();
   const [shopDetails, setShopDetails] = useState({})
+  const theme = useTheme();
 
   const ShowSpecificShopList = () => {
     console.log('first')
@@ -48,8 +51,12 @@ const ShopItemDetail = () => {
         <div className="row">
           <div className="col-md-8 px-0">
             <div className="shop-item-detail">
+              <Link to={'/app/shop'} className='back-button'>
+                <FaArrowLeftLong />
+                <span>Back</span>
+              </Link>
               <div className="d-flex justify-content-start align-items-center">
-                <TextCom color={'#D4AF37'} size={24}>Shop</TextCom>
+                <TextCom color={theme.textColor} size={24}>Shop</TextCom>
               </div>
               {/* <ShopHeader ownerName={location?.state?.ownerName} partnerID={partnerID} /> */}
               {ShowSpecificShopList()}

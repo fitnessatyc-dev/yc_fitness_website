@@ -14,6 +14,7 @@ import { useDispatch } from "react-redux"
 import { useState } from "react"
 import { PostMemberPlan } from "../../../store"
 import Swal from "sweetalert2"
+import { useTheme } from "styled-components"
 
 const UMP6 = () => {
   const navigate = useNavigate()
@@ -22,6 +23,7 @@ const UMP6 = () => {
     last_ideal_weight: null,
     attention_area: null,
   })
+  const theme = useTheme()
 
   const ControlValue = (name, value) => {
     setData({ ...data, [name]: value.length > 0 ? value : null })
@@ -42,26 +44,26 @@ const UMP6 = () => {
   }
   const ChangeRoute = () => {
     const NotHaveNull = Object.values(data).every(x => x !== null)
-    if (NotHaveNull) {
+    // if (NotHaveNull) {
       dispatch(PostMemberPlan(data))
       navigate('/app/ump-7')
-    } else {
-      const Toast = Swal.mixin({
-        toast: true,
-        position: "top-end",
-        showConfirmButton: false,
-        timer: 3000,
-        timerProgressBar: true,
-        didOpen: (toast) => {
-          toast.onmouseenter = Swal.stopTimer;
-          toast.onmouseleave = Swal.resumeTimer;
-        }
-      });
-      Toast.fire({
-        icon: "error",
-        title: "Please check one of Each side!"
-      });
-    }
+    // } else {
+    //   const Toast = Swal.mixin({
+    //     toast: true,
+    //     position: "top-end",
+    //     showConfirmButton: false,
+    //     timer: 3000,
+    //     timerProgressBar: true,
+    //     didOpen: (toast) => {
+    //       toast.onmouseenter = Swal.stopTimer;
+    //       toast.onmouseleave = Swal.resumeTimer;
+    //     }
+    //   });
+    //   Toast.fire({
+    //     icon: "error",
+    //     title: "Please check one of Each side!"
+    //   });
+    // }
   }
   return (
     <StyledUMP2>
@@ -73,7 +75,7 @@ const UMP6 = () => {
           <div className="col-md-6">
             <div className="physical ump6">
 
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>When was the last time you were
+              <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>When was the last time you were
                 at your ideal weight?</TextCom>
               <div className="d-flex justify-content-center align-items-center">
                 <UMPTab img={UMP61} imgwidth='75' imgheight='75' text='' note='' className={'w-100'} />
@@ -104,7 +106,7 @@ const UMP6 = () => {
             <div className="preferred ump6 ump6-bodypart position-relative">
               <div className="d-flex flex-column justify-content-center align-items-center">
 
-                <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Choose body part you want to play</TextCom>
+                <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>Choose body part you want to play</TextCom>
                 <div className="d-flex justify-content-center align-items-center">
                   <div className="position-relative body-responsive">
                     <div className="something">

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledWorkout = styled.section`
-background-color: black;
+background-color: ${({ theme }) =>  `${theme.bgColor}`};
 border-radius: 4px;
 padding: 20px;
 padding-top: 30px;
@@ -17,12 +17,12 @@ overflow-y: scroll;
 }
 .workout-tab{
   .tab-button{
-    color: #D4AF37;
+    color: ${({ theme }) =>  `${theme.textColor}`};
   }
 }
 .workout-video{
   cursor: pointer;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding: 10px;
   display: flex;
   justify-content: start;
@@ -48,5 +48,29 @@ overflow-y: scroll;
 }
 .pure-modal{
   width: unset
+}
+
+.back-button{
+  color: ${({ theme }) =>  `${theme.textColor}`};
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+  .workout-name{
+  width: 100px;             
+  white-space: nowrap;       
+  overflow: hidden;          
+  text-overflow: ellipsis;
+}
+
+.workout-info-trigger{
+  cursor : pointer;
+}
+  .workout-info-modal{
+  max-width : 400px;
+  background: #D4AF37;
+    padding: 10px;
+    border-radius: 10px;
 }
 `

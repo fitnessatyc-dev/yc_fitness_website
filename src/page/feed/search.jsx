@@ -12,6 +12,7 @@ import { getMainPost, getReportCategory } from "../../store";
 import WebSocketManager from "../../component/SocketController";
 import { AiOutlineSearch } from "react-icons/ai";
 import { BsThreeDotsVertical } from "react-icons/bs";
+import { useTheme } from "styled-components";
 const Search = () => {
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.auth.user_data);
@@ -26,7 +27,7 @@ const Search = () => {
   const [category,setCategory] = useState('home')
   // const webSocketManager = WebSocketManager()
 
-  
+  const theme = useTheme();
 
   useEffect(() => {
     location.state ? setpopup(true) : setpopup(false)
@@ -70,26 +71,41 @@ const Search = () => {
   useEffect(() => {
     apiCalling()
     reportCategoryCalling()
-    // offsetChange()
-      checkScroll();
-    // webSocketManager.connect('09951385842','admin')
-
-    // webSocketManager.addMessageHandler((data)=>{
-    //   console.log(data,'event')
+    checkScroll();
+    // document.querySelector("#post-search button").addEventListener("click" , function (){
+    //   const searchInput = document.querySelector("#post-search input").value
+    //   // console.log(searchInput)
+    //   setOffset(0)
+    //   setPostList([])
+    //   apiCalling(searchInput)
+      
     // })
-      // if( webSocketManager.websocket!== null) {
-      //   webSocketManager.websocket.onmessage = (event) => {
-      //  console.log('event',event)
-      // }
-      // };
-      document.querySelector("#post-search button").addEventListener("click" , function (){
-        const searchInput = document.querySelector("#post-search input").value
-        // console.log(searchInput)
-        setOffset(0)
-        setPostList([])
-        apiCalling(searchInput)
-        
-      })
+    const button = document.querySelector("#post-search button");
+    const input = document.querySelector("#post-search input");
+
+    const handler = () => {
+      const searchInput = input.value.trim();
+      setOffset(0)
+      setPostList([])
+      apiCalling(searchInput)
+    };
+
+    // Add click listener
+    button.addEventListener("click", handler);
+
+    // Add Enter key listener
+    const keyHandler = (e) => {
+      if (e.key === "Enter") {
+        handler();
+      }
+    };
+    input.addEventListener("keydown", keyHandler);
+
+    // Cleanup
+    return () => {
+      button.removeEventListener("click", handler);
+      input.removeEventListener("keydown", keyHandler);
+    };
   }, [])
 
   // useEffect(()=>{
@@ -136,7 +152,7 @@ const Search = () => {
       <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
         <div className="d-flex justify-content-start align-items-center gap-3">
           <img src={img} alt="" />
-          <TextCom color={'#D4AF37'}>{name}</TextCom>
+          <TextCom color={theme.textColor}>{name}</TextCom>
         </div>
         <div className={`${online ? 'green' : 'red'}`}></div>
       </div>
@@ -159,14 +175,14 @@ const Search = () => {
                   // value={search}
                   // onChange={(e) => setSearch(e.target.value)}
                 />
-                <button><AiOutlineSearch fill="#D4AF37" size={30} /></button>
+                <button><AiOutlineSearch fill={theme.textColor} size={30} /></button>
               </div>
             </div>
 
             <div className="addPost ">
               <div className="d-flex align-items-center justify-content-between">
-                <TextCom size={20} color="#D4AF37">Accounts</TextCom>
-                <Link to='/app/searchAll' style={{color : '#D4AF37'}} color="#D4AF37">See All</Link>
+                <TextCom size={20} color={theme.textColor}>Accounts</TextCom>
+                <Link to='/app/searchAll' style={{color : theme.textColor}} color={theme.textColor}>See All</Link>
               </div>
               <div className="accounts-list-container mt-3">
                   <div className="account">
@@ -256,14 +272,14 @@ const Search = () => {
                 postList && postList.length > 0 ? postList.map((item, idx) => (
                   <Post item={item} sharepost={item?.share_post_id?.id !== null ? true : false} loggedPartnerID={userData.partner_id} sendCreated={setSendCreated} apiCalling={apiCalling} setOffset={setOffset} setPostList={setPostList} setCategory={setCategory}/>
                 )) :
-                <TextCom color={'#D4AF37'} size={22} align={'center'} className='mb-1'>No Posts Found!!</TextCom>
+                <TextCom color={theme.textColor} size={22} align={'center'} className='mb-1'>No Posts Found!!</TextCom>
               }
 
               <div className="d-flex justify-content-center align-items-center w-100" >
               <div class="loader" />
               </div>
               <div class="target" id="target">
-                <TextCom color={'#D4AF37'} size={22} ></TextCom>
+                <TextCom color={theme.textColor} size={22} ></TextCom>
                 </div>
               {/* <Post />
               <Post />

@@ -1,9 +1,7 @@
-import React, { Suspense, useEffect } from 'react'
+import React, { Suspense, useEffect, useState } from 'react'
 import { initializeApp } from 'firebase/app';
-// import { MessagePayload, deleteToken, getMessaging, getToken, onMessage } from 'firebase/messaging';
-// import { firebaseConfig, vapidKey } from '../config';
 import ReactDOM from 'react-dom/client'
-import { Provider } from 'react-redux';
+import { Provider, useSelector } from 'react-redux';
 import { store, persist } from './store/store';
 import { PersistGate } from 'redux-persist/integration/react';
 import RouteController from './router';
@@ -12,30 +10,38 @@ import "react-responsive-carousel/lib/styles/carousel.min.css";
 import "react-toastify/dist/ReactToastify.css";
 import './index.css'
 import FirebaseToast from './component/firebaseToast';
-// const theme = createTheme({
-//   palette: {
-//     primary: '#D4AF37',
-//     secondary: purple,
-//   },
-// });
-// initializeApp(firebaseConfig);
-// Polyfill for `global` in the browser
-// if (typeof global === 'undefined') {
-//   var global = window;
-// }
+import { ThemeProvider } from 'styled-components';
+import { lightTheme, darkTheme, pinkTheme } from './utils/theme';
+import AgoraRTC, { AgoraRTCProvider } from "agora-rtc-react";
+const client = AgoraRTC.createClient({ mode: "rtc", codec: "vp8" });
+
+const Root = () => {
+  const theme = useSelector((state) => state.theme.current);
+
+
+  return (
+   
+      <ThemeProvider theme={theme === 'light' ? lightTheme : theme === 'dark' ? darkTheme  : pinkTheme }>
+        <Suspense fallback={''}>
+          
+            <PersistGate persistor={persist}>
+             
+              <FirebaseToast />
+              <RouteController />
+            </PersistGate>
+          
+        </Suspense>
+      </ThemeProvider>
+   
+  );
+};
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  
-  <React.StrictMode >
-    {/* <ThemeProvider theme={theme}> */}
-    <Suspense fallback={''}>
-      <Provider store={store}>
-        <PersistGate persistor={persist}>
-        <FirebaseToast />
-          <RouteController />
-        </PersistGate>
-      </Provider>
-    </Suspense>
-    {/* </ThemeProvider> */}
-  </React.StrictMode>,
-)
+  // <React.StrictMode>
+    <AgoraRTCProvider client={client}>
+     <Provider store={store}>
+      <Root />
+    </Provider>
+    </AgoraRTCProvider>
+  //  </React.StrictMode>,
+);

@@ -4,8 +4,7 @@ import { StyledPostFuncModal } from '../theme';
 import { TextCom } from "./TextCom";
 
 const PostFuncModal = ({ modal, from, data, setModal }) => {
-  console.log('from', from)
-  console.log('data', data)
+  
   return (
     <StyledPostFuncModal>
 
@@ -23,12 +22,14 @@ const PostFuncModal = ({ modal, from, data, setModal }) => {
           <hr />
           <div className="scrollable">
             {
-              data && data.map((item, id) => (
+              data && data.map((item, id) => {
+                console.log('viewed', item)
+                return (
                 <div className='d-flex justify-content-start align-items-center gap-2 mb-3' key={id}>
-                  <img src={item.img} alt="" width={50} height={50} />
+                  <img src={item.img} alt="" width={50} height={50} style={{borderRadius:'50%', objectFit:"cover"}}/>
                   <TextCom>{item.name}</TextCom>
                 </div>
-              ))
+              )})
             }
           </div>
         </div>

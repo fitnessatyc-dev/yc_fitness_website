@@ -9,14 +9,14 @@ export const StyledLeftColumn = styled.section`
   /* height: 100%; */
 }
 .profile{
-  background-color: black;
+  background-color: ${({ theme }) => `${theme.bgColor}`};
   border-radius: 4px;
   padding: 12px;
   padding-left: 20px;
   margin-bottom: 10px;
 }
 .menu{
-  background-color: black;
+  background-color: ${({ theme }) => `${theme.bgColor}`};
   border-radius: 4px;
   padding: 10px;
   font-size: 20px;

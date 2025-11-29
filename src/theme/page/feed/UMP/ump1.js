@@ -7,7 +7,7 @@ padding-top: 30px;
 height: 100%;
 
 .form{
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 8px;
   height: 55vh;
   /* height: 55vh; */
@@ -26,7 +26,7 @@ height: 100%;
     align-items: end;
     gap: 10px;
     width: 40%;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     /* margin-bottom: 30px;
     padding-bottom:10px; */
     input{
@@ -38,7 +38,7 @@ height: 100%;
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
@@ -58,7 +58,7 @@ select {
   /* padding: 0.675em 6em 0.675em 1em; */
   background-color: transparent;
   border: 0px;
-  border-bottom: 1px solid #D4AF37;
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   /* border-radius: 0.25rem; */
   color: white;
   cursor: pointer;
@@ -76,14 +76,14 @@ select {
 .custom-select::before {
   border-left: var(--size) solid transparent;
   border-right: var(--size) solid transparent;
-  border-bottom: var(--size) solid #D4AF37;
+  border-bottom: ${({ theme }) =>  `var(--size) solid ${theme.primary}`};
   top:15%;
 }
 
 .custom-select::after {
   border-left: var(--size) solid transparent;
   border-right: var(--size) solid transparent;
-  border-top: var(--size) solid #D4AF37;
+  border-top: ${({ theme }) =>  `var(--size) solid ${theme.primary}`};
   top: 45%;
 }
 .margin-for-fill{

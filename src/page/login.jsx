@@ -16,16 +16,20 @@ import 'intl-tel-input/build/css/intlTelInput.css'
 import intlTelInput from 'intl-tel-input';
 import { getTokenFun } from '../firebase';
 import { AiOutlineMail } from 'react-icons/ai';
+import { useTheme } from 'styled-components';
 
 export default function Login() {
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
   // const webSocketManager = WebSocketManager()
+  const theme = useTheme();
   const [formData, setFormData] = useState({
     phone: "",
     password: "",
-    firebase_token: ""
+    firebase_token: "",
+    voip_token: "",
+    device_info: "android"
   })
   const [apiCall, setapiCall] = useState(false)
   const [result, setResult] = useState({
@@ -120,11 +124,6 @@ export default function Login() {
 
     console.log(formData)
     const obj = formData
-    // if(registerWith === "phone"){
-    //   delete obj.email
-    // }else{
-    //   delete obj.phone
-    // }
     console.log(obj)
     const res = await dispatch(userLogin(obj))
     console.log('res :>> ', res);
@@ -145,35 +144,7 @@ export default function Login() {
 
     }, 1500)
   }
-  // const messaging = getMessaging();
-
-  // IDs of divs that display registration token UI or request permission UI.
-  // const tokenDivId = 'token_div';
-  // const permissionDivId = 'permission_div';
-
-  // Handle incoming messages. Called when:
-  // - a message is received while the app has focus
-  // - the user clicks on an app notification created by a service worker
-  //   `messaging.onBackgroundMessage` handler.
-
-  // getToken(messaging, { vapidKey : vapidKey }).then((currentToken) => {
-  //   if (currentToken) {
-  //     console.log('curr',currentToken)
-  //     // Send the token to your server and update the UI if necessary
-  //     // ...
-  //   } else {
-  //     // Show permission request UI
-  //     console.log('No registration token available. Request permission to generate one.');
-  //     // ...
-  //   }
-  // }).catch((err) => {
-  //   console.log('An error occurred while retrieving token. ', err);
-  //   // ...
-  // });
-  // onMessage(messaging, (payload) => {
-  //   console.log('Message received. ', payload);
-  //   // Update the UI to include the received message.
-  // });
+  
   return (
     <StyledLogin>
       <div className='position-relative'>
@@ -188,14 +159,14 @@ export default function Login() {
           }
           <div className="middle-text">
             <div className='form-style'>
-              <TextCom align='center' fontfamily='Times New Roman' color='#D4AF37' size='30' className={'mb-4'}>
+              <TextCom align='center' fontfamily='Times New Roman' color={theme.primary} size='30' className={'mb-4'}>
                 Login
               </TextCom>
               <div className='d-flex justify-content-center align-items-center gap-4 mb-3'>
-                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : theme.primary,color : "black"} : {color : 'white'}}>
                   Login with Phone
                 </div>
-                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : theme.primary,color : "black"} : {color : 'white'}}>
                   Login with Email
                 </div>
               </div>
@@ -237,7 +208,7 @@ export default function Login() {
                 />
               </div>
               <Link to={'/forgot-password'} className="d-flex justify-content-start cursor-pointer mb-2">
-                <TextCom color='#D4AF37'> <u>Forgot Password ?</u> </TextCom>
+                <TextCom color={theme.primary}> <u>Forgot Password ?</u> </TextCom>
               </Link>
               <div className="d-flex justify-content-center align-items-center gap-3">
                 <ButtonCom icon={<TbLogin size={20} />} className={'p-1'} onClick={() => HandleLogin()}>Login</ButtonCom>

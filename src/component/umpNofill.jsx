@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { StyledUmpNoFillTab } from "../theme";
 import { TextCom } from './TextCom';
+import { useTheme } from 'styled-components';
 
 const UmpNofillTab = ({text,image,imgwidth,imgheight,className,...props})=>{
+  const theme = useTheme();
   return(
     <StyledUmpNoFillTab className={`${className} ${image ? 'imagewrap' : ''}`} {...props}>
       {image && <img src={image} width={imgwidth? imgwidth : '30px'} height={imgheight ? imgheight : '30px'} />}
-      {text && <TextCom color={'#D4AF37'} align={'center'}>{text}</TextCom>}
+      {text && <TextCom color={theme.textColor} align={'center'}>{text}</TextCom>}
     </StyledUmpNoFillTab>
   )
 }

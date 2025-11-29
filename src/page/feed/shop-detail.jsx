@@ -1,9 +1,11 @@
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { StyledShopDetail } from "../../theme"
 import { useState, useLayoutEffect, useEffect } from "react";
 import { TextCom, CheckMediaWidth, ShopHeader, ButtonCom, RightSideChatActivity } from "../../component"
 import { useDispatch } from "react-redux";
 import { getAllShopList, getAllShopPostList } from "../../store/shop/shopSlice";
+import { FaArrowLeftLong } from "react-icons/fa6";
+import { useTheme } from "styled-components";
 
 const TextWithToggle = ({ text, maxLength = 100 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -41,6 +43,7 @@ const ShopDetail = () => {
   const { partnerID, shopID } = useParams();
   const [shopPost, setShopPost] = useState([])
   const [shopDetails, setShopDetails] = useState({})
+  const theme = useTheme();
 
   async function CallApi() {
     const obj = {
@@ -80,8 +83,12 @@ const ShopDetail = () => {
         <div className="row">
           <div className="col-md-8 px-0">
             <div className="shopdetail">
+              <Link to={'/app/shop'} className='back-button'>
+                    <FaArrowLeftLong />
+                    <span>Back</span>
+                    </Link>
               <div className="d-flex justify-content-start align-items-center">
-                <TextCom color={'#D4AF37'} size={24}>Shop</TextCom>
+                <TextCom color={theme.textColor} size={24}>Shop</TextCom>
               </div>
               <ShopHeader ownerName={location?.state?.ownerName} myShop={location?.state?.myShop} functionCall={CallApi} partnerID = {partnerID} shopDetails={shopDetails} fetchShopDetails={fetchShopDetails} />
               <div className="items-list mt-4">

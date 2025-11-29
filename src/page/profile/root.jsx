@@ -20,6 +20,9 @@ import { ImNewspaper } from "react-icons/im";
 import { AiOutlineHome } from "react-icons/ai";
 import { onMessageListener } from "../../firebase"
 import Swal from "sweetalert2"
+import { useTheme } from "styled-components"
+import { setTheme } from "../../store"
+import { useDispatch, useSelector } from "react-redux"
 {/* <FaCarRear /> */ }
 {/* <IoMusicalNotes /> */ }
 export async function loader() {
@@ -33,29 +36,14 @@ export async function loader() {
 
 const ProfileRoot = () => {
   const [dimensions, setDimensions] = useState(0);
+  const theme = useTheme()
+  const dispatch = useDispatch()
+
+  const currentTheme = useSelector((state) => state.theme.current)
 
   useEffect(() => {
     console.log("profile root")
-    onMessageListener((payload) => {
-      // toast("You received a notification!");
-      console.log(payload);
-      const Toast = Swal.mixin({
-        toast: true,
-        position: "top-end",
-        showConfirmButton: false,
-        timer: 3000,
-        timerProgressBar: true,
-        didOpen: (toast) => {
-          toast.onmouseenter = Swal.stopTimer;
-          toast.onmouseleave = Swal.resumeTimer;
-        }
-      });
-      Toast.fire({
-        icon: "",
-        title: payload.notification.title,
-        text : payload.notification.body,
-      });
-    });
+    
   } ,[location])
 
   useLayoutEffect(() => {
@@ -71,7 +59,7 @@ const ProfileRoot = () => {
       <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
         <div className="d-flex justify-content-start align-items-center gap-3">
           <img src={img} alt="" />
-          <TextCom color={'#D4AF37'}>{name}</TextCom>
+          <TextCom color={theme.textColor}>{name}</TextCom>
         </div>
         <div className={`${online ? 'green' : 'red'}`}></div>
       </div>
@@ -90,15 +78,19 @@ const ProfileRoot = () => {
                 id="search"
                 placeholder="Search"
               />
-              <ButtonCom icon={<AiOutlineSearch fill="#D4AF37" size={30} />} className={'transparent'} />
+              <ButtonCom icon={<AiOutlineSearch fill={theme.textColor} size={30} />} className={'transparent'} />
             </div>
           </div>
           <div className="col-md-4">
             <div className="w-100 d-flex justify-content-end align-items-center gap-3">
-            {/* <Link to="/app/search"><AiOutlineSearch fill="#D4AF37" size={30} /></Link> */}
-              <Link to="/notifications"><FaRegBell fill="#D4AF37" size={30} /></Link>
+              <select value={currentTheme} onChange={(e) => dispatch(setTheme(e.target.value))} className="theme-select">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="pink">Pink</option>
+              </select>
+              <Link to="/notifications"><FaRegBell fill={theme.textColor} size={30} /></Link>
               <img src={MyanmarFlag} alt="" className="img-fluid" style={{ maxWidth: '10%' }} />
-              <TextCom color='white'>Logo</TextCom>
+              <TextCom color={theme.textColor}>Logo</TextCom>
             </div>
           </div>
         </div>

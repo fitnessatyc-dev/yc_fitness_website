@@ -1,7 +1,7 @@
 import styled from "styled-components";
 export const StyledShopItemDetail = styled.div`
 .shop-item-detail{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   border-radius: 4px;
   padding: 27px;
   padding-top: 30px;
@@ -11,20 +11,20 @@ export const StyledShopItemDetail = styled.div`
       display: none;
   }
   .bg-color{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     padding: 8px;
     border-radius: 8px;
 
   }
   .one-item-list{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 12px;
   }
 }
 .modalForm{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -41,7 +41,7 @@ export const StyledShopItemDetail = styled.div`
     align-items: end;
     gap: 10px;
     width: 40%;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     &.border-custom-dark{
       border:1px solid black;
       border-radius: 5px;
@@ -57,13 +57,13 @@ export const StyledShopItemDetail = styled.div`
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
   }
   .image-item{
-  background-color:  #D4AF37;
+  background-color:  ${({ theme }) =>  `${theme.primary}`};
   border: 1px solid black;
   width: fit-content;
   padding: 10px;
@@ -81,4 +81,12 @@ export const StyledShopItemDetail = styled.div`
   padding-inline:4px;
 }
   }
+
+.back-button{
+  color: ${({ theme }) =>  `${theme.textColor}`};
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 20px;
+}
 `

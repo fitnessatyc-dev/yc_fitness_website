@@ -16,6 +16,7 @@ import { deleteFollow, followerList, followingList, getBlockList, getCheckFriend
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import { FaSearch } from 'react-icons/fa';
+import { useTheme } from 'styled-components';
 
 const MainProfile = () => {
   const dispatch = useDispatch()
@@ -27,10 +28,13 @@ const MainProfile = () => {
   const [friendList,setFriendList] = useState([])
   const [friendListsModal,setFriendListModal] = useState(false)
   const [blockListModal,setBlockListModal] = useState(false)
+  const [photosModal,setPhotosModal] = useState(false)
   const [feedbackModal,setFeedbackModal] = useState(false)
   const [blockList,setBlockList] = useState([])
   const [feedbackText,setFeedBackText] = useState('')
   const [imageList,setImageList]=useState([])
+
+  const [loading, setLoading] = useState(true)
 
   const [showSavedPosts, setShowSavedPosts] = useState(false)
   const [currentTab, setCurrentTab] = useState("posts")
@@ -39,6 +43,7 @@ const MainProfile = () => {
   const [following , setFollowing] = useState([])
   const [followingSearch, setFollowingSearch] = useState("")
   const [followersSearch, setFollowersSearch] = useState("")
+  const theme = useTheme()
   const apiCalling = async () => {
     const obj = {
       filters: `[('partner_id','=',${userData?.partner_id})]`,
@@ -58,10 +63,23 @@ const MainProfile = () => {
     apiCalling()
   }, [makeFunc])
   useEffect(() => {
-    apiCalling()
-    FriendListApiCalling()
-    fetchFollowers()
-    fetchFollowing()
+    const fetchAllData = async () => {
+    setLoading(true)
+    try {
+      await Promise.all([
+        apiCalling(),
+        FriendListApiCalling(),
+        fetchFollowers(),
+        fetchFollowing(),
+      ])
+    } catch (error) {
+      console.error("Error fetching data:", error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  fetchAllData()
   }, [])
   const sendFeedback =async ()=>{
     const obj ={
@@ -116,6 +134,9 @@ const MainProfile = () => {
       order: "create_date desc"
     }
     const res = await dispatch(getPartnerImage(obj))
+    if(res.payload.data.result.length > 0){
+      setPhotosModal(true)
+    }
     setImageList(res.payload.data.result)
   }
   const blockControl = async (id) =>{
@@ -158,6 +179,7 @@ const MainProfile = () => {
       "user_id" : userData.id,
       "search_name":followersSearch
     }
+    console.log("followersSearch",followersSearch)
     const res = await dispatch(followerList(obj))
     console.log("followers",res)
     if(res.payload.isFullFilled){
@@ -191,16 +213,19 @@ const MainProfile = () => {
   }
   return (
     <StyledProfileHome>
-      <ProfileBlock getFriendList={setFriendList}/>
+      {
+        loading ? <TextCom>Loading...</TextCom> :
+        <>
+            <ProfileBlock getFriendList={setFriendList}/>
       <div className="news-feed">
         <div className="d-flex justify-content-between align-items-center">
           <div className="d-flex justify-content-center gap-3 align-items-center mb-3">
-            <BsFillPeopleFill fill="#D4AF37" size={25} />
-            <TextCom color={'#D4AF37'} size={'20'}>Friends</TextCom>
+            <BsFillPeopleFill fill={theme.textColor} size={25} />
+            <TextCom color={theme.textColor} size={'20'}>Friends</TextCom>
           </div>
           <div className="d-flex justify-content-center gap-3 align-items-center mb-3 cursor-pointer" onClick={()=>setFriendListModal(true)}>
-            <TextCom color={'#D4AF37'} size={'20'}>See all</TextCom>
-            <BiRightArrowAlt fill="#D4AF37" size={25} />
+            <TextCom color={theme.textColor} size={'20'}>See all</TextCom>
+            <BiRightArrowAlt fill={theme.textColor} size={25} />
           </div>
         </div>
         <div className="friends mb-3">
@@ -208,7 +233,7 @@ const MainProfile = () => {
             friendList.length > 0 && friendList.map((item,idx)=>(
           <div className="friend cursor-pointer" key={idx} onClick={()=>navigate(`/profile/${item.id}/${item.partner_id}`)}>
             <img src={item.image_1920} width={80} height={80} alt="" style={{objectFit : 'cover'}}/>
-            <TextCom color={'#D4AF37'}>{item.name}</TextCom>
+            <TextCom color={theme.textColor}>{item.name}</TextCom>
           </div>
             ))
           }
@@ -225,54 +250,52 @@ const MainProfile = () => {
           {/* <ButtonCom icon={<FaThumbsUp size={25} />} className='py-1' onClick={()=> setFeedbackModal(true)}>FeedBack</ButtonCom> */}
         </div>
 
-        {
+        {/* {
           imageList && imageList.map((item,idx)=>(
             <>
             <img src={item.image_1920} width={50} height={50} alt={item.name} key={idx} />
             </>
           ))
-        }
+        } */}
         <div className="post-and-activites">
           {
             currentTab === "savedPosts" &&
-            <TextCom color={'#D4AF37'} className={'mb-3'}>Saved Posts</TextCom>
+            <TextCom color={theme.textColor} className={'mb-3'}>Saved Posts</TextCom>
           }
           {
-            currentTab === "posts" && <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
+            currentTab === "posts" && <TextCom color={theme.textColor} className={'mb-3'}>Posts and activities</TextCom>
           }
 
           {
-            currentTab === "followers" && <TextCom color={'#D4AF37'} className={'mb-3'}>Followers</TextCom>
+            currentTab === "followers" && <TextCom color={theme.textColor} className={'mb-3'}>Followers</TextCom>
           }
           {
-            currentTab === "following" && <TextCom color={'#D4AF37'} className={'mb-3'}>Following</TextCom>
+            currentTab === "following" && <TextCom color={theme.textColor} className={'mb-3'}>Following</TextCom>
           }
           
 
           {
             currentTab === "savedPosts" && 
-            savedPosts && savedPosts.length > 0 && savedPosts.map((item) => (
-              <div className="crQxoA p-3 d-flex justify-content-between align-items-center mb-3">
+            savedPosts && savedPosts.length > 0 && savedPosts.map((item) => {
+              console.log("saved post",item)
+              return <div className="crQxoA p-3 d-flex justify-content-between align-items-center mb-3 saved-post">
                 <div className='d-flex align-items-center gap-3'>
-                  <img src={item.post_media ? item.post_media : ''} style={{width : "100px", height : '100px', objectFit : 'cover' , borderRadius : '4px'}}/>
+                  {
+                    item.post_media_url && <img src={item.post_media_url ? item.post_media_url : ''} style={{width : "100px", height : '100px', objectFit : 'cover' , borderRadius : '4px'}}/>
+                  }
+                  
                   <div>
-                    <TextCom color={'black'} className={'mb-3'}>{item.caption ? item.caption : ''}</TextCom>
-                    <TextCom color={'black'} className={'mb-3'}>Posted by {item.create_user ? item.create_user : ''}</TextCom>
+                    <TextCom color={theme.textColor} className={'mb-3'}>{item.social_post_id.caption ? item.social_post_id.caption : ''}</TextCom>
+                    <TextCom color={theme.textColor} className={'mb-3'}>Posted by {item.create_user ? item.create_user : ''}</TextCom>
                   </div>
                 </div>
-                {/* <div className='position-relative hover-func'>
-                  <BsThreeDotsVertical fill='#D4AF37' size={25} />
-                  <div className="comment-func-block">
-                    <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('own', item)}>Edit</TextCom>
-                    <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
-                  </div>
-                </div> */}
+                
                 <div className='d-flex gap-3'>
                 <Link to={`/post/post-detail/${item.social_post_id.id ? item.social_post_id.id : item.shop_post_id.id}`} color='#e83333' style={{cursor : 'pointer'}} size={16} className={'fw-bold'} >View Post</Link>
                 <TextCom color='#e83333' style={{cursor : 'pointer'}} size={16} className={'fw-bold'} onClick={() => unSavePostFun(item.id)}>Unsave</TextCom>
                 </div>
               </div>
-            )) 
+              }) 
           }
            {
             currentTab === "posts" && postData && postData.map((item) => (
@@ -293,7 +316,7 @@ const MainProfile = () => {
               </div>
 
               <div className='d-flex align-items-center justify-content-between mt-4'>
-                <TextCom as='h4' size='30px' color="#D4AF37">{followers && followers.length > 0 ? followers.length : 0} Followers</TextCom>
+                <TextCom as='h4' size='30px' color={theme.textColor}>{followers && followers.length > 0 ? followers.length : 0} Followers</TextCom>
                 
               </div>
 
@@ -305,22 +328,15 @@ const MainProfile = () => {
                       <div className='d-flex align-items-center justify-content-between my-4'>
                         <div className='d-flex gap-2 align-items-center'>
                           <img src={item.image_1920} width="50px" height="50px" className='rounded-circle' style={{objectFit:"cover"}}></img>
-                          <TextCom as='h6' size='16px' color="#D4AF37">{item.name}</TextCom>
+                          <TextCom as='h6' size='16px' color={theme.textColor}>{item.name}</TextCom>
                         </div>
-                        {/* <BsThreeDotsVertical color="#D4AF37"  size="20px"/> */}
-                        {/* <div className='position-relative hover-func'>
-                        <BsThreeDotsVertical fill='#D4AF37' size={25} />
-                        <div className="comment-func-block">
-                          <TextCom size={16} className={'fw-bold'} >Edit</TextCom>
-                          <TextCom color='#e83333' size={16} className={'fw-bold'} >Delete </TextCom>
-                        </div>
-                      </div> */}
+                        
                       <ButtonCom><Link className='text-black' to={`/profile/${item.id}/${item.partner_id}`}>View</Link></ButtonCom>
                       </div>
                     )
                   })
                   :
-                  <TextCom color="#D4AF37">No Followers Found!</TextCom>
+                  <TextCom color={theme.textColor}>No Followers Found!</TextCom>
                 }
                 
               </div>
@@ -338,8 +354,8 @@ const MainProfile = () => {
             </div>
 
             <div className='d-flex align-items-center justify-content-between mt-4'>
-              <TextCom as='h4' size='30px' color="#D4AF37">{following && following.length > 0 ? following.length : 0} Following</TextCom>
-              <RiSortAsc color="#D4AF37"  size="20px"/>
+              <TextCom as='h4' size='30px' color={theme.textColor}>{following && following.length > 0 ? following.length : 0} Following</TextCom>
+              <RiSortAsc color={theme.textColor}  size="20px"/>
             </div>
 
             <div className='mt-4'>
@@ -350,16 +366,9 @@ const MainProfile = () => {
                     <div className='d-flex align-items-center justify-content-between my-4' style={{objectFit:"cover"}}>
                       <div className='d-flex gap-2 align-items-center'>
                         <img src={item.image_1920} width="50px" height="50px" className='rounded-circle'></img>
-                        <TextCom as='h6' size='16px' color="#D4AF37">{item.name}</TextCom>
+                        <TextCom as='h6' size='16px' color={theme.textColor}>{item.name}</TextCom>
                       </div>
-                      {/* <BsThreeDotsVertical color="#D4AF37"  size="20px"/> */}
-                      {/* <div className='position-relative hover-func'>
-                      <BsThreeDotsVertical fill='#D4AF37' size={25} />
-                      <div className="comment-func-block">
-                        <TextCom size={16} className={'fw-bold'} >Edit</TextCom>
-                        <TextCom color='#e83333' size={16} className={'fw-bold'} >Delete </TextCom>
-                      </div>
-                    </div> */}
+                      
                     <div className='d-flex align-items-center gap-2'>
                     <ButtonCom><Link className='text-black' to={`/profile/${item.id}/${item.partner_id}`}>View</Link></ButtonCom>
                     <ButtonCom onClick={() => handleUnfollow(item.follower_id)}>Unfollow</ButtonCom>
@@ -368,7 +377,7 @@ const MainProfile = () => {
                   )
                 })
                 :
-                <TextCom color="#D4AF37">No Following Found!</TextCom>
+                <TextCom color={theme.textColor}>No Following Found!</TextCom>
               }
               
             </div>
@@ -418,6 +427,32 @@ const MainProfile = () => {
 
       <PureModal
         replace={true}
+        isOpen={photosModal}
+        scrollable={true}
+        onClose={() => {
+          setPhotosModal(false);
+          return true;
+        }}
+      >
+
+        <div className="modalForm yellow-modalform">
+          <TextCom as='h2' size='40px'>Photos</TextCom>
+          <br />
+          <div className='photoes-container'>
+          {
+            imageList && imageList.map((item,idx)=>(
+            <>
+            <img src={item.image_1920} width={50} height={50} alt={item.name} key={idx} />
+            </>
+          ))
+          }
+          </div>
+          
+        </div>
+      </PureModal>
+
+      <PureModal
+        replace={true}
         isOpen={friendListsModal}
         scrollable={true}
         onClose={() => {
@@ -433,8 +468,9 @@ const MainProfile = () => {
             <br />
             {
               friendList.length > 0 && friendList.map((item,idx)=>(
-                <div className='d-flex justify-content-start align-items-center gap-3 mb-3'>
-                <img src={item.cover_photo} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
+                <div className='d-flex justify-content-start align-items-center gap-3 mb-3' onClick={()=>{
+                  navigate(`/profile/${item.id}/${item.partner_id}`)}}>
+                <img src={item.image_1920} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
                 <TextCom>{item.name}</TextCom>
                 <div className={`${item.im_status === "offline" ? 'red' : 'green'}`}></div>
                 <br />
@@ -466,6 +502,9 @@ const MainProfile = () => {
           </div>
         </div>
       </PureModal>
+        </>
+      }
+      
     </StyledProfileHome>
   )
 }

@@ -4,17 +4,19 @@ export const StyledButtonCom = styled.button`
 border-radius : 4px;
 border :none;
 font-family:Inter;
-background-color: ${props => props?.bgcolor ? props?.bgcolor : '#D4AF37'};
-/* border-radius: 50%; */
-color : ${props => props?.color ? props?.color : "black"};
-border:${props => props?.bordercolor ? ` 1px solid ${props?.bordercolor} ` : null};
+background-color: ${({ theme }) => 
+    theme.primary || '#D4AF37'};
+color : 'black';
+border: ${({ bordercolor }) =>
+    bordercolor ? `1px solid ${bordercolor}` : 'none'};
 &.circle{
   border-radius: 50%;
   width: 30px;
   height: 30px;
 }
 &:hover{
-  background-color: #f7c41c;
+  background-color: ${({ theme }) => theme.primary || '#f7c41c'};
+    color: black;
   color : black;
 }
 &.transparent{

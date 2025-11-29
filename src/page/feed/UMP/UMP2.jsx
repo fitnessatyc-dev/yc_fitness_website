@@ -14,6 +14,7 @@ import { useDispatch } from "react-redux"
 import { useState } from "react"
 import { PostMemberPlan } from "../../../store"
 import Swal from "sweetalert2"
+import { useTheme } from "styled-components"
 
 
 const UMP2 = ()=>{
@@ -23,6 +24,7 @@ const UMP2 = ()=>{
     physical_limitation:null,
     preferred_activities:null,
   })
+  const theme = useTheme()
 
   const ControlValue = (name,value)=>{
     
@@ -34,26 +36,26 @@ console.log('data', data)
   }
   const ChangeRoute = ()=>{
     const NotHaveNull = Object.values(data).every(x=> x!==null)
-  if(NotHaveNull){
+  // if(NotHaveNull){
     dispatch(PostMemberPlan(data))
     navigate('/app/ump-3')
-  }else{
-    const Toast = Swal.mixin({
-      toast: true,
-      position: "top-end",
-      showConfirmButton: false,
-      timer: 3000,
-      timerProgressBar: true,
-      didOpen: (toast) => {
-        toast.onmouseenter = Swal.stopTimer;
-        toast.onmouseleave = Swal.resumeTimer;
-      }
-    });
-    Toast.fire({
-      icon: "error",
-      title: "Please check one of Each side!"
-    });
-  }
+  // }else{
+  //   const Toast = Swal.mixin({
+  //     toast: true,
+  //     position: "top-end",
+  //     showConfirmButton: false,
+  //     timer: 3000,
+  //     timerProgressBar: true,
+  //     didOpen: (toast) => {
+  //       toast.onmouseenter = Swal.stopTimer;
+  //       toast.onmouseleave = Swal.resumeTimer;
+  //     }
+  //   });
+  //   Toast.fire({
+  //     icon: "error",
+  //     title: "Please check one of Each side!"
+  //   });
+  // }
   }
 return(
   <StyledUMP2 className="container-fluid">
@@ -64,7 +66,7 @@ return(
       <div className="row">
         <div className="col-md-6">
           <div className="physical ump2">
-            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='16'>Physical Limitations</TextCom>
+            <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='16'>Physical Limitations</TextCom>
           <UMPTab img={Disallowed} imgwidth='31' imgheight='31' text='None' note='' className={'physicaltab'} onClick={()=> [MakeActive('.physicaltab',0),ControlValue('physical_limitation','none')]}/>
           <UMPTab img={BackPain} imgwidth='31' imgheight='31' text='Back Pain' note='' className={'physicaltab'} onClick={()=> [MakeActive('.physicaltab',1),ControlValue('physical_limitation','back_pain')]}/>
           <UMPTab img={KneePain} imgwidth='31' imgheight='31' text='Knee Pain' note='' className={'physicaltab'} onClick={()=> [MakeActive('.physicaltab',2),ControlValue('physical_limitation','knee_pain')]}/>
@@ -75,7 +77,7 @@ return(
         </div>
         <div className="col-md-6">
           <div className="preferred ump2">
-            <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='16'>Preferred Activities</TextCom>
+            <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'} size={'24'} smallsize='16'>Preferred Activities</TextCom>
             <UMPTab img={WFH} imgwidth='27' imgheight='27' text='Working out at Home' note='with minimal equipments' className={'preferredtab'} onClick={()=> [MakeActive('.preferredtab',0),ControlValue('preferred_activities','working_out_at_home')]}/>
             <UMPTab img={WFG} imgwidth='27' imgheight='27' text='Working out at Gym' note='with Weights and Machines' className={'preferredtab'} onClick={()=> [MakeActive('.preferredtab',1),ControlValue('preferred_activities','working_out_at_gym')]}/>
             <UMPTab img={Running} imgwidth='27' imgheight='27' text='Running' note='Running with guidance' className={'preferredtab'} onClick={()=> [MakeActive('.preferredtab',2),ControlValue('preferred_activities','running')]}/>

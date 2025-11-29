@@ -25,7 +25,7 @@ export const StyledRegister = styled.section`
   }
 }
 svg{
-  fill:#D4AF37 !important;
+  fill:${({ theme }) =>  `${theme.primary} !important`};
 }
 .form-style{
 width: 100%;
@@ -37,7 +37,7 @@ padding: 1% 10% 10%;
     align-items: center;
     gap: 10px;
     width: 100%;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     margin-bottom: 30px;
     padding-bottom:10px;
     input{
@@ -49,7 +49,7 @@ padding: 1% 10% 10%;
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
@@ -75,7 +75,7 @@ padding: 1% 10% 10%;
 }
 
 .iti__arrow{
-  border-top-color : #D4AF37;
-  border-bottom-color : #D4AF37;
+  border-top-color : ${({ theme }) =>  `${theme.primary}`};
+  border-bottom-color : ${({ theme }) =>  `${theme.primary}`};
 }
 `

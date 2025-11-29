@@ -8,11 +8,14 @@ import YCBanner from '../../assets/ycbanner.jpeg'
 import { StyledHome } from '../theme';
 import { TextCom } from '../component/TextCom';
 import { getTokenFun } from '../firebase';
+import { useTheme } from 'styled-components';
+
 
 export default function Index() {
   const user = useSelector((state)=>state.auth)
   const dispatch = useDispatch()
   const [isTokenFound, setTokenFound] = useState(false);
+  const theme = useTheme();
 
   const [formData, setFormData] = useState({
     login: 'waiyan',
@@ -51,15 +54,17 @@ export default function Index() {
       });
   },[])
   return (
+    <>
+    {/* <IncomingCall /> */}
     <StyledHome>
       <div className='position-relative'>
       <img src={YCBanner} alt="" className='img-fluid' width='100%'/>
       <div className="bg-color">
       <div className="middle-text">
-        <TextCom fontfamily='Times New Roman' color='#D4AF37' size='90'>
+        <TextCom fontfamily='Times New Roman' color={theme.primary} size='90'>
           YC
         </TextCom>
-        <TextCom fontfamily='Italianno' color='#D4AF37' size='90'>
+        <TextCom fontfamily='Italianno' color={theme.primary} size='90'>
           Fitness
         </TextCom>
       </div>
@@ -91,5 +96,6 @@ export default function Index() {
       <button type="submit">Login</button>
     </Form> */}
   </StyledHome>
+  </>
   );
 }

@@ -26,6 +26,7 @@ import { commentList, createRemoveReact, deletePost, editPost, getSingleShop, ma
 import { CommentSection } from './Comment';
 import { ButtonCom } from './ButtonCom';
 import { Mention, MentionsInput } from 'react-mentions';
+import { useTheme } from 'styled-components';
 
 const TextWithToggle = ({ text, maxLength = 100 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -303,6 +304,7 @@ const ShopItemDetailCard = ({ data }) => {
   const [listComment, setListComment] = useState([])
   const [shopPostDetails, setShopPostDetails] = useState({})
   const userData = useSelector((state) => state.auth.user_data);
+  const theme = useTheme();
 
   const [commentText, sentCommentText] = useState('')
   const [commentPlainText, sentCommentPlainText] = useState('')
@@ -441,7 +443,7 @@ const ShopItemDetailCard = ({ data }) => {
                     // console.log(id)
                   }}/>
                 </MentionsInput> */}
-                <IoIosSend fill="#D4AF37" size={30} onClick={() => sendMainComment()} className='cursor-pointer' />
+                <IoIosSend fill={theme.textColor} size={30} onClick={() => sendMainComment()} className='cursor-pointer' />
               </div>
 
               <CommentSection listComment={listComment} callList={CallListComment} type='shop' />

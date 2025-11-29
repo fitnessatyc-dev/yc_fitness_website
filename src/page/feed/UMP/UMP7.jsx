@@ -13,6 +13,7 @@ import { useDispatch } from "react-redux"
 import { useEffect, useState } from "react"
 import { BadHabitTypeList, PostMemberPlan } from "../../../store"
 import Swal from "sweetalert2"
+import { useTheme } from "styled-components"
 
 const UMP7 = () => {
   const navigate = useNavigate()
@@ -22,6 +23,7 @@ const UMP7 = () => {
     bad_habit: null,
   })
   const [badHabitTypeList, setBadHabitTypeList] = useState([])
+  const theme = useTheme()
 
   useEffect(() => {
     const CallApi = async () => {
@@ -55,26 +57,26 @@ const UMP7 = () => {
 console.log('data', data)
   const ChangeRoute = () => {
     const NotHaveNull = Object.values(data).every(x => x !== null)
-    if (NotHaveNull) {
+    // if (NotHaveNull) {
       dispatch(PostMemberPlan(data))
       navigate('/app/ump-8')
-    } else {
-      const Toast = Swal.mixin({
-        toast: true,
-        position: "top-end",
-        showConfirmButton: false,
-        timer: 3000,
-        timerProgressBar: true,
-        didOpen: (toast) => {
-          toast.onmouseenter = Swal.stopTimer;
-          toast.onmouseleave = Swal.resumeTimer;
-        }
-      });
-      Toast.fire({
-        icon: "error",
-        title: "Please check one of Each side!"
-      });
-    }
+    // } else {
+    //   const Toast = Swal.mixin({
+    //     toast: true,
+    //     position: "top-end",
+    //     showConfirmButton: false,
+    //     timer: 3000,
+    //     timerProgressBar: true,
+    //     didOpen: (toast) => {
+    //       toast.onmouseenter = Swal.stopTimer;
+    //       toast.onmouseleave = Swal.resumeTimer;
+    //     }
+    //   });
+    //   Toast.fire({
+    //     icon: "error",
+    //     title: "Please check one of Each side!"
+    //   });
+    // }
   }
 
   return (
@@ -87,7 +89,7 @@ console.log('data', data)
           <div className="col-md-6">
             <div className="physical ump7">
 
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>How physically active are you?</TextCom>
+              <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>How physically active are you?</TextCom>
               <div className="d-flex justify-content-center align-items-center">
                 <UMPTab img={UMP71} imgwidth='75' imgheight='75' text='' note='' className={'px-4'} tabClass={'px-3'} flexcol/>
               </div>
@@ -115,7 +117,7 @@ console.log('data', data)
           </div>
           <div className="col-md-6">
             <div className="preferred ump7">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Bad habits</TextCom>
+              <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>Bad habits</TextCom>
               {
                 badHabitTypeList.map((item,idx)=>(
                   <UMPTab img={item.image_url} imgwidth='31' imgheight='31' text={item.name} note='' className={'preferredtab'} onClick={() => [MakeActive('.preferredtab', idx,true),ControlMultipleValue(item.id)]} />

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledMemberPlanCard = styled.section`
-border: 1px solid #D4AF37;
+border: ${({ theme }) =>  `1px solid ${theme.primary}`};
 border-radius: 10px;
 .pro-cons-list::-webkit-scrollbar {
   width: 5px;
@@ -14,7 +14,7 @@ border-radius: 10px;
 
 /* Handle */
 .pro-cons-list::-webkit-scrollbar-thumb {
-  background: #D4AF37;
+  background: ${({ theme }) => `${theme.primary}`};
 }
 
 /* Handle on hover */

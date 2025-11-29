@@ -11,11 +11,13 @@ import PureModal from 'react-pure-modal';
 import { TextCom, ButtonCom, Post, ProfileBlock } from '../../component'
 import { useDispatch, useSelector } from 'react-redux';
 import { GetOtherUser, followerList, followingList, getCheckFriendList, getMainPost, getPartnerImage, sendFeedBack } from '../../store';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, redirect, useNavigate, useParams } from 'react-router-dom';
 import { FaSearch } from 'react-icons/fa';
 import { RiSortAsc } from 'react-icons/ri';
+import { useTheme } from 'styled-components';
 
 const OtherProfile = () => {
+  const theme = useTheme()
   const dispatch = useDispatch()
   const {userID:otherUserID, partnerID:otherPartnerID} = useParams()
   const userData = useSelector((state) => state.auth.user_data);
@@ -26,6 +28,7 @@ const OtherProfile = () => {
   const [feedbackModal,setFeedbackModal] = useState(false)
   const [feedbackText,setFeedBackText] = useState('')
   const [imageList,setImageList]=useState([])
+  const [photosModal,setPhotosModal] = useState(false)
   const navigate = useNavigate()
 
   const [followers , setFollowers] = useState([])
@@ -35,18 +38,18 @@ const OtherProfile = () => {
   const [followersSearch, setFollowersSearch] = useState("")
 
   const [currentTab, setCurrentTab] = useState("posts")
+  const [loading, setLoading] = useState(true)
   let feedbackTxt = ''
   const apiCalling = async () => {
     const obj = {
       filters: `[('partner_id','=',${otherPartnerID})]`,
-      // "offset": 3,
-      // "limit": 10,
+      
       order: "create_date desc"
     }
     const resss = await dispatch(GetOtherUser(otherUserID))
-    // console.log(resss,'ress')
+   
     const result = await dispatch(getMainPost(obj))
-    console.log('hello', result)
+  
     setPostData(result.payload.data.results)
   }
   const FriendListApiCalling = async ()=>{
@@ -61,16 +64,11 @@ const OtherProfile = () => {
   useEffect(() => {
     apiCalling()
   }, [makeFunc])
-  // console.log('adf', postData)
-  useEffect(() => {
-    apiCalling()
-    FriendListApiCalling()
-    console.log(otherUserID, otherPartnerID)
-  }, [otherUserID, otherPartnerID])
+  
   
   const sendFeedbackReq =async (val)=>{
     if(val){
-      // setFeedBackText(val)
+      
       feedbackTxt = val;
       return
     }
@@ -85,12 +83,13 @@ const OtherProfile = () => {
   const CheckPhotos = async ()=>{
     const obj = {
       filters: `[('id','=',${otherPartnerID})]`,
-      // id is partner id.
-    //   offset: 0,
-    //   limit: 2,
+      
       order: "create_date desc"
     }
     const res = await dispatch(getPartnerImage(obj))
+    if(res.payload.data.result.length > 0){
+      setPhotosModal(true)
+    }
     setImageList(res.payload.data.result)
     console.log('res =>>',res)
   }
@@ -109,37 +108,65 @@ const OtherProfile = () => {
       }
     }
   
-    const fetchFollowing = async () => {
-      const obj = {
-        "offset":0,
-        "limit":10,
-        "user_id" : Number(otherUserID),
-        "search_name":followingSearch
-      }
-      const res = await dispatch(followingList(obj))
-      console.log("following",res)
-      if(res.payload.isFullFilled){
-        setFollowing(res.payload.data)
-      }
+  const fetchFollowing = async () => {
+    const obj = {
+      "offset":0,
+      "limit":10,
+      "user_id" : Number(otherUserID),
+      "search_name":followingSearch
     }
+    const res = await dispatch(followingList(obj))
+    console.log("following",res)
+    if(res.payload.isFullFilled){
+      setFollowing(res.payload.data)
+    }
+  }
 
     useEffect(() => {
-      fetchFollowers()
-      fetchFollowing()
-    },[])
-  console.log(imageList,'imageList')
+      const fetchAll = async () => {
+        setLoading(true)
+        try {
+          // Redirect to /profile if same user
+          if (
+            Number(userData.id) === Number(otherUserID) &&
+            Number(userData.partner_id) === Number(otherPartnerID)
+          ) {
+            navigate("/profile")
+            return
+          }
+
+          // Run all API calls in parallel
+          await Promise.all([
+            apiCalling(),
+            FriendListApiCalling(),
+            fetchFollowers(),
+            fetchFollowing(),
+          ])
+        } catch (err) {
+          console.error("Error fetching data:", err)
+        } finally {
+          setLoading(false)
+        }
+      }
+
+      fetchAll()
+    }, [otherUserID, otherPartnerID])
+  
   return (
     <StyledProfileHome>
-      <ProfileBlock otherProfile={true} getFriendList={setFriendList} fetchFollowers={fetchFollowers}/>
+      {
+        loading ? <TextCom>Loading...</TextCom> : 
+        <>
+          <ProfileBlock otherProfile={true} getFriendList={setFriendList} fetchFollowers={fetchFollowers}/>
       <div className="news-feed">
         <div className="d-flex justify-content-between align-items-center">
           <div className="d-flex justify-content-center gap-3 align-items-center mb-3">
-            <BsFillPeopleFill fill="#D4AF37" size={25} />
-            <TextCom color={'#D4AF37'} size={'20'}>Friends</TextCom>
+            <BsFillPeopleFill fill={theme.textColor} size={25} />
+            <TextCom color={theme.textColor} size={'20'}>Friends</TextCom>
           </div>
           <div className="d-flex justify-content-center gap-3 align-items-center mb-3 cursor-pointer" onClick={()=>setFriendListModal(true)}>
-            <TextCom color={'#D4AF37'} size={'20'}>See all</TextCom>
-            <BiRightArrowAlt fill="#D4AF37" size={25} />
+            <TextCom color={theme.textColor} size={'20'}>See all</TextCom>
+            <BiRightArrowAlt fill={theme.textColor} size={25} />
           </div>
         </div>
         <div className="friends mb-3">
@@ -147,7 +174,7 @@ const OtherProfile = () => {
             friendList.length > 0 && friendList.map((item,idx)=>(
           <div className="friend"  key={idx} onClick={()=>navigate(`/profile/${item.id}/${item.partner_id}`)}>
             <img src={item.image_1920} width={80} height={80} style={{objectFit : 'cover'}} alt="" />
-            <TextCom color={'#D4AF37'}>{item.name}</TextCom>
+            <TextCom color={theme.textColor}>{item.name}</TextCom>
           </div>
             ))
           }
@@ -171,7 +198,7 @@ const OtherProfile = () => {
         }
         {
             currentTab === "posts" && <div className="post-and-activites">
-            <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
+            <TextCom color={theme.textColor} className={'mb-3'}>Posts and activities</TextCom>
   
             {
   
@@ -188,7 +215,7 @@ const OtherProfile = () => {
           {
             currentTab === "followers" && 
             <>
-            <TextCom color={'#D4AF37'} className={'mb-3'}>Followers</TextCom>
+            <TextCom color={theme.textColor} className={'mb-3'}>Followers</TextCom>
             <div className=''>
               <div className='d-flex align-items-center gap-2'>
                 <div className='relative search-box-container'>
@@ -199,7 +226,7 @@ const OtherProfile = () => {
               </div>
 
               <div className='d-flex align-items-center justify-content-between mt-4'>
-                <TextCom as='h4' size='30px' color="#D4AF37">{followers && followers.length > 0 ? followers.length : 0} Followers</TextCom>
+                <TextCom as='h4' size='30px' color={theme.textColor}>{followers && followers.length > 0 ? followers.length : 0} Followers</TextCom>
                 
               </div>
 
@@ -211,22 +238,15 @@ const OtherProfile = () => {
                       <div className='d-flex align-items-center justify-content-between my-4'>
                         <div className='d-flex gap-2 align-items-center'>
                           <img src={item.image_1920} width="50px" height="50px" className='rounded-circle' style={{objectFit:"cover"}}></img>
-                          <TextCom as='h6' size='16px' color="#D4AF37">{item.name}</TextCom>
+                          <TextCom as='h6' size='16px' color={theme.textColor}>{item.name}</TextCom>
                         </div>
-                        {/* <BsThreeDotsVertical color="#D4AF37"  size="20px"/> */}
-                        {/* <div className='position-relative hover-func'>
-                        <BsThreeDotsVertical fill='#D4AF37' size={25} />
-                        <div className="comment-func-block">
-                          <TextCom size={16} className={'fw-bold'} >Edit</TextCom>
-                          <TextCom color='#e83333' size={16} className={'fw-bold'} >Delete </TextCom>
-                        </div>
-                      </div> */}
+                        
                       <ButtonCom><Link className='text-black' to={`/profile/${item.id}/${item.partner_id}`}>View</Link></ButtonCom>
                       </div>
                     )
                   })
                   :
-                  <TextCom color="#D4AF37">No Followers Found!</TextCom>
+                  <TextCom color={theme.textColor}>No Followers Found!</TextCom>
                 }
                 
               </div>
@@ -236,7 +256,7 @@ const OtherProfile = () => {
           {
             currentTab === "following" && 
             <>
-            <TextCom color={'#D4AF37'} className={'mb-3'}>Following</TextCom>
+            <TextCom color={theme.textColor} className={'mb-3'}>Following</TextCom>
             <div className=''>
                 <div className='d-flex align-items-center gap-2'>
                   <div className='relative search-box-container'>
@@ -247,8 +267,8 @@ const OtherProfile = () => {
                 </div>
     
                 <div className='d-flex align-items-center justify-content-between mt-4'>
-                  <TextCom as='h4' size='30px' color="#D4AF37">{following && following.length > 0 ? following.length : 0} Following</TextCom>
-                  <RiSortAsc color="#D4AF37"  size="20px"/>
+                  <TextCom as='h4' size='30px' color={theme.textColor}>{following && following.length > 0 ? following.length : 0} Following</TextCom>
+                  <RiSortAsc color={theme.textColor}  size="20px"/>
                 </div>
     
                 <div className='mt-4'>
@@ -259,16 +279,9 @@ const OtherProfile = () => {
                         <div className='d-flex align-items-center justify-content-between my-4' style={{objectFit:"cover"}}>
                           <div className='d-flex gap-2 align-items-center'>
                             <img src={item.image_1920} width="50px" height="50px" className='rounded-circle'></img>
-                            <TextCom as='h6' size='16px' color="#D4AF37">{item.name}</TextCom>
+                            <TextCom as='h6' size='16px' color={theme.textColor}>{item.name}</TextCom>
                           </div>
-                          {/* <BsThreeDotsVertical color="#D4AF37"  size="20px"/> */}
-                          {/* <div className='position-relative hover-func'>
-                          <BsThreeDotsVertical fill='#D4AF37' size={25} />
-                          <div className="comment-func-block">
-                            <TextCom size={16} className={'fw-bold'} >Edit</TextCom>
-                            <TextCom color='#e83333' size={16} className={'fw-bold'} >Delete </TextCom>
-                          </div>
-                        </div> */}
+                         
                         <div className='d-flex align-items-center gap-2'>
                         <ButtonCom><Link className='text-black' to={`/profile/${item.id}/${item.partner_id}`}>View</Link></ButtonCom>
                         
@@ -277,7 +290,7 @@ const OtherProfile = () => {
                       )
                     })
                     :
-                    <TextCom color="#D4AF37">No Following Found!</TextCom>
+                    <TextCom color={theme.textColor}>No Following Found!</TextCom>
                   }
                   
                 </div>
@@ -296,7 +309,7 @@ const OtherProfile = () => {
         }}
       >
 
-        <div className="modalForm">
+        <div className="modalForm yellow-modalform">
 
           <div className='cursor-pointer'>
             <TextCom as='h2' size='40px'>All Friend List</TextCom>
@@ -306,7 +319,7 @@ const OtherProfile = () => {
                 <div className='d-flex justify-content-start align-items-start gap-3 mb-3' onClick={()=>{
                   setFriendListModal(false)
                   navigate(`/profile/${item.id}/${item.partner_id}`)}}>
-                <img src={item.cover_photo} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
+                <img src={item.image_1920} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
                 <TextCom>{item.name}</TextCom>
                 <div className={`${item.im_status === "offline" ? 'red' : 'green'}`}></div>
                 <br />
@@ -314,6 +327,32 @@ const OtherProfile = () => {
               ))
             }
           </div>
+        </div>
+      </PureModal>
+
+      <PureModal
+        replace={true}
+        isOpen={photosModal}
+        scrollable={true}
+        onClose={() => {
+          setPhotosModal(false);
+          return true;
+        }}
+      >
+
+        <div className="modalForm yellow-modalform">
+          <TextCom as='h2' size='40px'>Photos</TextCom>
+          <br />
+          <div className='photoes-container'>
+          {
+            imageList && imageList.map((item,idx)=>(
+            <>
+            <img src={item.image_1920} width={50} height={50} alt={item.name} key={idx} />
+            </>
+          ))
+          }
+          </div>
+          
         </div>
       </PureModal>
 
@@ -339,6 +378,9 @@ const OtherProfile = () => {
           </div>
         </div>
       </PureModal>
+        </>
+      }
+      
     </StyledProfileHome>
   )
 }

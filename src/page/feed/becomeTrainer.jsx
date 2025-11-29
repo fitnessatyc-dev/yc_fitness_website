@@ -11,6 +11,7 @@ import { TextCom, ButtonCom, PageHeader } from "../../component"
 import { useDispatch, useSelector } from "react-redux";
 import Swal from "sweetalert2";
 import { fetchTrainerProfile, trainerRequestUpdate } from "../../store";
+import { useTheme } from "styled-components";
 
 const BecomeATrainer = () => {
   const { data } = useSelector((state) => state.auth.userLogin_data)
@@ -43,6 +44,7 @@ const BecomeATrainer = () => {
   })
   const [isUpdate, setIsUpdate] = useState(false)
   const maxNumber = 10;
+  const theme = useTheme();
 
   const ControlValue = (name, value) => {
     setFormData({ ...formData, [name]: value.length > 0 ? value : null })
@@ -246,28 +248,28 @@ const BecomeATrainer = () => {
       <div className="container-fluid">
         <div className="main-form-group">
 
-          <TextCom align={'center'} color={'#D4AF37'} className='mt-4 fw-bold' size={18}>Fill the following Info to become a trainer</TextCom>
+          <TextCom align={'center'} color={theme.textColor} className='mt-4 fw-bold' size={18}>Fill the following Info to become a trainer</TextCom>
 
           <section className="form-fill">
             <div className="container-fluid">
               <div className={`row px-3 py-3`}>
                 <div className="col-md-5 border-color">
                   <div className="flex-input mt-4">
-                    <TextCom color={'#D4AF37'}>Name :</TextCom>
-                    <TextCom color={'#D4AF37'}>{data?.user?.name}</TextCom>
+                    <TextCom color={theme.textColor}>Name :</TextCom>
+                    <TextCom color={theme.textColor}>{data?.user?.name}</TextCom>
                   </div>
 
                   <div className="flex-input">
-                    <TextCom color={'#D4AF37'}>Phone :</TextCom>
-                    <TextCom color={'#D4AF37'}>{data?.user?.login}</TextCom>
+                    <TextCom color={theme.textColor}>Phone :</TextCom>
+                    <TextCom color={theme.textColor}>{data?.user?.login}</TextCom>
                   </div>
 
                   <div className="flex-input">
-                    <TextCom color={'#D4AF37'}>Gmail :</TextCom>
-                    <TextCom color={'#D4AF37'}>mgmya@gmail.com</TextCom>
+                    <TextCom color={theme.textColor}>Gmail :</TextCom>
+                    <TextCom color={theme.textColor}>mgmya@gmail.com</TextCom>
                   </div>
                   <div className="flex-input">
-                    <TextCom color={'#D4AF37'}>Year of experience :</TextCom>
+                    <TextCom color={theme.textColor}>Year of experience :</TextCom>
                     <div className="input-style">
                       <input
                         type="number"
@@ -279,7 +281,7 @@ const BecomeATrainer = () => {
                     </div>
                   </div>
                   <div className="flex-input">
-                    <TextCom color={'#D4AF37'}>Photos of you :</TextCom>
+                    <TextCom color={theme.textColor}>Photos of you :</TextCom>
 
                     <ImageUploading
                       multiple
@@ -342,7 +344,7 @@ const BecomeATrainer = () => {
                   </ImageUploading>
 
                   <div className="flex-input">
-                    <TextCom color={'#D4AF37'}>Certificate (optional) :</TextCom>
+                    <TextCom color={theme.textColor}>Certificate (optional) :</TextCom>
                     <InputFiles accept='.pdf,.doc' multiple onChange={files => ChangeBase64(files)}>
                       <ButtonCom>Choose File</ButtonCom>
                     </InputFiles>
@@ -356,7 +358,7 @@ const BecomeATrainer = () => {
                     </div>
                   }
                   <div className="flex-input flex-column align-items-start">
-                    <TextCom color={'#D4AF37'}>Why Do You Wanna Join Us?</TextCom>
+                    <TextCom color={theme.textColor}>Why Do You Wanna Join Us?</TextCom>
                     <div className="input-style w-100">
                       <input
                         type="text"
@@ -373,7 +375,7 @@ const BecomeATrainer = () => {
 
                   <div className="container-fluid">
                     <div className="flex-input">
-                      <TextCom color={'#D4AF37'}>Age :</TextCom>
+                      <TextCom color={theme.textColor}>Age :</TextCom>
                       <div className="input-style">
                         <input
                           type="text"
@@ -386,7 +388,7 @@ const BecomeATrainer = () => {
                     </div>
 
                     <div className="flex-input">
-                      <TextCom color={'#D4AF37'}>Height :</TextCom>
+                      <TextCom color={theme.textColor}>Height :</TextCom>
                       <div className="input-style">
                         <input
                           type="text"
@@ -396,7 +398,7 @@ const BecomeATrainer = () => {
                           onChange={(e) => ControlValue("height_ft", e.target.value)}
 
                         />
-                        <TextCom color={'#D4AF37'}>ft</TextCom>
+                        <TextCom color={theme.textColor}>ft</TextCom>
                         <input
                           type="text"
                           id="yoe"
@@ -405,7 +407,7 @@ const BecomeATrainer = () => {
                           onChange={(e) => ControlValue("height_inch", e.target.value)}
 
                         />
-                        <TextCom color={'#D4AF37'}>in</TextCom>
+                        <TextCom color={theme.textColor}>in</TextCom>
 
                       </div>
                     </div>
@@ -413,7 +415,7 @@ const BecomeATrainer = () => {
                       <div className="col-md-6">
 
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Weight :</TextCom>
+                          <TextCom color={theme.textColor}>Weight :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
                             <div className="input-style w-100">
                               <input
@@ -425,12 +427,12 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>Lb</TextCom>
+                            <TextCom color={theme.textColor}>Lb</TextCom>
                           </div>
                         </div>
 
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Neck :</TextCom>
+                          <TextCom color={theme.textColor}>Neck :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
                             <div className="input-style w-100">
                               <input
@@ -442,12 +444,12 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
                         </div>
 
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Calf :</TextCom>
+                          <TextCom color={theme.textColor}>Calf :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
@@ -460,12 +462,12 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
                         </div>
 
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Wrist :</TextCom>
+                          <TextCom color={theme.textColor}>Wrist :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
@@ -478,11 +480,11 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
                         </div>
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Waist :</TextCom>
+                          <TextCom color={theme.textColor}>Waist :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
@@ -495,7 +497,7 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
                         </div>
                       </div>
@@ -503,7 +505,7 @@ const BecomeATrainer = () => {
 
 
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Chest :</TextCom>
+                          <TextCom color={theme.textColor}>Chest :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
@@ -516,12 +518,12 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
                         </div>
 
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Hip :</TextCom>
+                          <TextCom color={theme.textColor}>Hip :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
@@ -533,12 +535,12 @@ const BecomeATrainer = () => {
                                 onChange={(e) => ControlValue("hip", e.target.value)}
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
                         </div>
 
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Shoulders :</TextCom>
+                          <TextCom color={theme.textColor}>Shoulders :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
@@ -551,12 +553,12 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
                         </div>
 
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Arms :</TextCom>
+                          <TextCom color={theme.textColor}>Arms :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
@@ -569,12 +571,12 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
 
                         </div>
                         <div className="flex-input d-flex justify-content-between">
-                          <TextCom color={'#D4AF37'}>Thigh :</TextCom>
+                          <TextCom color={theme.textColor}>Thigh :</TextCom>
                           <div className="d-flex justify-content-end align-items-end right-side-input">
 
                             <div className="input-style  w-100">
@@ -587,7 +589,7 @@ const BecomeATrainer = () => {
 
                               />
                             </div>
-                            <TextCom color={'#D4AF37'}>in</TextCom>
+                            <TextCom color={theme.textColor}>in</TextCom>
                           </div>
                         </div>
 

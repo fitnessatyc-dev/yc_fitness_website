@@ -15,10 +15,10 @@ export const StyledComment = styled.div`
   height: 40px;
    padding: 3px;
    border: 0;
-   color: white;
-  border-bottom: 1px solid #D4AF37;
+   color: ${({ theme }) =>  `${theme.textInputColor}`};
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 5px;
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   &:focus-visible{
     outline: none;
   }
@@ -26,7 +26,7 @@ export const StyledComment = styled.div`
 }
 .bg-chg{
   width: fit-content;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) => `${theme.primary}`};
   border-radius: 5px;
   padding: 5px;
   cursor: pointer;
@@ -37,7 +37,7 @@ export const StyledComment = styled.div`
   .comment-func-block{
   transition: all 0.3s ease-in-out;
     overflow: hidden;
-    background-color: #D4AF37;
+    background-color: ${({ theme })=> `${theme.primary}`};
     border-radius: 8px;
     height: 0;
     z-index : 100;
@@ -52,7 +52,7 @@ export const StyledComment = styled.div`
 }
 
 .modalForm{
-    background: #D4AF37;
+    background: ${({ theme })=> `${theme.primary}`};
     padding: 10px;
     border-radius: 10px;
     width: 400px;

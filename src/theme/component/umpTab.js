@@ -9,7 +9,7 @@ margin-bottom: 17px;
   display: flex;
   justify-content: start;
   align-items: center;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding: 8px;
   gap:10px;
   border-radius: 8px;
@@ -19,7 +19,7 @@ margin-bottom: 17px;
   }
 }
 .active{
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 8px;
   padding-block: 5px;
   .tab{

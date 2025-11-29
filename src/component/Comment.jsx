@@ -13,8 +13,10 @@ import { RxCross2 } from 'react-icons/rx'
 import { Mention, MentionsInput } from 'react-mentions';
 import PureModal from 'react-pure-modal';
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "styled-components";
 
 const CommentSection = ({ listComment, callList, type }) => {
+  
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.auth.user_data);
   const [isMainShow, setIsMainShow] = useState("")
@@ -30,8 +32,9 @@ const CommentSection = ({ listComment, callList, type }) => {
   const navigate = useNavigate();
   // const [reacted, isReacted] = useState(false)
   // const userData = useSelector((state) => state.auth.user_data);
+  const theme = useTheme();
 
-  console.log("list comment", listComment)
+  
   const users = [
 		{
 			id: '1',
@@ -130,7 +133,7 @@ const CommentSection = ({ listComment, callList, type }) => {
       e.target.style.stroke = 'transparent';
     } else{
       e.target.style.fill = 'transparent';
-      e.target.style.stroke = '#D4AF37';
+      e.target.style.stroke = theme.textColor;
     }
 
     callList()
@@ -170,7 +173,7 @@ const CommentSection = ({ listComment, callList, type }) => {
               <div className="comment-all position-relative  w-100">
                 <div className="specfic-comment">
                   <div className="comment-sector">
-                    <TextCom color='#D4AF37' size={18} className={'fw-bold'}>{item?.partner_id?.name}</TextCom>
+                    <TextCom color={theme.textColor} size={18} className={'fw-bold'}>{item?.partner_id?.name}</TextCom>
                     {
                       isEditShow[idx] ?
                         <>
@@ -185,24 +188,24 @@ const CommentSection = ({ listComment, callList, type }) => {
                           </div>
                         </>
                         :
-                        <TextCom color='#D4AF37' size={16} className={'mx-3'}>{item?.name} </TextCom>
+                        <TextCom color={theme.textColor} size={16} className={'mx-3'}>{item?.name} </TextCom>
                     }
                   </div>
                   <div className="function-comment d-flex justify-content-start align-items-start gap-3">
                     <div className="d-flex justify-content-start align-items-center gap-1 c-unset">
-                        <IoIosHeart style={{cursor : "pointer"}} fill={item.is_react ? 'red' : 'transparent'} stroke={item.is_react ? 'transparent' : '#D4AF37'} strokeWidth='30px' size={25} onClick={(e) => CreateRemoveReact(e,item.id)}/>
-                        <TextCom color={'#D4AF37'} onClick={() => onShowReactList(item.id)}>{item.react_count}</TextCom>
+                        <IoIosHeart style={{cursor : "pointer"}} fill={item.is_react ? 'red' : 'transparent'} stroke={item.is_react ? 'transparent' : theme.textColor} strokeWidth='30px' size={25} onClick={(e) => CreateRemoveReact(e,item.id)}/>
+                        <TextCom color={theme.textColor} onClick={() => onShowReactList(item.id)}>{item.react_count}</TextCom>
                       </div>
                     <div className="d-flex justify-content-start align-items-center gap-1 c-unset">
-                      <FiMessageCircle fill='#D4AF37' size={25} onClick={() => ReplyCommentPopup(idx,item?.partner_id?.name)} />
-                      <TextCom color={'#D4AF37'}>{item.child_comment_count ?? 0}</TextCom>
+                      <FiMessageCircle fill={theme.textColor} size={25} onClick={() => ReplyCommentPopup(idx,item?.partner_id?.name)} />
+                      <TextCom color={theme.textColor}>{item.child_comment_count ?? 0}</TextCom>
                     </div>
                     
                   </div>
                   {
                     userData.partner_id === item.partner_id.id &&
                     <div className="position-absolute right-0 hover-func" style={{ top: '10px' }}>
-                      <BsThreeDotsVertical fill='#D4AF37' size={25} />
+                      <BsThreeDotsVertical fill={theme.textColor} size={25} />
                       <div className="comment-func-block">
                         <TextCom size={16} className={'fw-bold'} onClick={() => EditText(idx, item?.name)}>Edit</TextCom>
                         <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => deleteComment(item.id)}>Delete </TextCom>
@@ -229,7 +232,7 @@ const CommentSection = ({ listComment, callList, type }) => {
                       // console.log(id)
                   }}/>
                   </MentionsInput> */}
-                  <IoIosSend fill="#D4AF37" size={30} onClick={() => ReplyComment(item.id, idx, 'main')} />
+                  <IoIosSend fill={theme.textColor} size={30} onClick={() => ReplyComment(item.id, idx, 'main')} />
                 </div>
                 }
                 
@@ -245,7 +248,7 @@ const CommentSection = ({ listComment, callList, type }) => {
                     {
                       userData.partner_id === childItem.partner_id.id &&
                       <div className="position-absolute right-0 hover-func" style={{ top: '10px' }}>
-                        <BsThreeDotsVertical fill='#D4AF37' size={25} />
+                        <BsThreeDotsVertical fill={theme.textColor} size={25} />
                         <div className="comment-func-block">
                           <TextCom size={16} className={'fw-bold'} >Edit</TextCom>
                           <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => deleteComment(childItem.id)}>Delete </TextCom>
@@ -254,18 +257,18 @@ const CommentSection = ({ listComment, callList, type }) => {
                     }
                     <div className="specfic-comment">
                       <div className="comment-sector">
-                        <TextCom color='#D4AF37' size={18} className={'fw-bold'}>{childItem?.partner_id.name}</TextCom>
-                        <TextCom color='#D4AF37' size={16} className={'mx-3'}>{childItem?.name} </TextCom>
+                        <TextCom color={theme.textColor} size={18} className={'fw-bold'}>{childItem?.partner_id.name}</TextCom>
+                        <TextCom color={theme.textColor} size={16} className={'mx-3'}>{childItem?.name} </TextCom>
                       </div>
                       <div className="function-comment d-flex justify-content-start align-items-start gap-3">
                         <div className="d-flex justify-content-start align-items-center gap-1 c-unset">
-                          <IoIosHeart style={{cursor : "pointer"}} fill={childItem?.is_react ? 'red' : 'transparent'} stroke={childItem?.is_react ? 'transparent' : '#D4AF37'} strokeWidth='30px' size={25} onClick={(e) => CreateRemoveReact(e,childItem?.id)}/>
-                          <TextCom color={'#D4AF37'} onClick={() => onShowReactList(childItem?.id)}>{childItem?.react_count}</TextCom>
+                          <IoIosHeart style={{cursor : "pointer"}} fill={childItem?.is_react ? 'red' : 'transparent'} stroke={childItem?.is_react ? 'transparent' : theme.textColor} strokeWidth='30px' size={25} onClick={(e) => CreateRemoveReact(e,childItem?.id)}/>
+                          <TextCom color={theme.textColor} onClick={() => onShowReactList(childItem?.id)}>{childItem?.react_count}</TextCom>
                         </div>
                         <div className="d-flex justify-content-start align-items-center gap-1 c-unset"
                           onClick={() => ReplySecondary(childItem.id, childItem?.partner_id.name)}>
 
-                          <FiMessageCircle fill='#D4AF37' size={25} />
+                          <FiMessageCircle fill={theme.textColor} size={25} />
                         </div>
                       </div>
                     </div>
@@ -288,7 +291,7 @@ const CommentSection = ({ listComment, callList, type }) => {
                       
                         }}/>
                         </MentionsInput> */}
-                        <IoIosSend fill="#D4AF37" size={30} onClick={() => ReplyComment(item.id, childItem.id, 'child')} />
+                        <IoIosSend fill={theme.textColor} size={30} onClick={() => ReplyComment(item.id, childItem.id, 'child')} />
                       </div>
                     }
                   </div>

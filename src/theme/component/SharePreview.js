@@ -19,7 +19,7 @@ export const StyledSharePreview = styled.div`
 }
     }
     .custom-border{
-      border: 1px solid #D4AF37;
+      border: ${({ theme }) =>  `1px solid ${theme.primary}`};
       border-radius: 8px;
       padding: 10px;
       margin-top: 10px;
@@ -30,10 +30,10 @@ export const StyledSharePreview = styled.div`
   height: 40px;
    padding: 3px;
    border: 0;
-   color: white;
-  border-bottom: 1px solid #D4AF37;
+   color: ${({ theme }) =>  `${theme.textInputColor}`};
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 5px;
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   &:focus-visible{
     outline: none;
   }
@@ -53,7 +53,7 @@ select {
   /* padding: 0.675em 6em 0.675em 1em; */
   background-color: transparent;
   /* border: 0px; */
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 0.25rem;
   color: white;
   cursor: pointer;
@@ -71,7 +71,7 @@ select {
 .custom-select::before {
   border-left: var(--size) solid transparent;
   border-right: var(--size) solid transparent;
-  border-bottom: var(--size) solid #D4AF37;
+  border-bottom: ${({ theme }) =>  `var(--size) solid ${theme.primary}`};
   top:15%;
   opacity: 0;
 }
@@ -79,13 +79,13 @@ select {
 .custom-select::after {
   border-left: var(--size) solid transparent;
   border-right: var(--size) solid transparent;
-  border-top: var(--size) solid #D4AF37;
+  border-top: ${({ theme }) =>  `var(--size) solid ${theme.primary}`};
   top: 45%;
   opacity: 0;
 
 }
 .CheckBgColor{
-  background-color:#d4af37 ;
+  background-color : ${({ theme }) =>  `${theme.primary}`};
   border-radius: 10px;
   padding: 5px;
   /* position: absolute;

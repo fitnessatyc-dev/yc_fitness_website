@@ -15,6 +15,7 @@ import 'intl-tel-input/build/css/intlTelInput.css'
 import intlTelInput from 'intl-tel-input';
 import { getTokenFun } from '../firebase';
 import Swal from 'sweetalert2';
+import { useTheme } from 'styled-components';
 
 export default function Login() {
   const dispatch = useDispatch();
@@ -26,8 +27,11 @@ export default function Login() {
     confirm_password: "",
     email: "",
     address: "",
-    otp: ""
+    otp: "",
+    voip_token: "",
+    device_info: "android"
   })
+  const theme = useTheme();
   const [apiCall, setapiCall] = useState(false)
   const [downtime, setDownTime] = useState('');
   const [otpText, setOtpText] = useState('GET OTP');
@@ -178,7 +182,9 @@ export default function Login() {
       let obj = {
         phone: "",
         password: formData.password,
-        firebase_token: firebaseToken
+        firebase_token: firebaseToken,
+        voip_token: "",
+        device_info: "android"
       }
       if(registerWith === "phone"){
         obj.phone = formData.login
@@ -248,14 +254,14 @@ export default function Login() {
           }
           <div className="middle-text">
             <div className='form-style'>
-              <TextCom align='center' fontfamily='Times New Roman' color='#D4AF37' size='30' className={'mb-4'}>
+              <TextCom align='center' fontfamily='Times New Roman' color={theme.primary} size='30' className={'mb-4'}>
                 Register
               </TextCom>
               <div className='d-flex justify-content-center align-items-center gap-4 mb-3'>
-                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                <div onClick={() => setRegisterWith('phone')} className='cursor-pointer p-2 rounded' style={registerWith === 'phone' ? {backgroundColor : theme.primary,color : "black"} : {color : 'white'}}>
                   Register with Phone
                 </div>
-                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : '#D4AF37',color : "black"} : {color : 'white'}}>
+                <div onClick={() => setRegisterWith('email')} className='cursor-pointer p-2 rounded' style={registerWith === 'email' ? {backgroundColor : theme.primary,color : "black"} : {color : 'white'}}>
                   Register with Email
                 </div>
               </div>

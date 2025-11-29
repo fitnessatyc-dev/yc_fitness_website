@@ -23,13 +23,15 @@ import { StyledProfileBlock } from '../theme';
 import { GetUser, PostUser, acceptFriendStatus, cancelFriendStatus, checkFriendStatus, createFollow, createFriendReq, deleteFollow, forgotPassword, getBlockList, getCheckFriendList, otpValidate, rejectFriendStatus, unfriend, userBlockUnblock } from '../store';
 import { copyToClipboard } from '../utils';
 import { callGroupChatID } from '../store/chat/chatSlice';
+import DefaultCoverPhoto from '../../assets/default-cover-photo.jpg'
 import WebSocketManager from './SocketController';
+import { useTheme } from 'styled-components';
 
 
 const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
   const {userID:otherUserID, partnerID:otherPartnerID} = useParams()
   const userData = useSelector((state) => state.auth.user_data);
-
+  const theme = useTheme()
   const otherUserData = useSelector((state) => state.auth.otherUser_data);
   const [coverImg, setCoverImg] = useState(userData?.cover_photo);
   const [backgroundImg, setBackgroundImg] = useState(userData?.image_1920)
@@ -50,9 +52,10 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
     image_1920: null
   })
   const [followStatus, setFollowStatus] = useState(false)
+  const [loading, setLoading] = useState(false)
   // const webSocket = WebSocketManager();
   const CallApi = async()=>{
-   
+    setLoading(true)
     const res = await dispatch(checkFriendStatus(otherUserID))
     
     
@@ -63,7 +66,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
       setFollowStatus(res.payload.data.is_follow)
     }
     
-    
+    setLoading(false)
     
   }
   const friendList = async ()=>{
@@ -109,7 +112,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
       }
       const res = await dispatch(callGroupChatID(obj))
       if(res?.payload?.id) setGroupMessageId(res.payload.id)
-      console.log('getChatID',res.payload.id)
+      console.log('getChatID',res.payload.id,otherPartnerID)
     }
   }
   useEffect(() => {
@@ -245,8 +248,27 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
     }
     const result = await dispatch(PostUser(obj));
     console.log('rsssss', result);
-    setCoverImg(result.payload.data.cover_photo)
-    setBackgroundImg(result.payload.data.image_1920)
+    if(result.payload && result.payload.isFullFilled && result.payload.data){
+      setCoverImg(result.payload.data.cover_photo)
+      setBackgroundImg(result.payload.data.image_1920)
+    }else{
+      const Toast = Swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.onmouseenter = Swal.stopTimer;
+          toast.onmouseleave = Swal.resumeTimer;
+        }
+      });
+      Toast.fire({
+        icon: "error",
+        title: result.payload.message
+      });
+    }
+    
 
     dispatch(GetUser(userData?.id))
     EditProfileName(null)
@@ -317,8 +339,9 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
     }
   return (
     <StyledProfileBlock>
+      
       <div className="banner">
-        <img src={otherProfile ? otherUserData?.cover_photo :coverImg} alt="" className='w-100' />
+        <img src={otherProfile ? otherUserData?.cover_photo ? otherUserData?.cover_photo : DefaultCoverPhoto : coverImg ? coverImg : DefaultCoverPhoto} alt="" className='w-100' />
         {
           !otherProfile &&
         <div className='overlay-bgimg'>
@@ -363,10 +386,10 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
                   <div className="profile-name-function-block">
                     <div className="d-flex justify-content-center align-items-center gap-2">
                       <div className="tick-border" onClick={() => sendReq('name')}>
-                        <TiTick size={26} fill='#D4AF37' />
+                        <TiTick size={26} fill={theme.textColor} />
                       </div>
                       <div className="cross-border" onClick={() => EditProfileName('nameChange')}>
-                        <RxCross2 size={24} color='#D4AF37' />
+                        <RxCross2 size={24} color={theme.textColor} />
                       </div>
                     </div>
                   </div>
@@ -385,21 +408,21 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
                   <div className="profile-name-function-block">
                     <div className="d-flex justify-content-center align-items-center gap-2">
                       <div className="tick-border" onClick={() => sendReq('bio')}>
-                        <TiTick size={26} fill='#D4AF37' />
+                        <TiTick size={26} fill={theme.textColor} />
                       </div>
                       <div className="cross-border" onClick={() => EditProfileName('bioChange')}>
-                        <RxCross2 size={24} color='#D4AF37' />
+                        <RxCross2 size={24} color={theme.textColor} />
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div className="d-flex justify-content-start profile-name align-items-center gap-1">
-                <TextCom color={'#D4AF37'} size={20} className={'fw-bold'}>{otherProfile ? otherUserData?.name :userData?.name}</TextCom>
+                <TextCom color={theme.textColor} size={20} className={'fw-bold'}>{otherProfile ? otherUserData?.name :userData?.name}</TextCom>
                 {CheckRole()}
                 {
                   !otherProfile &&
-                <HiPencil fill='#D4AF37' className='cursor-pointer' onClick={() => EditProfileName('nameChange')} />
+                <HiPencil fill={theme.textColor} className='cursor-pointer' onClick={() => EditProfileName('nameChange')} />
                 }
                 {
                   // otherProfile ?
@@ -413,10 +436,10 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
 
 
             <div className="d-flex justify-content-start align-items-center gap-1 mb-3">
-              <TextCom color={'#D4AF37'} size='16'>{otherProfile ? otherUserData?.bio :userData?.bio || 'No bio yet'}</TextCom>
+              <TextCom color={theme.textColor} size='16'>{otherProfile ? otherUserData?.bio :userData?.bio || 'No bio yet'}</TextCom>
               {
                 !otherProfile &&
-              <HiPencil fill='#D4AF37' className='cursor-pointer' onClick={() => EditProfileName('bioChange')} />
+              <HiPencil fill={theme.textColor} className='cursor-pointer' onClick={() => EditProfileName('bioChange')} />
               }
             </div>
             {
@@ -446,9 +469,10 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
             }
 
               {/* <ButtonCom className='px-3 mx-3' onClick={()=>blockControl()}>{isBlockedUser === false? 'Block' :'Unblock'}</ButtonCom> */}
-              <ButtonCom className='px-3 mx-3' onClick={()=>navigate(`/message/${groupMessageId}`)}>Message</ButtonCom>
+              {otherProfile && groupMessageId !== 0 && <ButtonCom className='px-3 mx-3' onClick={()=>navigate(`/message/${groupMessageId}`)}>Message</ButtonCom>}
               {
-                followStatus ? <ButtonCom className='px-3' onClick={() => handleUnfollow()}>Unfollow</ButtonCom> : <ButtonCom className='px-3' onClick={() => handleFollow()}>Follow</ButtonCom>
+                !loading ?
+                followStatus ? <ButtonCom className='px-3' onClick={() => handleUnfollow()}>Unfollow</ButtonCom> : <ButtonCom className='px-3' onClick={() => handleFollow()}>Follow</ButtonCom> : <></>
               }
               
               </>
@@ -457,10 +481,10 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
             {
               !otherProfile &&
             <div className="d-flex justify-content-start align-items-center gap-1">
-              <ButtonCom className='px-3'>Edit Profile</ButtonCom>
-              <ButtonCom icon={<IoArrowRedoOutline size={23} />} onClick={()=> copyToClipboard(window.location.href)}/>
+              {/* <ButtonCom className='px-3'>Edit Profile</ButtonCom> */}
+              <ButtonCom icon={<IoArrowRedoOutline size={23} />} onClick={()=> copyToClipboard(`${window.location.href}/${userData.id}/${userData.partner_id}`)}/>
               <div className='parent-setting'>
-                <BsThreeDotsVertical fill='#D4AF37' size={25} />
+                <BsThreeDotsVertical fill={theme.textColor} size={25} />
                 <div className='setting cursor-pointer'>
                   <TextCom size='16' className={'mx-4 my-1'} onClick={() => ShowPopup()}>Delete</TextCom>
                 </div>
@@ -473,16 +497,16 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
         <div className="d-flex justify-content-between align-items-center changeDirection">
           <div className='d-flex justify-content-left align-items-center gap-5'>
             <div className="d-flex justify-content-left align-items-center flex-column" onClick={()=> popupFreindList()}>
-              <TextCom color={'#D4AF37'} size={23}>{otherProfile ? otherUserData?.total_friend :userData?.total_friend}</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Friend</TextCom>
+              <TextCom color={theme.textColor} size={23}>{otherProfile ? otherUserData?.total_friend :userData?.total_friend}</TextCom>
+              <TextCom color={theme.textColor} size={16}>Friend</TextCom>
             </div>
             <div className="d-flex justify-content-left align-items-center flex-column">
-              <TextCom color={'#D4AF37'} size={23}>{otherProfile ? otherUserData?.total_social_post :userData?.total_social_post}</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Posts</TextCom>
+              <TextCom color={theme.textColor} size={23}>{otherProfile ? otherUserData?.total_social_post :userData?.total_social_post}</TextCom>
+              <TextCom color={theme.textColor} size={16}>Posts</TextCom>
             </div>
             <div className="d-flex justify-content-left align-items-center flex-column">
-              <TextCom color={'#D4AF37'} size={23}>{otherProfile ? otherUserData?.total_shop_post :userData?.total_shop_post}</TextCom>
-              <TextCom color={'#D4AF37'} size={16}>Shop Posts</TextCom>
+              <TextCom color={theme.textColor} size={23}>{otherProfile ? otherUserData?.total_shop_post :userData?.total_shop_post}</TextCom>
+              <TextCom color={theme.textColor} size={16}>Shop Posts</TextCom>
             </div>
           </div>
           <div className='d-flex justify-content-center align-items-center gap-3'>
@@ -508,7 +532,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
         }}
       >
 
-        <div className="modalForm">
+        <div className="modalForm yellow-modalform">
 
           <div className='cursor-pointer'>
             <TextCom as='h2' size='40px'>All Friend List</TextCom>
@@ -516,7 +540,7 @@ const ProfileBlock = ({otherProfile = false,getFriendList,fetchFollowers}) => {
             {
               totalFriendList.length > 0 && totalFriendList.map((item,idx)=>(
                 <div onClick={()=> navigate(`/profile/${otherUserID}/${otherPartnerID}`)} className='d-flex justify-content-start align-items-center gap-3 mb-3'>
-                <img src={item.cover_photo} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
+                <img src={item.image_1920} width={50} height={50} style={{borderRadius:'50%', objectFit:'cover'}} key={idx} alt="" />
                 <TextCom>{item.name}</TextCom>
                 <div className={`${item.im_status === "offline" ? 'red' : 'green'}`}></div>
                 <br />

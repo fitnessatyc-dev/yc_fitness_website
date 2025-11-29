@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Form from 'react-bootstrap/Form';
 import InputFiles from 'react-input-files';
 import { Carousel } from 'react-responsive-carousel';
@@ -15,6 +15,7 @@ import ProfileImg from '../../assets/profileimg.svg'
 import { GiCutDiamond } from 'react-icons/gi'
 import { useDispatch, useSelector } from "react-redux";
 import { sendCreatePost } from "../store/social/socialSlice";
+import { useTheme } from "styled-components";
 
 const CreatePost = ({ modal, from, data, setModal, setSendCreated, apiCalling, setOffset, setPostList }) => {
   const dispatch = useDispatch()
@@ -26,6 +27,7 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated, apiCalling, s
     view_type: 'public',
     media_line: []
   })
+  const theme = useTheme();
 
   const UploadFunc = async (toload, cb) => {
     await new Promise((resolve, reject) => {
@@ -80,10 +82,10 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated, apiCalling, s
               <AiOutlineDownload size={20} fill="black" />
             </a> */}
             {
-              key.includes('.mp4') ?
+              key.includes('.mp4') || key.includes('.webm') || key.includes('.ogv') ||  key.includes('.mov') || key.includes('.avi') || key.includes('.mkv')?
                 <>
                   <div className="video-tag">
-                    <FaPlayCircle fill="#D4AF37" className="play-icon" />
+                    <FaPlayCircle fill={theme.textColor} className="play-icon" />
                     <video src={uploadFile[key]} width={90} height={90} />
                   </div>
                 </>
@@ -117,6 +119,13 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated, apiCalling, s
     apiCalling()
     setSendCreated((prev) => !prev);
   }
+
+  useEffect(() => {
+    if(newPostData.post_category === "music") {
+      setNewPostData({ ...newPostData, media_line: [] })
+      setuploadFile([])
+    }
+  },[newPostData.post_category])
   return (
     <StyledCreatePost>
       <PureModal
@@ -137,7 +146,7 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated, apiCalling, s
             <img src={userData.image_1920} alt="" width={50} height={50} style={{borderRadius:'50px'}} />
             <div className="d-flex justify-content-start align-items-start flex-column gap-1">
               <div className="d-flex justify-content-start align-items-center gap-1">
-                <TextCom color={'#D4AF37'} size={20}>{userData.name}</TextCom>
+                <TextCom color={theme.textColor} size={20}>{userData.name}</TextCom>
                 {/* <GiCutDiamond fill="#b9f2ff " /> */}
               </div>
               <div className="cursor-pointer flex-input d-flex justify-content-between margin-for-fill pb-2 custom-select">
@@ -155,7 +164,7 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated, apiCalling, s
             </div>
           </div>
           <div className="category mt-3 mb-2">
-            <TextCom color='#D4AF37'>Choose Category</TextCom>
+            <TextCom color={theme.textColor}>Choose Category</TextCom>
             <Form.Select aria-label="Default select example"
               value={newPostData.post_category}
               onChange={(e) => setNewPostData({ ...newPostData, post_category: e.target.value })}
@@ -174,7 +183,7 @@ const CreatePost = ({ modal, from, data, setModal, setSendCreated, apiCalling, s
           <div className="mt-5">
             <textarea placeholder="What's on your mind?" className="text-area" onChange={(e) => setNewPostData({ ...newPostData, caption: e.target.value })}></textarea>
           </div>
-          <InputFiles accept='.jpg,.mp4,.jpeg,.png' onChange={files => ChangeBase64(files)}>
+          <InputFiles accept={newPostData.post_category === "music" ? '.mp4,.webm,.ogv,.mov,.avi,.mkv' : '.jpg,.mp4,.webm,.ogv,.mov,.avi,.mkv,.jpeg,.png'} onChange={files => ChangeBase64(files)}>
             <ButtonCom>Choose File</ButtonCom>
           </InputFiles>
           {

@@ -3,7 +3,7 @@ import styled from "styled-components";
 export const StyledPostDetail = styled.div`
 height: 93.5vh;
 .post-detail{
-background-color: black;
+background-color: ${({ theme }) =>  `${theme.bgColor}`};
 border-radius: 4px;
 padding: 20px;
 padding-top: 30px;
@@ -15,7 +15,7 @@ height: 100%;
 }
 .post{
   width: 100%;
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   padding:17px;
   border-radius: 10px;
   margin-bottom: 10px;
@@ -41,16 +41,16 @@ height: 100%;
   height: 40px;
    padding: 3px;
    border: 0;
-   color: white;
-  border-bottom: 1px solid #D4AF37;
+   color: ${({ theme }) =>  `${theme.textInputColor}`};
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 5px;
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   &:focus-visible{
     outline: none;
   }
   textarea{
     border : none !important;
-    color : white !important;
+    color : ${({ theme }) =>  `${theme.textInputColor} !important`};
   }
 
   .text-area__suggestions {
@@ -71,7 +71,7 @@ height: 100%;
 
 }
 .comment-sector{
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   padding:10px;
   border-radius: 10px;
   min-height: 100px;

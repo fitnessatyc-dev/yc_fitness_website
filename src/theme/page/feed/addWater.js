@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledaddWater = styled.section`
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
 border-radius: 4px;
 padding: 20px;
 padding-top: 30px;
@@ -14,7 +14,7 @@ overflow-y: scroll;
     border-radius: 50%;
     width: 150px;
     height: 150px;
-    background: #000;
+    background: ${({ theme }) =>  `${theme.bgColor}`};
     overflow: hidden;
     backface-visibility: hidden;
     transform: translate3d(0, 0, 0);
@@ -34,6 +34,13 @@ overflow-y: scroll;
     width:300px;
     height: 150px;
     fill: #04ACFF;
+}
+    .back-button{
+  color: ${({ theme }) =>  `${theme.textColor}`};
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 20px;
 }
 /* @keyframes fillAction {
     0% {

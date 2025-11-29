@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledTrainingCenter = styled.section`
 
-background-color: black;
+background-color: ${({ theme }) =>  `${theme.bgColor}`};
 border-radius: 4px;
 padding: 20px;
 padding-top: 30px;
@@ -20,6 +20,12 @@ overflow-y:scroll;
     transform: translate(-50%, -50%);
 }
 
+.modalForm{
+  background : ${({ theme }) =>  `${theme.primary}`};
+  padding: 10px;
+  border-radius: 10px;
+}
+
 .hire-a-trainer{
   display: flex;
   justify-content: start;
@@ -27,14 +33,14 @@ overflow-y:scroll;
   gap: 15px;
 }
 /* .circle-div{
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   width: 30px;
   height: 30px;
   padding: 5px;
   border-radius: 50%;
 } */
 .muscle{
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   display: flex;
   justify-content: center;
   align-items: center;
@@ -48,10 +54,25 @@ overflow-y:scroll;
   gap: 13px;
 
 }
+
+.workout-name{
+  width: 100px;             
+  white-space: nowrap;       
+  overflow: hidden;          
+  text-overflow: ellipsis;
+}
+
+.workout-info-trigger{
+  cursor : pointer;
+}
+
+.workout-vd-play {
+  cursor : pointer;
+}
 .workout-video{
   height: 100%;
-  cursor: pointer;
-  background-color: #D4AF37;
+  // cursor: pointer;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding: 10px;
   display: flex;
   justify-content: start;
@@ -77,7 +98,7 @@ overflow-y:scroll;
 }
 .workout-function{
   cursor: pointer;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding: 10px;
   /* display: flex;
   justify-content: start;
@@ -99,8 +120,12 @@ overflow-y:scroll;
   }
 }
 }
+
+.workout-info-modal{
+  max-width : 400px;
+}
 .tainer-list-modal{
-  background: #D4AF37;
+  background: ${({ theme }) =>  `${theme.primary}`};
     padding: 10px;
     border-radius: 10px;
     width: 400px;
@@ -120,7 +145,7 @@ overflow-y:scroll;
     position: absolute;
     top: 2%;
     right: 2%;
-    background-color: #d4af37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     width: fit-content;
     border-radius: 50%;
     padding: 2px;
@@ -140,7 +165,7 @@ overflow-y:scroll;
 }
 
 .member-card{
-  background-color: #d4af37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding: 20px;
   border-radius: 10px;
   margin-bottom: 20px;

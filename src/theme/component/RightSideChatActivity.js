@@ -3,10 +3,10 @@ import styled from "styled-components";
 export const StyledRightSideChatActivity = styled.div`
 
 .modalForm{
-  background: #D4AF37;
+  background: ${({ theme }) =>  `${theme.primary}`};
     padding: 10px;
     border-radius: 10px;
-    width: 400px;
+    // width: 400px;
 } 
 .right-side{
   /* height: 93.5vh; */
@@ -17,13 +17,13 @@ export const StyledRightSideChatActivity = styled.div`
 }
 .category-selected{
   button{
-    background-color: #e9d592;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
   }
   /* border: 10px solid red; */
 }
   .Blogs{
     /* height: 40vh; */
-    background-color: black;
+    background-color: ${({ theme }) =>  `${theme.bgColor}`};
     border-radius: 5px;
     padding: 10px;
     margin-bottom: 10px;
@@ -39,7 +39,7 @@ export const StyledRightSideChatActivity = styled.div`
   }
   .Friends{
   overflow-y: scroll;
-    background-color: black;
+    background-color: ${({ theme }) =>  `${theme.bgColor}`};
     border-radius: 5px;
     height: 100%;
     /* padding: 10px; */
@@ -61,10 +61,10 @@ export const StyledRightSideChatActivity = styled.div`
 }
 .break{
   height: 1px;
-  background-color:#D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
 }
     .border-color{
-      border-right: 1px solid #D4AF37;
+      border-right: ${({ theme }) =>  `1px solid ${theme.primary}`};
     }
     .user-info{
       display: flex;
@@ -93,7 +93,7 @@ export const StyledRightSideChatActivity = styled.div`
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background-color: #D4AF37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
   
     }
   }
@@ -107,7 +107,7 @@ export const StyledRightSideChatActivity = styled.div`
   place-items : center;
   color : black;
   border-radius : 50%;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
 }
 
 
@@ -117,7 +117,7 @@ export const StyledRightSideChatActivity = styled.div`
   .comment-func-block{
   transition: all 0.3s ease-in-out;
     overflow: hidden;
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
     height: 0;
     z-index : 100;

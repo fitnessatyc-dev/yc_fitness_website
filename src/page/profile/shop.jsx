@@ -11,6 +11,7 @@ import { TextCom, ButtonCom, Post, ProfileBlock, CheckMediaWidth } from '../../c
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllShopList, getAllShopPostList, getMainPost } from '../../store';
 import { useNavigate } from 'react-router-dom';
+import { useTheme } from 'styled-components';
 
 const TextWithToggle = ({ text, maxLength = 100 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -46,6 +47,7 @@ const ProfileShop = () => {
   const userData = useSelector((state) => state.auth.user_data);
   const [shopData, setShopData] = useState([])
   const [makeFunc, setMakeFunc] = useState(false)
+  const theme = useTheme()
 
   const apiCalling = async () => {
     const obj = {
@@ -73,22 +75,22 @@ const ProfileShop = () => {
       <div className="news-feed">
         <div className="d-flex justify-content-between align-items-center">
           <div className="d-flex justify-content-center gap-3 align-items-center mb-3">
-            <BsFillPeopleFill fill="#D4AF37" size={25} />
-            <TextCom color={'#D4AF37'} size={'20'}>Friends</TextCom>
+            <BsFillPeopleFill fill={theme.textColor} size={25} />
+            <TextCom color={theme.textColor} size={'20'}>Friends</TextCom>
           </div>
           <div className="d-flex justify-content-center gap-3 align-items-center mb-3">
-            <TextCom color={'#D4AF37'} size={'20'}>See all</TextCom>
-            <BiRightArrowAlt fill="#D4AF37" size={25} />
+            <TextCom color={theme.textColor} size={'20'}>See all</TextCom>
+            <BiRightArrowAlt fill={theme.textColor} size={25} />
           </div>
         </div>
         <div className="friends mb-3">
           <div className="friend">
             <img src={SquareAungAung} width={80} height={80} alt="" />
-            <TextCom color={'#D4AF37'}>Aung Aung</TextCom>
+            <TextCom color={theme.textColor}>Aung Aung</TextCom>
           </div>
           <div className="friend">
             <img src={SquareAungAung} width={80} height={80} alt="" />
-            <TextCom color={'#D4AF37'}>Aung Aung</TextCom>
+            <TextCom color={theme.textColor}>Aung Aung</TextCom>
           </div>
         </div>
         <div className="function d-flex justify-content-start align-items-center gap-2 mb-3">
@@ -100,7 +102,7 @@ const ProfileShop = () => {
         </div>
 
         <div className="post-and-activites">
-          <TextCom color={'#D4AF37'} className={'mb-3'}>Posts and activities</TextCom>
+          <TextCom color={theme.textColor} className={'mb-3'}>Posts and activities</TextCom>
 
           <div className="items-list mt-4">
             <div className="container-fluid">

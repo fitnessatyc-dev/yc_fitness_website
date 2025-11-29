@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledRentHistory = styled.div`
 .shopdetail{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   border-radius: 4px;
   padding: 27px;
   padding-top: 30px;
@@ -12,13 +12,13 @@ export const StyledRentHistory = styled.div`
       display: none;
   }
   .bg-color{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     padding: 8px;
     border-radius: 8px;
 
   }
   .one-item-list{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 12px;
@@ -26,7 +26,7 @@ export const StyledRentHistory = styled.div`
   }
 }
 .addFullStar {
-  fill: #D4AF37;
+  fill: ${({ theme }) =>  `${theme.primary}`};
 }
 .pure-modal-backdrop{
 left: -55px;
@@ -44,7 +44,7 @@ left: -55px;
     }
     tbody{
       tr{
-        background-color :  #D4AF37;
+        background-color :  ${({ theme }) =>  `${theme.primary}`};
         border-radius : 10px;
         td{
           padding : 10px 0;

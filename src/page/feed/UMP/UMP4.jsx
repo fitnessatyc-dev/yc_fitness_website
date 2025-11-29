@@ -10,6 +10,7 @@ import { useDispatch } from "react-redux"
 import { useEffect, useMemo, useState } from "react"
 import { DietTypeList, PostMemberPlan } from "../../../store"
 import Swal from "sweetalert2"
+import { useTheme } from "styled-components"
 
 const UMP4 = () => {
   const navigate = useNavigate()
@@ -18,6 +19,7 @@ const UMP4 = () => {
     daily_life: null,
     diet_type: null,
   })
+  const theme = useTheme()
   const [dietTypeList, setDietTypeList] = useState([])
 
   useEffect(() => {
@@ -40,26 +42,26 @@ const UMP4 = () => {
   }
   const ChangeRoute = () => {
     const NotHaveNull = Object.values(data).every(x => x !== null)
-    if (NotHaveNull) {
+    // if (NotHaveNull) {
       dispatch(PostMemberPlan(data))
       navigate('/app/ump-5')
-    } else {
-      const Toast = Swal.mixin({
-        toast: true,
-        position: "top-end",
-        showConfirmButton: false,
-        timer: 3000,
-        timerProgressBar: true,
-        didOpen: (toast) => {
-          toast.onmouseenter = Swal.stopTimer;
-          toast.onmouseleave = Swal.resumeTimer;
-        }
-      });
-      Toast.fire({
-        icon: "error",
-        title: "Please check one of Each side!"
-      });
-    }
+    // } else {
+    //   const Toast = Swal.mixin({
+    //     toast: true,
+    //     position: "top-end",
+    //     showConfirmButton: false,
+    //     timer: 3000,
+    //     timerProgressBar: true,
+    //     didOpen: (toast) => {
+    //       toast.onmouseenter = Swal.stopTimer;
+    //       toast.onmouseleave = Swal.resumeTimer;
+    //     }
+    //   });
+    //   Toast.fire({
+    //     icon: "error",
+    //     title: "Please check one of Each side!"
+    //   });
+    // }
   }
   return (
     <StyledUMP2>
@@ -70,7 +72,7 @@ const UMP4 = () => {
         <div className="row">
           <div className="col-md-6">
             <div className="physical ump4">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Your Typical Day</TextCom>
+              <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>Your Typical Day</TextCom>
               <UMPTab img={Attheoffice} imgwidth='' imgheight='' text='At the office' note='Little to no physical activity' className={'physicaltab'} onClick={() => [MakeActive('.physicaltab', 0), ControlValue('daily_life', 'at_the_office')]} />
               <UMPTab img={WalkingDaily} imgwidth='' imgheight='' text='Walking Daily' note='Moderate amount of physical Activity' className={'physicaltab'} onClick={() => [MakeActive('.physicaltab', 1), ControlValue('daily_life', 'walking_daily')]} />
               <UMPTab img={WorkingPhysically} imgwidth='' imgheight='' text='Working Physically' note='Good amount of physical activity' className={'physicaltab'} onClick={() => [MakeActive('.physicaltab', 2), ControlValue('daily_life', 'working_physically')]} />
@@ -80,7 +82,7 @@ const UMP4 = () => {
           </div>
           <div className="col-md-6">
             <div className="preferred ump4">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Diet Type</TextCom>
+              <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>Diet Type</TextCom>
               {
                 dietTypeList.map((item, idx) => (
                   <UMPTab img={item.image_url} imgwidth='' imgheight='' text={item.name} note='' className={'dietType'} onClick={() => [MakeActive('.dietType', idx), ControlValue('diet_type', item.id)]} />

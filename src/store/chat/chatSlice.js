@@ -5,8 +5,14 @@ const initialState = {
 };
 
 export const callAllChannel = createAsyncThunk('chatSlice/allMessage', async (data, thunkAPI) => {
-  console.log("chat details", data)
   return await sendAPI('getAllChannel', 'POST', data,null,true).then((res) => {
+    return res.result
+  }).catch((error) => {
+    return error
+  })
+})
+export const getCallHistory = createAsyncThunk('chatSlice/getCallHistory', async (data, thunkAPI) => {
+  return await sendAPI('getCallHistory', 'POST', data).then((res) => {
     return res.result
   }).catch((error) => {
     return error
@@ -126,6 +132,31 @@ export const getReactionList =  createAsyncThunk('chatSlice/getReactionList', as
 })
 export const getReactedUsers =  createAsyncThunk('chatSlice/getReactedUsers', async (data) => {
   return await sendAPI('getReactedUsers', 'POST', data,null,true).then((res) => {
+    return res.result
+  })
+})
+export const getAgoraDetails =  createAsyncThunk('chatSlice/getAgoraDetails', async (data) => {
+  return await sendAPI('getAgoraDetails', 'POST', data,`/${data.channel_id}`,true).then((res) => {
+    return res.result
+  })
+})
+export const acceptIncomingCall =  createAsyncThunk('chatSlice/acceptIncomingCall', async (data) => {
+  return await sendAPI('acceptIncomingCall', 'POST', data,`/${data.id}`,true).then((res) => {
+    return res.result
+  })
+})
+export const rejectIncomingCall =  createAsyncThunk('chatSlice/rejectIncomingCall', async (data) => {
+  return await sendAPI('rejectIncomingCall', 'POST', data,`/${data.id}/${data.user_id}`,true).then((res) => {
+    return res.result
+  })
+})
+export const leaveCall =  createAsyncThunk('chatSlice/leaveCall', async (data) => {
+  return await sendAPI('leaveCall', 'POST', data,null,true).then((res) => {
+    return res.result
+  })
+})
+export const getCallQueue =  createAsyncThunk('chatSlice/getCallQueue', async (data) => {
+  return await sendAPI('getCallQueue', 'POST', data,null,true).then((res) => {
     return res.result
   })
 })

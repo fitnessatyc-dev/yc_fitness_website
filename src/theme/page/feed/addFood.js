@@ -10,7 +10,7 @@ overflow-y: scroll;
     display: none;
 }
 .trackfood,.log-everything,.main-table{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
 border-radius: 4px;
 padding: 20px;
 padding-top: 30px;
@@ -25,7 +25,7 @@ padding-top: 30px;
 .fats{
   .animation-line{
     position: absolute;
-    border: 2px solid #D4AF37;
+    border: ${({ theme }) =>  `2px solid ${theme.primary}`};
     width: 50%;
     top: -1px;
     /* height: 2px; */
@@ -34,7 +34,7 @@ padding-top: 30px;
 .protein{
   .animation-line{
     position: absolute;
-    border: 2px solid #D4AF37;
+    border: ${({ theme }) =>  `2px solid ${theme.primary}`};
     width: 20%;
     top: -1px;
   }
@@ -42,13 +42,13 @@ padding-top: 30px;
 .carbs{
   .animation-line{
     position: absolute;
-    border: 2px solid #D4AF37;
+    border: ${({ theme }) =>  `2px solid ${theme.primary}`};
     width: 80%;
     top: -1px;
   }
 }
 .baseline{
-  border-bottom: 0.5px solid #D4AF37;
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   width: 100%;
   /* height: 10px; */
   position: relative;
@@ -57,7 +57,7 @@ padding-top: 30px;
 height: 100%;
 .the-list{
   padding:20px;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
 border-radius: 4px;
 
   /* height: 100%; */
@@ -81,7 +81,7 @@ border-radius: 4px;
         outline: none !important;
       }
       &::placeholder{
-        /* color: #D4AF37 !important; */
+        
         opacity: 1 !important;
       }
     }
@@ -123,7 +123,7 @@ margin-top: 10px;
 }
 
 .modalForm {
-    background-color: black;
+    ${({ theme }) =>  `${theme.bgColor}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -155,7 +155,7 @@ margin-top: 10px;
     position: absolute;
     top: 2%;
     right: 2%;
-    background-color: #d4af37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     width: fit-content;
     border-radius: 50%;
     padding: 2px;
@@ -166,11 +166,18 @@ margin-top: 10px;
     position: absolute;
     top: 10px;
     right: 10px;
-    background-color: #d4af37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     width: fit-content;
     border-radius: 50%;
     padding: 2px;
     z-index: 30;
     cursor: pointer;
   }
+.back-button{
+  color: ${({ theme }) =>  `${theme.textColor}`};
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 20px;
+}
 `

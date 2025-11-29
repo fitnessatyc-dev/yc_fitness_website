@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { StyledShopRatings } from "../../theme"
 import { useState, useLayoutEffect, useEffect } from "react";
 import { TextCom, CheckMediaWidth, ShopHeader, ButtonCom, RightSideChatActivity } from "../../component"
@@ -6,6 +6,8 @@ import { useDispatch } from "react-redux";
 import { getAllShopList, getAllShopPostList, getShopReviews } from "../../store/shop/shopSlice";
 import { ImStarFull } from "react-icons/im";
 import { ImStarEmpty } from "react-icons/im";
+import { FaArrowLeftLong } from "react-icons/fa6";
+import { useTheme } from "styled-components";
 
 const TextWithToggle = ({ text, maxLength = 100 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -46,6 +48,7 @@ const ShopRatings = () => {
   const [shopDetails, setShopDetails] = useState({})
   const [shopReviews, setShopReviews] = useState([])
   const stars = Array.from({ length: 5 });
+  const theme = useTheme();
 
   async function CallApi() {
     const obj = {
@@ -102,30 +105,34 @@ const ShopRatings = () => {
         <div className="row">
           <div className="col-md-8 px-0">
             <div className="shopdetail">
+              <Link to={'/app/shop'} className='back-button'>
+                <FaArrowLeftLong />
+                <span>Back</span>
+              </Link>
               <div className="d-flex justify-content-start align-items-center">
-                <TextCom color={'#D4AF37'} size={24}>{shopDetails.results && shopDetails.results.length > 0 ? shopDetails.results[0].name : ""}'s Ratings</TextCom>
+                <TextCom color={theme.textColor} size={24}>{shopDetails.results && shopDetails.results.length > 0 ? shopDetails.results[0].name : ""}'s Ratings</TextCom>
               </div>
               <div className="items-list mt-4">
                 <div className="container-fluid">
                   <div className="d-flex gap-3 align-items-center justify-content-between">
                     <div className="d-flex flex-column align-items-center">
-                      <TextCom size={60} color="white">{shopDetails.results && shopDetails.results.length > 0 ? shopDetails.results[0].rate_count : ""}</TextCom>
-                      <TextCom size={20} color="white">out of 5</TextCom>
+                      <TextCom size={60} color={theme.textColor}>{shopDetails.results && shopDetails.results.length > 0 ? shopDetails.results[0].rate_count : ""}</TextCom>
+                      <TextCom size={20} color={theme.textColor}>out of 5</TextCom>
                     </div>
                     <div className="">
                       <div className="d-flex align-items-center gap-2 justify-content-between mb-1">
                         <div className="d-flex align-items-center gap-1 justify-content-end" style={{width : '75px'}}>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
                         </div>
                         <div style={{ width: '150px', backgroundColor: '#939393', borderRadius: '5px', overflow: 'hidden' }}>
                           <div
                             style={{
                               width: `${(shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].five_star) : 0) / (shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].total_rate_user_count) : 0) * 100}%`,
-                              backgroundColor: '#D4AF37',
+                              backgroundColor: theme.textColor,
                               height: '5px',
                               transition: 'width 0.5s'
                             }}
@@ -134,17 +141,17 @@ const ShopRatings = () => {
                       </div>
                       <div className="d-flex align-items-center gap-2 justify-content-between mb-1">
                         <div className="d-flex align-items-center gap-1 justify-content-end" style={{width : '75px'}}>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
                           
                         </div>
                         <div style={{ width: '150px', backgroundColor: '#939393', borderRadius: '5px', overflow: 'hidden' }}>
                           <div
                             style={{
                               width: `${(shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].four_star) : 0) / (shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].total_rate_user_count) : 0) * 100}%`,
-                              backgroundColor: '#D4AF37',
+                              backgroundColor: theme.textColor,
                               height: '5px',
                               transition: 'width 0.5s'
                             }}
@@ -153,16 +160,16 @@ const ShopRatings = () => {
                       </div>
                       <div className="d-flex align-items-center gap-2 justify-content-between mb-1">
                         <div className="d-flex align-items-center gap-1 justify-content-end" style={{width : '75px'}}>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
                         
                         </div>
                         <div style={{ width: '150px', backgroundColor: '#939393', borderRadius: '5px', overflow: 'hidden' }}>
                           <div
                             style={{
                               width: `${(shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].three_star) : 0) / (shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].total_rate_user_count) : 0) * 100}%`,
-                              backgroundColor: '#D4AF37',
+                              backgroundColor: theme.textColor,
                               height: '5px',
                               transition: 'width 0.5s'
                             }}
@@ -171,15 +178,15 @@ const ShopRatings = () => {
                       </div>
                       <div className="d-flex align-items-center gap-2 justify-content-between mb-1">
                         <div className="d-flex align-items-center gap-1 justify-content-end" style={{width : '75px'}}>
-                          <ImStarFull size={12} color="white"/>
-                          <ImStarFull size={12} color="white"/>
+                          <ImStarFull size={12} color={theme.textColor}/>
+                          <ImStarFull size={12} color={theme.textColor}/>
                     
                         </div>
                         <div style={{ width: '150px', backgroundColor: '#939393', borderRadius: '5px', overflow: 'hidden' }}>
                           <div
                             style={{
                               width: `${(shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].two_star) : 0) / (shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].total_rate_user_count) : 0) * 100}%`,
-                              backgroundColor: '#D4AF37',
+                              backgroundColor: theme.textColor,
                               height: '5px',
                               transition: 'width 0.5s'
                             }}
@@ -188,14 +195,14 @@ const ShopRatings = () => {
                       </div>
                       <div className="d-flex align-items-center gap-2 justify-content-between mb-1">
                         <div className="d-flex align-items-center gap-1 justify-content-end " style={{width : '75px'}}>
-                          <ImStarFull size={12} color="white"/>
+                          <ImStarFull size={12} color={theme.textColor}/>
                        
                         </div>
                         <div style={{ width: '150px', backgroundColor: '#939393', borderRadius: '5px', overflow: 'hidden' }}>
                           <div
                             style={{
                               width: `${(shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].one_star) : 0) / (shopDetails.results && shopDetails.results.length > 0 ? Number(shopDetails.results[0].total_rate_user_count) : 0) * 100}%`,
-                              backgroundColor: '#D4AF37',
+                              backgroundColor: theme.textColor,
                               height: '5px',
                               transition: 'width 0.5s'
                             }}
@@ -203,7 +210,7 @@ const ShopRatings = () => {
                         </div>
                       </div>
                       <div className="d-flex justify-content-end">
-                        <TextCom size={16} color="white">{shopDetails.results && shopDetails.results.length > 0 ? shopDetails.results[0].total_rate_user_count : ""} ratings</TextCom>
+                        <TextCom size={16} color={theme.textColor}>{shopDetails.results && shopDetails.results.length > 0 ? shopDetails.results[0].total_rate_user_count : ""} ratings</TextCom>
                       </div>
                     </div>
                   </div>
@@ -228,9 +235,9 @@ const ShopRatings = () => {
                                 {
                                   stars.map((_,index) => {
                                     if(index+1 <= item.count){
-                                      return <ImStarFull size={17} color="white"/>
+                                      return <ImStarFull size={17} color={theme.textColor}/>
                                     }else{
-                                      return <ImStarEmpty size={17} color="white"/>
+                                      return <ImStarEmpty size={17} color={theme.textColor}/>
                                     }
                                   })
                                   

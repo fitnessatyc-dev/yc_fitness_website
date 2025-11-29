@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledPostFuncModal = styled.div`
  .modalForm{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;

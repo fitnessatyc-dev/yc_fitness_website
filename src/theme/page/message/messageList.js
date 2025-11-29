@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledMessageList = styled.div`
-background-color: #323232;
+background-color: ${({ theme }) =>  `${theme.superbgColor}`};
 min-height: 93.5vh;
 overflow-x:hidden;
 overflow-y: scroll;
@@ -12,7 +12,7 @@ overflow-y: scroll;
 .outlet{
   padding-right:0;
   padding-left:0;
-  background-color :black;
+  background-color :${({ theme }) =>  `${theme.bgColor}`};
   overflow-y:scroll;
   &::-webkit-scrollbar {
     display: none;
@@ -20,27 +20,33 @@ overflow-y: scroll;
 }
 .navbar{
   /* position: absolute; */
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   padding: 10px;
   margin-bottom: 8px;
   /* z-index: 2; */
   /* width: 100%; */
   .search{
-    background-color: #E8E9E8;
+    
     display: flex;
     border-radius: 3px;
     padding: 4px 8px;
+    button{
+      background-color: ${({ theme }) =>  `${theme.superbgColor}`};
+      margin-left : 10px;
+    }
   }
   input{
       color: black;
       border:0;
-      background-color: transparent;
+      border-radius : 5px;
+      background-color: #fff;
+      padding : 5px 15px;
       width: 100%;
       &:focus-visible{
         outline: none !important;
       }
       &::placeholder{
-        /* color: #D4AF37 !important; */
+        
         opacity: 1 !important;
       }
     }
@@ -52,7 +58,7 @@ overflow-y: scroll;
     justify-content: start;
     align-items: center;
     gap: 10px;
-    // border-bottom: 2px solid #D4AF37;
+    // border-bottom: ${({ theme }) =>  `2px solid ${theme.primary}`};
     // padding-bottom: 5px;
     // padding-top: 5px;
     .group-circle{
@@ -62,7 +68,7 @@ overflow-y: scroll;
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background-color: #D4AF37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
       position: relative;
     }
   }
@@ -78,19 +84,19 @@ overflow-y: scroll;
     padding-right: 10px;
     width: fit-content;
     text-align: right;
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 20px;
     padding: 8px;
     margin-bottom: 10px;
 }
 .modalForm{
-    background-color: black;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     max-width: 50vw;
     overflow: auto;
     padding: 37px;
-    border: 1px solid #D4AF37;
+    border: ${({ theme }) =>  `1px solid ${theme.primary}`};
     .scrollable {
       overflow: auto;
       height: 70vh;
@@ -99,7 +105,7 @@ overflow-y: scroll;
       }
     }
     .custom-border {
-      border: 1px solid #d4af37;
+      border: ${({ theme }) =>  `1px solid ${theme.primary}`};
       border-radius: 8px;
       padding: 10px;
       margin-top: 10px;
@@ -110,10 +116,10 @@ overflow-y: scroll;
       height: 40px;
       padding: 3px;
       border: 0;
-      color: white;
-      border-bottom: 1px solid #d4af37;
+      color: ${({ theme }) =>  `${theme.textInputColor}`};
+      border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
       border-radius: 5px;
-      background-color: black;
+      background-color: ${({ theme }) =>  `${theme.bgColor}`};
       &:focus-visible {
         outline: none;
       }
@@ -132,7 +138,7 @@ overflow-y: scroll;
       /* padding: 0.675em 6em 0.675em 1em; */
       background-color: transparent;
       /* border: 0px; */
-      border: 1px solid #d4af37;
+      border: ${({ theme }) =>  `1px solid ${theme.primary}`};
       border-radius: 0.25rem;
       color: white;
       cursor: pointer;
@@ -150,7 +156,7 @@ overflow-y: scroll;
     .custom-select::before {
       border-left: var(--size) solid transparent;
       border-right: var(--size) solid transparent;
-      border-bottom: var(--size) solid #d4af37;
+      border-bottom: ${({ theme }) =>  `var(--size) solid ${theme.primary}`};
       top: 15%;
       opacity: 0;
     }
@@ -158,12 +164,12 @@ overflow-y: scroll;
     .custom-select::after {
       border-left: var(--size) solid transparent;
       border-right: var(--size) solid transparent;
-      border-top: var(--size) solid #d4af37;
+      border-top: ${({ theme }) =>  `var(--size) solid ${theme.primary}`};
       top: 45%;
       opacity: 0;
     }
     .CheckBgColor {
-      background-color: #d4af37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
       border-radius: 10px;
       padding: 5px;
       /* position: absolute;
@@ -174,7 +180,7 @@ overflow-y: scroll;
     }
     .upload-tab {
       position: relative;
-      background-color: #d4af37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
       border-radius: 8px;
       width: fit-content;
       padding: 15px;
@@ -218,7 +224,67 @@ overflow-y: scroll;
   
   }
 .chat-row{
-  border-bottom : 1px solid #d4af37;
+  border-bottom : ${({ theme }) =>  `1px solid ${theme.primary}`};
   padding-bottom : 10px;
+}
+
+.theme-select{
+  background-color : transparent;
+  border : ${({ theme }) =>  `1px solid ${theme.textColor}`};
+  color : ${({ theme }) =>  `${theme.textColor}`};
+  width : 100px;
+  border-radius: 5px;
+}
+
+.incoming-modal{
+    width : 100%;
+    max-width : 400px;
+    background-color : ${({ theme }) =>  `${theme.primary}`};
+    border-radius : 8px;
+    padding : 20px;
+    position : fixed;
+    left : 50%;
+    top : 10px;
+    z-index : 40;
+    transform : translateX(-50%);
+    img {
+        width : 80px;
+        height : 80px;
+        border-radius : 50%;
+        object-fit : cover;
+        margin : auto;
+        display : block;
+    }
+
+    p{
+        font-size : 25px;
+        text-align : center;
+        margin : 20px 0;
+    }
+
+    .call-buttons{
+        display : flex;
+        align-items : center;
+        justify-content : center;
+        gap : 10px;
+
+        .accept {
+            border : none;
+            border-radius : 4px;
+            background-color : green;
+            width : 80px;
+            padding : 8px 0;
+            color : white;
+        }
+
+        .decline{
+            border : none;
+            border-radius : 4px;
+            background-color : red;
+            width : 80px;
+            padding : 8px 0;
+            color : white;
+        }
+    }
 }
 `

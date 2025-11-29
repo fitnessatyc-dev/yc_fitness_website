@@ -5,12 +5,16 @@ import { useDispatch, useSelector } from "react-redux"
 import { useEffect, useState } from "react"
 import { addWaterChecks, checkDailyWater } from "../../store"
 import { formatDate } from "../../utils"
+import { Link } from "react-router-dom"
+import { FaArrowLeftLong } from "react-icons/fa6"
+import { useTheme } from "styled-components"
 
 const AddWater = () => {
   const dispatch = useDispatch()
   const [data, setData] = useState()
   const [loading, setLoading] = useState(false)
   const userData = useSelector((state) => state.auth.user_data);
+  const theme = useTheme();
 
 
   const WaterFillFunc = async (value) => {
@@ -62,11 +66,15 @@ const AddWater = () => {
 
   return (
     <StyledaddWater>
+      <Link to={'/app/training-center'} className='back-button'>
+      <FaArrowLeftLong />
+      <span>Back</span>
+      </Link>
       <PageHeader header={'Track Your Water'} />
       <div className="container-fluid">
         <div className="d-flex justify-content-center align-items-center gap-2 flex-column">
-          <TextCom color='#D4AF37' size={52}>{data?.count * 250}</TextCom>
-          <TextCom color='#D4AF37'>of 3000 ml</TextCom>
+          <TextCom color={theme.textColor} size={52}>{data?.count * 250}</TextCom>
+          <TextCom color={theme.textColor}>of 3000 ml</TextCom>
           <div id="banner">
             <div className="fill">
               <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="300px" height="300px" viewBox="0 0 300 300" enable-background="new 0 0 300 300" xml:space="preserve">
@@ -76,8 +84,8 @@ const AddWater = () => {
               </svg>
             </div>
           </div>
-          <TextCom color='#D4AF37'>No Water Today?</TextCom>
-          <TextCom color='#D4AF37'>Let's Drink</TextCom>
+          <TextCom color={theme.textColor}>No Water Today?</TextCom>
+          <TextCom color={theme.textColor}>Let's Drink</TextCom>
           <div className={`cursor-pointer ${data?.count >= 12 || loading ? 'd-none' : ''}`}>
             <img src={PlusButton} alt="" width="40px" height="40px" onClick={() => handleSubmit()} />
           </div>

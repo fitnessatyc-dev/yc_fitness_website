@@ -5,9 +5,11 @@ import { CheckMediaWidth } from './CheckMediaWidth'
 import { callGroupChatID } from '../store/chat/chatSlice'
 import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
+import { useTheme } from 'styled-components'
 const PageHeader = ({ text, header }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch()
+  const theme = useTheme();
   const supportChat = async () => {
     const obj = {
       model: "mail.channel",
@@ -28,11 +30,11 @@ const PageHeader = ({ text, header }) => {
   return (
     <>
       <div className={`container-fluid d-flex justify-content-between align-items-center ${CheckMediaWidth() ? 'mb-3' : 'mb-5'}`}>
-        <TextCom color={'#D4AF37'} size={24}>{header ? header : 'YC Fitness'}</TextCom>
+        <TextCom color={theme.textColor} size={24}>{header ? header : 'YC Fitness'}</TextCom>
         <div onClick={() => supportChat()} className="d-flex justify-content-center align-items-center gap-2 cursor-pointer">
-          <TextCom color={'#D4AF37'}>Support</TextCom>
+          <TextCom color={theme.textColor}>Support</TextCom>
           <div className="d-flex justify-content-center align-items-center"
-            style={{ backgroundColor: '#D4AF37', width: '30px', height: '30px', padding: '5px', borderRadius: '50%' }}>
+            style={{ backgroundColor: theme.primary, width: '30px', height: '30px', padding: '5px', borderRadius: '50%' }}>
             <TfiHeadphoneAlt />
           </div>
         </div>
@@ -40,7 +42,7 @@ const PageHeader = ({ text, header }) => {
       {
         text &&
         <div className="container-fluid">
-          <TextCom color={'#D4AF37'} className={'fw-bold'}>{text}</TextCom>
+          <TextCom color={theme.textColor} className={'fw-bold'}>{text}</TextCom>
         </div>
       }
     </>

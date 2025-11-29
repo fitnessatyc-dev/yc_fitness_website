@@ -12,10 +12,12 @@ import Paint from '../../assets/paint.svg'
 import { AiFillGold } from "react-icons/ai";
 import { StyledLeftColumn } from "../theme";
 import { useSelector } from "react-redux";
+import { useTheme } from "styled-components";
 
 const LefColumn = () => {
   const userData = useSelector((state) => state.auth.user_data);
   const [dimensions, setDimensions] = useState(0);
+  const theme = useTheme();
   useLayoutEffect(() => {
     function updateSize() {
       setDimensions(window.innerHeight);
@@ -28,18 +30,18 @@ const LefColumn = () => {
     const role = userData?.member_plan_id?.member_type;
     console.log('role', role)
     // if (!role) return <></>;
-    return <TextCom color={'#ffd500'}>{role}</TextCom>
+    return <TextCom color={theme.textColor}>{role}</TextCom>
     // if (role === 'Gold') {
     //   return (
     //     <>
-    //       <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+    //       
     //       <AiFillGold fill="#ffd500 " />
     //     </>
     //   )
     // } else if (role === 'Diamond') {
     //   return (
     //     <>
-    //       <TextCom color={'#D4AF37'} size='18'>{role}</TextCom>
+    //      
     //       <GiCutDiamond fill="#ffd500 " />
     //     </>
     //   )
@@ -55,7 +57,7 @@ const LefColumn = () => {
                 <img src={userData?.image_1920} alt="" width={75} height={75} />
               </div>
               <div className="d-flex flex-column justify-content-left align-items-left">
-                <TextCom color={'#D4AF37'} size='22'>{userData?.name}</TextCom>
+                <TextCom color={theme.textColor} size='22'>{userData?.name}</TextCom>
                 <div className="d-flex justify-content-left align-items-center gap-1">
                   {CheckRole()}
                 </div>
@@ -67,7 +69,7 @@ const LefColumn = () => {
         <section className="menu" style={{ height: `${Number(dimensions) - 173}px` }}>
           <div className="d-flex flex-column justify-content-center align-items-center mt-3">
             <div className="d-flex justify-content-start w-100" style={{ paddingLeft: '12px' }}>
-              <TextCom color={'#D4AF37'}>Menu</TextCom>
+              <TextCom color={theme.textColor}>Menu</TextCom>
             </div>
             <div className='menu-tab'>
               <NavLink to={'/app'} className='w-100'>

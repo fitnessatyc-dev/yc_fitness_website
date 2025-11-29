@@ -11,6 +11,7 @@ import { useDispatch } from "react-redux"
 import { useState } from "react"
 import { PostMemberPlan } from "../../../store"
 import Swal from "sweetalert2"
+import { useTheme } from "styled-components"
 
 
 const UMP3 = () => {
@@ -20,6 +21,7 @@ const UMP3 = () => {
     body_type: null,
     main_goal_body_type: null,
   })
+  const theme = useTheme()
 
   const ControlValue = (name, value) => {
     
@@ -30,8 +32,9 @@ const UMP3 = () => {
     navigate(-1)
   }
   const ChangeRoute = () => {
-    const NotHaveNull = Object.values(data).every(x => x !== null)
-    if (NotHaveNull) {
+    const isMainGoalValid = Object.values({ main_goal_body_type: data.main_goal_body_type })
+  .every(x => x !== null && x !== '');
+    if (isMainGoalValid) {
       dispatch(PostMemberPlan(data))
       navigate('/app/ump-4')
     } else {
@@ -48,7 +51,7 @@ const UMP3 = () => {
       });
       Toast.fire({
         icon: "error",
-        title: "Please check one of Each side!"
+        title: "Please choose main gold body type!"
       });
     }
   }
@@ -61,7 +64,7 @@ const UMP3 = () => {
         <div className="row">
           <div className="col-md-6">
             <div className="physical ump3">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Body Types</TextCom>
+              <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>Body Types</TextCom>
               <div className="container">
                 <div className="row">
                   <div className="d-flex flex-column justify-content-center align-items-center">
@@ -77,7 +80,7 @@ const UMP3 = () => {
           </div>
           <div className="col-md-6">
             <div className="preferred ump3">
-              <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Main Goal</TextCom>
+              <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>Main Goal</TextCom>
               <UMPTab img={Loseweight} imgwidth='31' imgheight='31' text='Lose Weight' note='Drop extra pounds with ease' className={'maingoal'} onClick={() => [MakeActive('.maingoal', 0),ControlValue('main_goal_body_type','weight_gain')]} />
               <UMPTab img={Weightgain} imgwidth='31' imgheight='31' text='Weight Gain' note='Get Lean and Strong' className={'maingoal'} onClick={() => [MakeActive('.maingoal', 1),ControlValue('main_goal_body_type','weight_loss')]} />
               <UMPTab img={Bodybeauty} imgwidth='31' imgheight='31' text='Body Beauty' note='Stay in Shape' className={'maingoal'} onClick={() => [MakeActive('.maingoal', 2),ControlValue('main_goal_body_type','beauty')]} />

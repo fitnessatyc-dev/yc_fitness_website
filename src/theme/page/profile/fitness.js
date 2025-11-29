@@ -15,7 +15,7 @@ background-color: #808080a3;
     align-items: end;
 }
 .modalForm{
-  border:1px solid #D4AF37;
+  border:${({ theme }) =>  `1px solid ${theme.primary}`};
   background-color: black;
   padding: 10px;
   border-radius: 10px;
@@ -28,7 +28,7 @@ background-color: #808080a3;
     gap: 10px;
     width: 65%;
     margin-bottom: 10px;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     /* margin-bottom: 30px;
     padding-bottom:10px; */
     input{
@@ -40,13 +40,13 @@ background-color: #808080a3;
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
   }
 .profile-info{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   padding: 32px;
   padding-top: 25px;
   border-radius: 10px;
@@ -59,7 +59,7 @@ background-color: #808080a3;
   }
 }
 .your-body-measurement{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   padding: 15px;
   border-radius: 10px;
   display: block;
@@ -72,7 +72,7 @@ background-color: #808080a3;
   margin-bottom: 10px;
 }
 .bmi{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   padding: 15px;
   border-radius: 10px;
   margin-left: -15px;
@@ -88,7 +88,7 @@ background-color: #808080a3;
     }
 }
 .training-center-info{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   margin-bottom: 10px;
   padding: 15px;
   border-radius: 10px;
@@ -96,26 +96,26 @@ background-color: #808080a3;
 
 }
 .work-history-chart{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   margin-bottom: 10px;
   padding: 15px;
   border-radius: 10px;
 }
 .info{
   .main-group{
-    border: 1px solid #D4AF37;
+    border: ${({ theme }) =>  `1px solid ${theme.primary}`};
     border-radius: 10px;
     padding: 10px;
     height: 400px;
   }
   .workout-information{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
   }
   .circle{
     width: 100px;
     height: 100px;
-    border: 5px solid #D4AF37;
+    border: ${({ theme }) =>  `5px solid ${theme.primary}`};
     border-radius: 50%;
   }
 }

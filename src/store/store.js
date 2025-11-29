@@ -10,6 +10,8 @@ import shopSlice from "./shop/shopSlice"
 import fitnessSlice from "./fitness/fitnessSlice";
 import socialSlice from "./social/socialSlice";
 import chatSlice from "./chat/chatSlice";
+import themeSlice from "./theme/themeSlice";
+import callSlice from "./call/callSlice";
 
 const reducers = combineReducers({
   other: otherSlice,
@@ -18,7 +20,9 @@ const reducers = combineReducers({
   shopSlice: shopSlice,
   fitness: fitnessSlice,
   social: socialSlice,
-  chat : chatSlice
+  chat : chatSlice,
+  theme : themeSlice,
+  call : callSlice,
 })
 
 const persistConfig = {

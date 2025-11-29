@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledUMP2 = styled.section`
-background-color: black;
+background-color: ${({ theme }) =>  `${theme.bgColor}`};
 padding: 20px;
 border-radius: 8px;
 padding-top: 30px;
@@ -11,7 +11,7 @@ overflow-y: scroll;
     display: none;
 }
 .physical,.preferred{
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 8px;
   padding: 18px;
   margin-bottom: 10px;
@@ -105,7 +105,7 @@ overflow-y: scroll;
     align-items: end;
     gap: 10px;
     width: 40%;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     &.border-custom-dark{
       border:1px solid black;
       border-radius: 5px;
@@ -121,7 +121,7 @@ overflow-y: scroll;
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
@@ -138,7 +138,7 @@ overflow-y: scroll;
     scale: 0.9;
     }
     .something{
-      background-color: #D4AF37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
       width: 47%;
       margin: auto;
       border-radius: 8px;
@@ -184,7 +184,7 @@ overflow-y: scroll;
     }
   }
   .modalForm{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -193,6 +193,7 @@ overflow-y: scroll;
     &::-webkit-scrollbar {
     display: none;
 }
+    
   }
   .last-border{
     border: 1px solid black;
@@ -206,7 +207,7 @@ overflow-y: scroll;
     padding: 8px;
   }
   .image-item{
-  background-color:  #D4AF37;
+  background-color:  ${({ theme }) =>  `${theme.primary}`};
   border: 1px solid black;
   width: fit-content;
   padding: 10px;
@@ -223,4 +224,14 @@ overflow-y: scroll;
 .img-style{
   padding-inline:4px;
 }
+
+.overview-modal{
+    padding : 30px;
+    position : absolute;
+    left : 50%;
+    top : 50%;
+    transform : translate(-50%,-50%);
+    max-height : 400px;
+    overflow : auto;
+  }
 `

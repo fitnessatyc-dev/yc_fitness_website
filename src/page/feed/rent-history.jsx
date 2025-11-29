@@ -15,6 +15,7 @@ const RentHistory = () => {
   const [history, setHistory] = useState([])
   const [filter, setFilter] = useState('latest')
   const stars = Array.from({ length: 5 });
+  const theme = useTheme();
 
   async function fetchHistory() {
     setHistory([])
@@ -47,11 +48,11 @@ const RentHistory = () => {
           <div className="col-md-8 px-0">
             <div className="shopdetail">
               <div className="d-flex justify-content-start align-items-center">
-                <TextCom color={'#D4AF37'} size={24}>Rent History</TextCom>
+                <TextCom color={theme.textColor} size={24}>Rent History</TextCom>
               </div>
               
               <div>
-                <select onChange={(e) => setFilter(e.target.value)} style={{backgroundColor : "transparent", color : 'white', border : '2px solid #D4AF37'}} className="rounded p-1 my-3">
+                <select onChange={(e) => setFilter(e.target.value)} style={{backgroundColor : "transparent", color : 'white', border : `2px solid ${theme.primary}`}} className="rounded p-1 my-3">
                   <option value='latest' style={{color : "black"}}>Latest</option>
                   <option value='oldest' style={{color : "black"}}>Oldest</option>
                 </select>
@@ -79,7 +80,7 @@ const RentHistory = () => {
                         )
                       })
                       :
-                      <TextCom color={'#D4AF37'} size={20}>No History</TextCom>
+                      <TextCom color={theme.textColor} size={20}>No History</TextCom>
                     }
                     
                     

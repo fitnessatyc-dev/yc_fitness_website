@@ -15,6 +15,7 @@ import ProfileImg from '../../assets/profileimg.svg'
 import { GiCutDiamond } from 'react-icons/gi'
 import { useDispatch, useSelector } from "react-redux";
 import { sendCreatePost, sendUpdatePost } from "../store/social/socialSlice";
+import { useTheme } from "styled-components";
 
 const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling, setOffset, setPostList, setCategory, sharedPost }) => {
   const dispatch = useDispatch()
@@ -26,7 +27,8 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling
     view_type: data.view_type,
     media_line: []
   })
-  console.log("shared", sharedPost)
+  const theme = useTheme();
+  
   useEffect(() => {
     setNewPostData({
       caption: data.caption,
@@ -74,7 +76,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling
   }
   const PDFnamefunction = useMemo(() => {
     let obj = [];
-    console.log('ads', uploadFile)
+    
     for (const key in uploadFile) {
       obj.push(
         <div className="col-md-4 p-0">
@@ -86,10 +88,10 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling
               <AiOutlineDownload size={20} fill="black" />
             </a> */}
             {
-              key.includes('.mp4') ?
+              key.includes('.mp4') || key.includes('.webm') || key.includes('.ogv') ||  key.includes('.mov') || key.includes('.avi') || key.includes('.mkv') ?
                 <>
                   <div className="video-tag">
-                    <FaPlayCircle fill="#D4AF37" className="play-icon" />
+                    <FaPlayCircle fill={theme.textColor} className="play-icon" />
                     <video src={uploadFile[key]} width={90} height={90} />
                   </div>
                 </>
@@ -119,7 +121,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling
       id: data.id
     }
     const res = await dispatch(sendUpdatePost(obj));
-    console.log('edit post',res)
+    
     setModal(false)
     setuploadFile([])
     setSendCreated((prev) => !prev);
@@ -128,6 +130,12 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling
     apiCalling()
     // setCategory('home')
   }
+  useEffect(() => {
+      if(newPostData.post_category === "music") {
+        setNewPostData({ ...newPostData, media_line: [] })
+        setuploadFile([])
+      }
+    },[newPostData.post_category])
   return (
     <StyledCreatePost>
       <PureModal
@@ -148,7 +156,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling
             <img src={userData.image_1920} alt="" width={50} height={50} />
             <div className="d-flex justify-content-start align-items-start flex-column gap-1">
               <div className="d-flex justify-content-start align-items-center gap-1">
-                <TextCom color={'#D4AF37'} size={20}>{userData.name}</TextCom>
+                <TextCom color={theme.textColor} size={20}>{userData.name}</TextCom>
                 {/* <GiCutDiamond fill="#b9f2ff " /> */}
               </div>
               <div className="cursor-pointer flex-input d-flex justify-content-between margin-for-fill pb-2 custom-select">
@@ -167,7 +175,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling
             </div>
           </div>
           <div className="category mt-3 mb-2">
-            <TextCom color='#D4AF37'>Choose Category</TextCom>
+            <TextCom color={theme.textColor}>Choose Category</TextCom>
             <Form.Select aria-label="Default select example"
               value={newPostData.post_category}
               onChange={(e) => setNewPostData({ ...newPostData, post_category: e.target.value })}
@@ -188,7 +196,7 @@ const EditPostModal = ({ modal, from, data, setModal, setSendCreated, apiCalling
           </div>
           {
             !sharedPost &&
-            <InputFiles accept='.jpg,.mp4,.jpeg,.png' onChange={files => ChangeBase64(files)}>
+            <InputFiles accept={newPostData.post_category === "music" ? '.mp4,.webm,.ogv,.mov,.avi,.mkv' : '.jpg,.mp4,.webm,.ogv,.mov,.avi,.mkv,.jpeg,.png'} onChange={files => ChangeBase64(files)}>
               <ButtonCom>Choose File</ButtonCom>
             </InputFiles>
           }

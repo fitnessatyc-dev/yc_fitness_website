@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const StyledShopDetail = styled.div`
 .shopdetail{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   border-radius: 4px;
   padding: 27px;
   padding-top: 30px;
@@ -12,13 +12,13 @@ export const StyledShopDetail = styled.div`
       display: none;
   }
   .bg-color{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     padding: 8px;
     border-radius: 8px;
 
   }
   .one-item-list{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     padding: 10px;
     border-radius: 8px;
     margin-bottom: 12px;
@@ -26,14 +26,14 @@ export const StyledShopDetail = styled.div`
   }
 }
 .addFullStar {
-  fill: #D4AF37;
+  fill: ${({ theme }) =>  `${theme.primary}`};
 }
 .pure-modal-backdrop{
 left: -55px;
 }
 
 .modalForm{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -50,7 +50,7 @@ left: -55px;
     align-items: end;
     gap: 10px;
     width: 40%;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     &.border-custom-dark{
       border:1px solid black;
       border-radius: 5px;
@@ -66,13 +66,13 @@ left: -55px;
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
   }
   .image-item{
-  background-color:  #D4AF37;
+  background-color:  ${({ theme }) =>  `${theme.primary}`};
   border: 1px solid black;
   width: fit-content;
   padding: 10px;
@@ -96,7 +96,7 @@ left: -55px;
   }
 
 .shop{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   border-radius: 4px;
   padding: 27px;
   padding-top: 30px;
@@ -106,7 +106,7 @@ left: -55px;
       display: none;
   }
   .bg-color{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     padding: 8px;
     border-radius: 8px;
 
@@ -117,17 +117,17 @@ left: -55px;
   height: 40px;
    padding: 3px;
    border: 0;
-   color: white;
-  border-bottom: 1px solid #D4AF37;
+   color: ${({ theme }) =>  `${theme.textInputColor}`};
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 5px;
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   &:focus-visible{
     outline: none;
   }
 
 }
 .one-of-shop{
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding: 15px;
   border-radius: 10px;
   color: black;
@@ -135,7 +135,7 @@ left: -55px;
 }
 
 .modalForm{
-    background-color: black;
+    background-color: ${({ theme }) =>  `${theme.bgColor}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -152,7 +152,7 @@ left: -55px;
     align-items: end;
     gap: 10px;
     width: 40%;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     &.border-custom-dark{
       border:1px solid black;
       border-radius: 5px;
@@ -168,13 +168,13 @@ left: -55px;
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
   }
   .image-item{
-  background-color:  #D4AF37;
+  background-color:  ${({ theme }) =>  `${theme.primary}`};
   border: 1px solid black;
   width: fit-content;
   padding: 10px;
@@ -209,7 +209,7 @@ input[type="radio"] {
   .comment-func-block{
   transition: all 0.3s ease-in-out;
     overflow: hidden;
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
     height: 0;
     z-index : 100;
@@ -222,5 +222,13 @@ input[type="radio"] {
       height: fit-content;
     }
   }
+}
+
+.back-button{
+  color: ${({ theme }) =>  `${theme.textColor}`};
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 20px;
 }
 `

@@ -19,6 +19,7 @@ import unFriend from "../../../assets/un-friend.svg"
 import cancelReq from "../../../assets/cancel-req.svg"
 import acceptReq from "../../../assets/accept-req.svg"
 import rejectReq from "../../../assets/reject-req.svg"
+import { useTheme } from "styled-components";
 const FeedHome = () => {
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.auth.user_data);
@@ -31,7 +32,7 @@ const FeedHome = () => {
   const [offset,setOffset] = useState(0)
   const [apiSending,setApiSending]=useState(false)
   const [category,setCategory] = useState('home')
-  // const webSocketManager = WebSocketManager()
+  const theme = useTheme()
 
   const usersRef = useRef(null);
 
@@ -39,32 +40,42 @@ const FeedHome = () => {
 
   const [postsHeight, setPostsHeight] = useState(0)
 
+  const isFirstLoad = useRef(true);
+
   useEffect(() => {
     location.state ? setpopup(true) : setpopup(false)
     return
   }, [location])
 
   const apiCalling = async (search) => {
+    if (apiSending) return; // guard
     setApiSending(true)
     var obj
     if(search && search !== ''){
      obj = {
         filters: `['|','|',('partner_id.client_code','=','${search}'),('partner_id.name','=','${search}'),('caption','ilike','${search}'),('post_category','=','${category}')]`,
         offset: offset,
-        limit: offset+10,
+        limit: 10,
         order: "create_date desc"
       }
     }else{
       obj = {
         filters: `[('post_category','=','${category}')]`,
         offset: offset,
-        limit: offset+10,
+        limit: 10,
         order: "create_date desc"
       }
     }
     
-    const result = await dispatch(getMainPost(obj))
-    setPostList((prev)=>[...prev,...result.payload.data.results])
+    const result = await dispatch(getMainPost(obj));
+    const newPosts = result.payload.data.results;
+    console.log("posts list" , result)
+    // filter duplicates by id
+    setPostList((prev) => {
+      const existingIds = new Set(prev.map((p) => p.id));
+      const filtered = newPosts.filter((p) => !existingIds.has(p.id));
+      return [...prev, ...filtered];
+    });
     setApiSending(false)
   }
   const fetchUsers = async (search) => {
@@ -124,78 +135,105 @@ const FeedHome = () => {
     console.log("cancel fri", res)
     fetchUsers(document.querySelector("#post-search input").value)
   }
+
+  // refetch when category changes (reset list & offset)
   useEffect(() => {
-    apiCalling()
-  }, [sendCreated,category,offset])
-  useEffect(()=>{
-    setOffset(0)
-    setPostList([])
-  },[category])
+    if (isFirstLoad.current) {
+      isFirstLoad.current = false;
+      return;
+    }
+    console.log("run apicalling")
+    setPostList([]);
+    setOffset(0);
+    apiCalling();
+  }, [category]);
+
+  // fetch more posts on offset change
   useEffect(() => {
-    apiCalling()
-    fetchUsers()
-    reportCategoryCalling()
-    // offsetChange()
-      checkScroll();
-    // webSocketManager.connect('09951385842','admin')
+    if (offset > 0) {
+      console.log("run apicalling")
+      console.log("posts list", offset)
+      apiCalling();
+    }
+  }, [offset]);
 
-    // webSocketManager.addMessageHandler((data)=>{
-    //   console.log(data,'event')
-    // })
-      // if( webSocketManager.websocket!== null) {
-      //   webSocketManager.websocket.onmessage = (event) => {
-      //  console.log('event',event)
-      // }
-      // };
-      document.querySelector("#post-search button").addEventListener("click" , function (){
-        const searchInput = document.querySelector("#post-search input").value
-        // console.log(searchInput)
-        if(searchInput !== ''){
-          // if (elementRef.current) {
-          //   if (elementRef.current.style.display === 'none') {
-              usersRef.current.style.display = 'block';
-              setPostsHeight(usersRef.current.offsetHeight)
-          
-        }
-       else {
-        usersRef.current.style.display = 'none';
-        setPostsHeight(0)
-      }
-        setOffset(0)
-        setPostList([])
-        apiCalling(searchInput)
-        fetchUsers(searchInput)
-        
-      })
-      usersRef.current.style.display = 'none';
-  }, [])
+  // when a new post is created, refresh list
+  useEffect(() => {
+    if (sendCreated) {
+      console.log("run apicalling")
+      setOffset(0);
+      setPostList([]);
+      apiCalling();
+    }
+  }, [sendCreated]);
+//   console.log("Mounted Home.jsx");
+// return () => console.log("Unmounted Home.jsx");
+  useEffect(() => {
+    console.log("run apicalling");
+    apiCalling();
+    fetchUsers();
+    reportCategoryCalling();
+  }, []);
+  
+  useEffect(() => {
+    const button = document.querySelector("#post-search button");
+    const input = document.querySelector("#post-search input");
 
-  // useEffect(()=>{
-  //   apiCalling()
-  //   offsetChange()
-
-  // },[offset])
-
-
-  function checkScroll() {
-    
-    const target = document.getElementById('target');
-    const scrollable = document.querySelector('.scrollable');
-    scrollable.addEventListener('scroll',()=>{
-      const scrollableRect = scrollable.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      if (targetRect.top < scrollableRect.bottom && targetRect.bottom > scrollableRect.top) {
-      
-        target.textContent = '.';
-      if(apiSending === false){
-        setOffset((prev)=> prev+10)
-      }
+    const handler = () => {
+      const searchInput = input.value.trim();
+      if (searchInput !== '') {
+        usersRef.current.style.display = 'block';
+        setPostsHeight(usersRef.current.offsetHeight);
       } else {
-        //if desire div is not in scroll view to implement when u want to add condt
-        target.textContent = 'Div is not in view';
+        usersRef.current.style.display = 'none';
+        setPostsHeight(0);
       }
-    })
-  }
+      setOffset(0);
+      setPostList([]);
+      console.log("run apicalling");
+      apiCalling(searchInput);
+      fetchUsers(searchInput);
+    };
+
+    // Click event
+    button.addEventListener("click", handler);
+    // Enter key event
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        handler();
+      }
+  });
+
+  usersRef.current.style.display = 'none';
+
+  return () => {
+    button.removeEventListener("click", handler);
+    input.removeEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        handler();
+      }
+    });
+  };
+}, []);
+
+
+
+  useEffect(() => {
+    const target = document.getElementById('target');
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !apiSending && offset >= 0) {
+          setOffset((prev) => prev + 10);
+        }
+      },
+      { threshold: 1.0 }
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [apiCalling]);
   
 
   useLayoutEffect(() => {
@@ -209,17 +247,17 @@ const FeedHome = () => {
     return () => window.removeEventListener("resize", updateSize);
   }, [])
 
-  const FriendInfo = ({ img, name, online }) => {
-    return (
-      <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
-        <div className="d-flex justify-content-start align-items-center gap-3">
-          <img src={img} alt="" />
-          <TextCom color={'#D4AF37'}>{name}</TextCom>
-        </div>
-        <div className={`${online ? 'green' : 'red'}`}></div>
-      </div>
-    )
-  }
+  // const FriendInfo = ({ img, name, online }) => {
+  //   return (
+  //     <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
+  //       <div className="d-flex justify-content-start align-items-center gap-3">
+  //         <img src={img} alt="" />
+  //         <TextCom color={theme.textColor}>{name}</TextCom>
+  //       </div>
+  //       <div className={`${online ? 'green' : 'red'}`}></div>
+  //     </div>
+  //   )
+  // }
 
   return (
     <StyledMainHome>
@@ -231,14 +269,14 @@ const FeedHome = () => {
                 <img src={userData?.image_1920} alt="" width={75} height={75} />
               </div>
               <div className="custom-borderbottom">
-                <TextCom color={'#D4AF37'} size={22} align={'center'} className='mb-1'> What's up today?</TextCom>
+                <TextCom color={theme.textColor} size={22} align={'center'} className='mb-1'> What's up today?</TextCom>
               </div>
-              <LuImagePlus stroke="#D4AF37" size={35} />
+              <LuImagePlus stroke={theme.textColor} size={35} />
             </div>
             <div className="addPost " ref={usersRef}>
               <div className="d-flex align-items-center justify-content-between">
-                <TextCom size={20} color="#D4AF37">Accounts</TextCom>
-                <Link to='/app/searchAll' style={{color : '#D4AF37'}} color="#D4AF37">See All</Link>
+                <TextCom size={20} color={theme.textColor}>Accounts</TextCom>
+                <Link to='/app/searchAll' style={{color : theme.textColor}} color={theme.textColor}>See All</Link>
               </div>
               <div className="accounts-list-container  mt-3">
                 {
@@ -254,12 +292,9 @@ const FeedHome = () => {
                               user.
                             } */}
                             <div className='position-relative hover-func '>
-                                {/* <BsThreeDotsVertical fill='black' size={20} />
-                                <div className="comment-func-block">
-                                  <TextCom size={16} color={'black'}>Add Friend</TextCom>
-                                </div> */}
+                              
                                 {user.friend_req_status==='requesting' &&
-                                  // <ButtonCom className='px-3' onClick={()=>cancelFriReq()}>Cancel Request</ButtonCom>
+              
                                   <>
                                   <img src={requestSent} width={25} height={25} />
                                   <div className="comment-func-block">
@@ -273,9 +308,9 @@ const FeedHome = () => {
                                 }
                                 {
                                   user.friend_req_status==='done' && user.friend_status === "friend" &&
-                                  // <ButtonCom className='px-3' onClick={()=>cancelFriReq()}>UnFriend</ButtonCom>
+                                  
                                   <>
-                                  {/* <BsThreeDotsVertical fill='black' size={20} /> */}
+                                  
                                   <img src={alreadyFriends} width={25} height={25} />
                                   <div className="comment-func-block">
                                     <div className="d-flex align-items-center gap-2">
@@ -288,9 +323,9 @@ const FeedHome = () => {
                                 }
                                 {
                                   user.friend_status==='none' && (!user.friend_req_status || user.friend_req_status === "reject") &&
-                                  // <ButtonCom className='px-3' onClick={()=>reqCreateFriend()}>Add Friend</ButtonCom>
+                                
                                   <>
-                                  {/* <BsThreeDotsVertical fill='black' size={20} /> */}
+                                  
                                   <img src={haventSent} width={25} height={25} />
                                   <div className="comment-func-block">
                                     <div className="d-flex align-items-center gap-2">
@@ -303,10 +338,7 @@ const FeedHome = () => {
                                 }
                                 {
                                   user.friend_req_status==='draft' && 
-                                  // <>
-                                  // <ButtonCom className='px-3' onClick={()=>acceptFri()}>Accept</ButtonCom>
-                                  // <ButtonCom className='px-3 ms-3' onClick={()=>rejectFri()}>Reject</ButtonCom>
-                                  // </>
+                                
                                   <>
                                   <BsThreeDotsVertical fill='black' size={20} />
                                   <div className="comment-func-block">
@@ -330,7 +362,7 @@ const FeedHome = () => {
                     
                   })
                   :
-                  <TextCom size={20} color="#D4AF37" style={{whiteSpace : "nowrap"}}>No Accounts Found!</TextCom>
+                  <TextCom size={20} color={theme.textColor} style={{whiteSpace : "nowrap"}}>No Accounts Found!</TextCom>
                 }
                   
                   
@@ -348,18 +380,18 @@ const FeedHome = () => {
                 postList && postList.length > 0 ? postList.map((item, idx) => (
                   <Post item={item} sharepost={item?.share_post_id?.id !== null ? true : false} loggedPartnerID={userData.partner_id} sendCreated={setSendCreated} apiCalling={apiCalling} setOffset={setOffset} setPostList={setPostList} setCategory={setCategory}/>
                 )) :
-                <TextCom color={'#D4AF37'} size={22} align={'center'} className='mb-1'>No Posts Found!!</TextCom>
+                <TextCom color={theme.textColor} size={22} align={'center'} className='mb-1'>No Posts Found!!</TextCom>
               }
 
               <div className="d-flex justify-content-center align-items-center w-100" >
               <div class="loader" />
               </div>
-              <div class="target" id="target">
-                <TextCom color={'#D4AF37'} size={22} ></TextCom>
+              {postList.length > 0 && (
+                <div className="target" id="target">
+                  <TextCom color={theme.textColor} size={22}></TextCom>
                 </div>
-              {/* <Post />
-              <Post />
-              <Post sharepost /> */}
+              )}
+              
             </div>
           </div>
           <div className={`col-md-4 pr-0`}>
@@ -369,7 +401,7 @@ const FeedHome = () => {
       </div>
       <CreatePost modal={createPost} setModal={setCreatePost} setSendCreated={setSendCreated} apiCalling={apiCalling} setOffset={setOffset} setPostList={setPostList} />
 
-      {/* {location.state.message} */}
+  
     </StyledMainHome>
   )
 }

@@ -24,7 +24,8 @@ import Swal from "sweetalert2"
 import { StyledNotificationsRoot } from '../../theme/page/notifications'
 import { getNotis } from "../../store/chat/chatSlice"
 import { useDispatch, useSelector } from "react-redux"
-import { getAllShopList } from "../../store"
+import { getAllShopList, setTheme } from "../../store"
+import { useTheme } from "styled-components"
 
 const Notifications = () => {
     const dispatch = useDispatch()
@@ -32,6 +33,8 @@ const Notifications = () => {
     const userData = useSelector((state) => state.auth.user_data);
     const [notis, setNotis] = useState([])
     const [shopList, setShopList] = useState({})
+    const currentTheme = useSelector((state) => state.theme.current)
+    const theme = useTheme()
     const CallFunc = async () => {
       var obj 
       
@@ -92,15 +95,19 @@ const Notifications = () => {
                 id="search"
                 placeholder="Search"
               />
-              <ButtonCom icon={<AiOutlineSearch fill="#D4AF37" size={30} />} className={'transparent'} />
+              <ButtonCom icon={<AiOutlineSearch fill={theme.textColor} size={30} />} className={'transparent'} />
             </div>
           </div>
           <div className="col-md-4">
             <div className="w-100 d-flex justify-content-end align-items-center gap-3">
-              {/* <Link to="/app/search"><AiOutlineSearch fill="#D4AF37" size={30} /></Link> */}
-                <Link to="/notifications"><FaRegBell fill="#D4AF37" size={30} /></Link>
+              <select value={currentTheme} onChange={(e) => dispatch(setTheme(e.target.value))} className="theme-select">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="pink">Pink</option>
+              </select>
+              <Link to="/notifications"><FaRegBell fill={theme.textColor} size={30} /></Link>
               <img src={MyanmarFlag} alt="" className="img-fluid" style={{ maxWidth: '10%' }} />
-              <TextCom color='white'>Logo</TextCom>
+              <TextCom color={theme.textColor}>Logo</TextCom>
             </div>
           </div>
         </div>

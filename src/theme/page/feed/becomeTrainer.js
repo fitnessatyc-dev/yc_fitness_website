@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledBecomeTrainer = styled.section`
-background-color: black;
+background-color: ${({ theme }) =>  `${theme.bgColor}`};
 border-radius: 8px;
 padding: 15px;
 height: 93.5vh;
@@ -11,17 +11,17 @@ overflow-y: scroll;
     display: none;
 }
 .main-form-group{
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 8px;
 }
 .pdf-tab{
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding: 2px;
   border-radius: 5px;
   margin-bottom: 3px;
 }
 /* .circle-div{
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   width: 30px;
   height: 30px;
   padding: 5px;
@@ -31,7 +31,7 @@ overflow-y: scroll;
   padding-inline:4px;
 }
 .image-item{
-  background-color:  #D4AF37;
+  background-color:  ${({ theme }) =>  `${theme.primary}`};
   width: fit-content;
   padding: 10px;
   border-radius: 8px;
@@ -46,7 +46,7 @@ overflow-y: scroll;
   }
 }
 .border-color{
-  border-right: 1px solid #D4AF37;
+  border-right: ${({ theme }) =>  `1px solid ${theme.primary}`};
 }
 .form-fill{
   padding: 20px;
@@ -77,7 +77,7 @@ overflow-y: scroll;
     gap: 10px;
     width: 40%;
    
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     /* margin-bottom: 30px;
     padding-bottom:10px; */
     input{
@@ -89,7 +89,7 @@ overflow-y: scroll;
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }

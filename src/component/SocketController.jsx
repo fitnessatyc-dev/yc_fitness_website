@@ -12,7 +12,7 @@ const WebSocketManager = () => {
         // websocket = new WebSocket(
         //   `ws://socket.ycfitness.xyz/websocket?name=${name}&pwd=${pwd}`);
         websocket = new WebSocket(
-          `ws://socket.ycfitness.xyz/websocket?name=${encodeURIComponent(name)}&pwd=${encodeURIComponent(pwd)}`);
+          `wss://socket.ycfitness.xyz/websocket?name=${encodeURIComponent(name)}&pwd=${encodeURIComponent(pwd)}`);
         websocket.onopen = () => {
           console.log("WebSocket connected");
           websocket.send(

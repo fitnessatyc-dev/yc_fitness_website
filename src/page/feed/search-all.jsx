@@ -20,6 +20,7 @@ import unFriend from "../../../assets/un-friend.svg"
 import cancelReq from "../../../assets/cancel-req.svg"
 import acceptReq from "../../../assets/accept-req.svg"
 import rejectReq from "../../../assets/reject-req.svg"
+import { useTheme } from "styled-components";
 const SearchAll = () => {
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.auth.user_data);
@@ -32,6 +33,7 @@ const SearchAll = () => {
   const [offset,setOffset] = useState(0)
   const [apiSending,setApiSending]=useState(false)
   const [category,setCategory] = useState('home')
+  const theme = useTheme();
   // const webSocketManager = WebSocketManager()
 
   const [users, setUsers] = useState([])
@@ -127,31 +129,39 @@ const SearchAll = () => {
     setPostList([])
   },[category])
   useEffect(() => {
-    apiCalling()
-    fetchUsers(document.querySelector("#post-search input").value)
-    reportCategoryCalling()
-    // offsetChange()
-      checkScroll();
-    // webSocketManager.connect('09951385842','admin')
+    apiCalling();
+    fetchUsers(document.querySelector("#post-search input").value);
+    reportCategoryCalling();
+    checkScroll();
 
-    // webSocketManager.addMessageHandler((data)=>{
-    //   console.log(data,'event')
-    // })
-      // if( webSocketManager.websocket!== null) {
-      //   webSocketManager.websocket.onmessage = (event) => {
-      //  console.log('event',event)
-      // }
-      // };
-      document.querySelector("#post-search button").addEventListener("click" , function (){
-        const searchInput = document.querySelector("#post-search input").value
-        // console.log(searchInput)
-        setOffset(0)
-        setPostList([])
-        apiCalling(searchInput)
-        fetchUsers(searchInput)
-        
-      })
-  }, [])
+    const button = document.querySelector("#post-search button");
+    const input = document.querySelector("#post-search input");
+
+    const handler = () => {
+      const searchInput = input.value.trim();
+      setOffset(0);
+      setPostList([]);
+      apiCalling(searchInput);
+      fetchUsers(searchInput);
+    };
+
+    // Add click listener
+    button.addEventListener("click", handler);
+
+    // Add Enter key listener
+    const keyHandler = (e) => {
+      if (e.key === "Enter") {
+        handler();
+      }
+    };
+    input.addEventListener("keydown", keyHandler);
+
+    // Cleanup
+    return () => {
+      button.removeEventListener("click", handler);
+      input.removeEventListener("keydown", keyHandler);
+    };
+  }, []);
 
   // useEffect(()=>{
   //   apiCalling()
@@ -197,7 +207,7 @@ const SearchAll = () => {
       <div className="d-flex justify-content-between align-items-center mx-3 mb-3">
         <div className="d-flex justify-content-start align-items-center gap-3">
           <img src={img} alt="" />
-          <TextCom color={'#D4AF37'}>{name}</TextCom>
+          <TextCom color={theme.textColor}>{name}</TextCom>
         </div>
         <div className={`${online ? 'green' : 'red'}`}></div>
       </div>
@@ -209,25 +219,12 @@ const SearchAll = () => {
       <div className="container-fluid">
         <div className="row">
           <div className="col-md-8 px-0">
-            {/* <div className="d-flex justify-content-center align-items-center gap-2 addPost">
-              <div className="search" id="post-search">
-                <input
-                  type="text"
-                  name="search"
-                 
-                  placeholder="Search"
-                 
-                  // value={search}
-                  // onChange={(e) => setSearch(e.target.value)}
-                />
-                <button><AiOutlineSearch fill="#D4AF37" size={30} /></button>
-              </div>
-            </div> */}
+            
 
             <div className="addPost-searchAll scrollable" style={{ height: `${Number(dimensions) - `${CheckMediaWidth() ? 70 : 90}`}px`, marginBottom : "0" }}>
               <div className="d-flex align-items-center justify-content-between">
-                <TextCom size={20} color="#D4AF37">Accounts</TextCom>
-                <Link style={{color : '#D4AF37'}} color="#D4AF37">See All</Link>
+                <TextCom size={20} color={theme.textColor}>Accounts</TextCom>
+                <Link style={{color : theme.textColor}} color={theme.textColor}>See All</Link>
               </div>
               <div className="accounts-list-container accounts-list-container-all mt-3">
               {
@@ -319,7 +316,7 @@ const SearchAll = () => {
                     
                   })
                   :
-                  <TextCom size={20} color="#D4AF37" style={{whiteSpace : "nowrap"}}>No Accounts Found!</TextCom>
+                  <TextCom size={20} color={theme.textColor} style={{whiteSpace : "nowrap"}}>No Accounts Found!</TextCom>
                 }
               </div>
             </div>

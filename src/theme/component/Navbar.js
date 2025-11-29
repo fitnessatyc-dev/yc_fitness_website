@@ -23,4 +23,12 @@ padding:10px;
   align-items: center;
   gap: 10px;
 }
+
+.theme-select{
+  background-color : transparent;
+  border : ${({ theme }) =>  `1px solid ${theme.primary}`};
+  color : ${({ theme }) =>  `${theme.primary}`};
+  width : 100px;
+  border-radius: 5px;
+}
 `

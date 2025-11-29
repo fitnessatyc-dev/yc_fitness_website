@@ -5,6 +5,7 @@ import { useState } from "react"
 import Swal from "sweetalert2"
 import { useDispatch, useSelector } from "react-redux"
 import { PostMemberPlan } from "../../../store"
+import { useTheme } from "styled-components"
 
 const UMP1 = () => {
   const {userLogin_data} = useSelector((state)=>state.auth)
@@ -25,6 +26,7 @@ const UMP1 = () => {
     wrist:null,
     hip:null
   })
+  const theme = useTheme()
 
   const ControlValue = (name,value)=>{
     
@@ -59,13 +61,13 @@ const UMP1 = () => {
       <PageHeader />
       <div className="form">
         <div className={`${CheckMediaWidth() ? 'mb-3' : 'mb-3'}`}>
-        <TextCom align={'center'} color={'#D4AF37'} className={`mb-4 mt-4 fw-bold`}  size={20} smallsize={16}>Body Measurement</TextCom>
+        <TextCom align={'center'} color={theme.textColor} className={`mb-4 mt-4 fw-bold`}  size={20} smallsize={16}>Body Measurement</TextCom>
         </div>
         <div className="container">
           <div className="row">
             <div className="col-md-6">
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Height :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Height :</TextCom>
 
                 <div className="input-style" style={{ width: '52%' }}>
                   <input
@@ -74,7 +76,7 @@ const UMP1 = () => {
                     name="yoe"
                     onChange={(e)=>ControlValue('height_ft',e.target.value)}
                   />
-                  <TextCom color={'#D4AF37'}>ft</TextCom>
+                  <TextCom color={theme.textColor}>ft</TextCom>
                   <input
                     type="text"
                     id="yoe"
@@ -82,11 +84,11 @@ const UMP1 = () => {
                     onChange={(e)=>ControlValue('height_in',e.target.value)}
 
                   />
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={`${20}`}>Age :</TextCom>
+                <TextCom color={theme.textColor}  size={`${20}`}>Age :</TextCom>
                 <div className="input-style" style={{ width: '52%' }}>
                   <input
                     type="text"
@@ -98,14 +100,14 @@ const UMP1 = () => {
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2 custom-select">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Gender :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Gender :</TextCom>
                 <select name="gender" id="gender" onChange={(e)=>ControlValue('gender',e.target.value)}>
                   <option value="male">Male</option>
                   <option value="female">Female</option>
                 </select>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Neck :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Neck :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -116,11 +118,11 @@ const UMP1 = () => {
                       onChange={(e)=>ControlValue('neck',e.target.value)}
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}  size={20} smallsize={16}>in</TextCom>
+                  <TextCom color={theme.textColor}  size={20} smallsize={16}>in</TextCom>
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Waist :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Waist :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -132,11 +134,11 @@ const UMP1 = () => {
                       
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Shoulders :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Shoulders :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -148,14 +150,14 @@ const UMP1 = () => {
 
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
             </div>
             <div className="col-md-1"></div>
             <div className="col-md-5">
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Thigh :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Thigh :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -167,11 +169,11 @@ const UMP1 = () => {
 
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Calf :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Calf :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -183,11 +185,11 @@ const UMP1 = () => {
 
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Arms :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Arms :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -199,11 +201,11 @@ const UMP1 = () => {
 
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Chest :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Chest :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -215,11 +217,11 @@ const UMP1 = () => {
 
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'}  size={20} smallsize={16}>Butt :</TextCom>
+                <TextCom color={theme.textColor}  size={20} smallsize={16}>Butt :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -231,11 +233,11 @@ const UMP1 = () => {
 
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
               <div className="flex-input d-flex justify-content-between margin-for-fill pb-2">
-                <TextCom color={'#D4AF37'} size={20} smallsize={16}>Wrist :</TextCom>
+                <TextCom color={theme.textColor} size={20} smallsize={16}>Wrist :</TextCom>
                 <div className="d-flex justify-content-end align-items-end" style={{ width: '68%' }}>
 
                   <div className="input-style" style={{ width: '75%' }}>
@@ -247,7 +249,7 @@ const UMP1 = () => {
 
                     />
                   </div>
-                  <TextCom color={'#D4AF37'}>in</TextCom>
+                  <TextCom color={theme.textColor}>in</TextCom>
                 </div>
               </div>
             </div>

@@ -25,7 +25,7 @@ export const StyledMainHome = styled.div`
   100%{transform: rotate(1turn)}
 }
 .Post{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   border-radius: 4px;
   padding: 27px;
   padding-top: 30px;
@@ -37,7 +37,7 @@ export const StyledMainHome = styled.div`
 }
 
 .addPost{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   padding: 15px 25px;
   border-radius: 8px;
   margin-bottom: 10px;
@@ -54,18 +54,18 @@ export const StyledMainHome = styled.div`
 
   /* Handle */
   &::-webkit-scrollbar-thumb {
-    background: #D4AF37;
+    background: ${({ theme }) =>  `${theme.primary}`};
   }
 }
 .addPost-searchAll{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   padding: 15px 25px;
   border-radius: 8px;
   
 }
 .custom-borderbottom{
   width: 70%;
-  border-bottom: 1px solid #D4AF37;
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
 }
 
 .search{
@@ -78,15 +78,15 @@ export const StyledMainHome = styled.div`
     width : 230px;
     border-radius : 5px;
     background-color : transparent;
-    border : 2px solid #D4AF37;
-    color : #D4AF37;
+    border : ${({ theme }) =>  `2px solid ${theme.primary}`};
+    color : ${({ theme }) =>  `${theme.primary}`};
     padding : 0 5px;
   }
   button{
     height : 40px;
     border-radius : 5px;
     background-color : transparent;
-    border : 2px solid #D4AF37;
+    border : ${({ theme }) =>  `2px solid ${theme.primary}`};
   }
 }
 .hover-func{
@@ -95,7 +95,7 @@ export const StyledMainHome = styled.div`
   .comment-func-block{
   transition: all 0.3s ease-in-out;
     overflow: hidden;
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     border-radius: 8px;
     height: 0;
     z-index : 100;
@@ -133,7 +133,7 @@ export const StyledMainHome = styled.div`
     width : 130px;
     flex-shrink : 0;
     border-radius : 5px;
-    background-color : #D4AF37;
+    background-color : ${({ theme }) =>  `${theme.primary}`};
     padding-bottom : 5px;
     .profile{
       width : 100%;
@@ -160,5 +160,13 @@ export const StyledMainHome = styled.div`
 .accounts-list-container-all{
     display : grid;
     grid-template-columns : 1fr 1fr 1fr 1fr 1fr;
+}
+
+.carousel.carousel-slider .control-arrow{
+  background-color : ${({ theme }) =>  `${theme.primary}`};
+}
+
+.carousel .carousel-status{
+  right : 25px;
 }
 `

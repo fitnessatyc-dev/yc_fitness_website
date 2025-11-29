@@ -2,21 +2,23 @@ import React from 'react';
 import AppStoreImg from './app-store-icon.png';
 import './mobileAppDownload.css'; 
 import { TextCom } from '../../component';
+import { useTheme } from 'styled-components';
 
 const AppDownload = () => {
+  const theme = useTheme()
   return (
     <div className="app-download-container">
         <div className="middle-text">
-        <TextCom fontfamily='Times New Roman' color='#D4AF37' size='90'>
+        <TextCom fontfamily='Times New Roman' color={theme.textColor} size='90'>
           YC
         </TextCom>
-        <TextCom fontfamily='Italianno' color='#D4AF37' size='90'>
+        <TextCom fontfamily='Italianno' color={theme.textColor} size='90'>
           Fitness
         </TextCom>
       </div>
 
       <div className='bg-gray-color pb-5'>
-      <TextCom as='h1' color='#D4AF37' size='40'  className="fancy-text">
+      <TextCom as='h1' color={theme.textColor} size='40'  className="fancy-text">
         Download our app from the corresponding site to get more user experience
       </TextCom>
       <div className="store-links">

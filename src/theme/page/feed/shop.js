@@ -1,7 +1,7 @@
 import styled from "styled-components";
 export const StyledShop = styled.div`
 .shop{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   border-radius: 4px;
   padding: 27px;
   padding-top: 30px;
@@ -11,7 +11,7 @@ export const StyledShop = styled.div`
       display: none;
   }
   .bg-color{
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `${theme.primary}`};
     padding: 8px;
     border-radius: 8px;
 
@@ -22,17 +22,17 @@ export const StyledShop = styled.div`
   height: 40px;
    padding: 3px;
    border: 0;
-   color: white;
-  border-bottom: 1px solid #D4AF37;
+   color: ${({ theme }) =>  `${theme.textInputColor}`};
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 5px;
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   &:focus-visible{
     outline: none;
   }
 
 }
 .one-of-shop{
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding: 15px;
   border-radius: 10px;
   color: black;
@@ -40,7 +40,7 @@ export const StyledShop = styled.div`
 }
 
 .modalForm{
-    background-color: black;
+    background-color: ${({ theme }) =>  `${theme.bgColor}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -57,7 +57,7 @@ export const StyledShop = styled.div`
     align-items: end;
     gap: 10px;
     width: 40%;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     &.border-custom-dark{
       border:1px solid black;
       border-radius: 5px;
@@ -73,13 +73,13 @@ export const StyledShop = styled.div`
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
   }
   .image-item{
-  background-color:  #D4AF37;
+  background-color:  ${({ theme }) =>  `${theme.primary}`};
   border: 1px solid black;
   width: fit-content;
   padding: 10px;

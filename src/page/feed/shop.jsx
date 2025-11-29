@@ -27,6 +27,7 @@ import { TextCom, CheckMediaWidth, ButtonCom, RightSideChatActivity } from "../.
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllShopList, createShop, updateShop, deleteShop } from "../../store";
+import { useTheme } from "styled-components";
 
 const Shop = () => {
   //shop_request_id
@@ -41,6 +42,7 @@ const Shop = () => {
   const [isCreate, setIsCreate] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [editID, setEditID] = useState(null)
+  const theme = useTheme();
   useLayoutEffect(() => {
     function updateSize() {
       setDimensions(window.innerHeight);
@@ -90,13 +92,6 @@ const Shop = () => {
 
     console.log('shopList', shopList)
     CallFunc()
-    // document.querySelector("#post-search button").addEventListener("click" , function (){
-    //   const searchInput = document.querySelector("#post-search input").value
-    //   // console.log(searchInput)
-    //   setShopList([])
-    //   CallFunc(searchInput)
-      
-    // })
   }, [])
   const onChange = (imageList, addUpdateIndex) => {
     // data for submit
@@ -157,16 +152,16 @@ const Shop = () => {
           <div className="col-md-8 px-0">
             <div className="shop">
               <div className="d-flex justify-content-between align-items-center">
-                <TextCom color={'#D4AF37'} size={24}>Shop</TextCom>
-                <TextCom color={'#D4AF37'}></TextCom>
+                <TextCom color={theme.textColor} size={24}>Shop</TextCom>
+                <TextCom color={theme.textColor}></TextCom>
                 {/* <div className="d-flex justify-content-center align-items-center">
                   <textarea placeholder="Search in Shop" className="text-area"></textarea>
-                  <AiOutlineSearch fill="#D4AF37" size={30} />
+                  
                 </div> */}
               </div>
 
               <div className="mt-4 d-flex justify-content-end align-items-center">
-                {/* <TextCom color={'#D4AF37'}>Your remaining post count : 2</TextCom> */}
+                
                 <div className="d-flex align-items-center gap-3">
                   {/* <div className="bg-color cursor-pointer" onClick={() => navigate('/app/upgrade-member-plan', { state: { from: 'shop' } })}>
                     <FaArrowUp size={24} />
@@ -236,7 +231,7 @@ const Shop = () => {
                   )
                 })
                 :
-                <TextCom color={'#D4AF37'} size={24}>No Posts Found!!</TextCom>
+                <TextCom color={theme.textColor} size={24}>No Posts Found!!</TextCom>
               }
             </div>
           </div>
@@ -255,16 +250,16 @@ const Shop = () => {
       >
         <div className="modalForm">
           <div className="d-flex justify-content-between align-items-center headerOfmodal">
-            <TextCom className={'fw-bold'} color={'#D4AF37'} size={22}>Fill require field to proceed</TextCom>
+            <TextCom className={'fw-bold'} color={theme.textColor} size={22}>Fill require field to proceed</TextCom>
             <div className="cursor-pointer">
-              <RxCross2 size={20} onClick={() => setShowModal(false)} className="" style={{stroke:'#D4AF37', strokeWidth:'3px'}} />
+              <RxCross2 size={20} onClick={() => setShowModal(false)} className="" style={{stroke: theme.textColor, strokeWidth:'3px'}} />
             </div>
 
           </div>
           <div className="px-4 py-4">
 
             <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-              <TextCom  color={'#D4AF37'}>Shop Name :</TextCom>
+              <TextCom  color={theme.textColor}>Shop Name :</TextCom>
               <div className="input-style">
                 <input
                   type="text"
@@ -276,7 +271,7 @@ const Shop = () => {
               </div>
             </div>
             <div className="flex-input d-flex justify-content-between mb-5 mt-3">
-              <TextCom  color={'#D4AF37'}>Shop Image : </TextCom>
+              <TextCom  color={theme.textColor}>Shop Image : </TextCom>
               <ImageUploading
                 value={images}
                 onChange={onChange}

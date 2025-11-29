@@ -12,10 +12,10 @@ const initialState = {
 };
 
 export const userLogin = createAsyncThunk('authSlice/userLogin', async (data, thunkAPI) => {
-  console.log(data, 'data')
+  
   const userData = data;
   return await sendAPI('loginAPI', 'POST', data).then((res) => {
-    console.log('res from login slice:>> ', res);
+    
     if (res.result && res.result.isFullFilled) {
       PostMemberPlan({ userIds: res.result?.data?.user?.id || res.result.data?.data?.user?.id })
       localStorage.setItem('token', 'logged')
@@ -32,9 +32,9 @@ export const userLogin = createAsyncThunk('authSlice/userLogin', async (data, th
   })
 })
 export const bankInfoAPI = createAsyncThunk('authSlice/bankInfoAPI', async (data, thunkAPI) => {
-  console.log(data, 'data')
+ 
   return await sendAPI('bankInfoAPI', 'POST', data).then((res) => {
-    console.log('res from bankInfo :>> ', res);
+    
     // if(res.result.data.data.token){
     //   localStorage.setItem('token',res.result.data.data.token)
     // }
@@ -45,9 +45,9 @@ export const bankInfoAPI = createAsyncThunk('authSlice/bankInfoAPI', async (data
   })
 })
 export const userRegister = createAsyncThunk('authSlice/userRegister', async (data, thunkAPI) => {
-  console.log(data, 'data')
+  
   return await sendAPI('registerAPI', 'POST', data).then((res) => {
-    console.log('res from slice:>> ', res);
+    
     return res.result
   }).catch((error) => {
     console.log('error :>> ', error);
@@ -56,11 +56,11 @@ export const userRegister = createAsyncThunk('authSlice/userRegister', async (da
 })
 export const userOtp = createAsyncThunk('authSlice/userOtp', async (data, thunkAPI) => {
   return await sendAPI('otpAPI', 'POST', data).then((res) => {
-    console.log('res.result :>> ', res.result);
+    
     if (res.result.data.token) {
       localStorage.setItem('token', res.result.data.token)
     }
-    console.log('asdfasdfsdfsf', res.result.data.user.id);
+    
     thunkAPI.dispatch(GetUser(res.result.data.user.id))
     return res.result
   }).catch((error) => {
@@ -70,7 +70,7 @@ export const userOtp = createAsyncThunk('authSlice/userOtp', async (data, thunkA
 
 export const forgotPassword = createAsyncThunk('authSlice/forgotPassword', async (data, thunkAPI) => {
   return await sendAPI('forgotPasswordAPI', 'POST', data).then((res) => {
-    console.log('res.result :>> ', res.result);
+    
 
     return res.result
   }).catch((error) => {
@@ -79,7 +79,7 @@ export const forgotPassword = createAsyncThunk('authSlice/forgotPassword', async
 })
 export const otpValidate = createAsyncThunk('authSlice/otpValidate', async (data, thunkAPI) => {
   return await sendAPI('otpValidateAPI', 'POST', data).then((res) => {
-    console.log('res.result :>> ', res.result);
+    
 
     return res.result
   }).catch((error) => {

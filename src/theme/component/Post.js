@@ -1,15 +1,65 @@
 import styled from "styled-components";
 
 export const StyledPost = styled.div`
+.share-post-inner{
+  padding : 15px;
+  background-color : ${({ theme }) =>  `${theme.reelBackground}`};
+  border-radius: 10px;
+  position : relative;
+}
+.post.reels-post{
+ 
+  
+}
+.post-head{
+  margin-bottom : 30px;
+  
+}
+.post-header{
+  
+  background-color : rgba(217,217,217,0.4);
+  position : absolute;
+  z-index : 2;
+  top : 0;
+  left:0;
+  right:0;
+  padding: 10px 15px;
+}
+
+.post-header-bottom{
+  position : absolute;
+  z-index : 2;
+  bottom : 0;
+  left:0;
+  right:0;
+  padding: 10px 25px;
+}
+
+.caption-margin{
+  margin-top : 300px;
+}
+
+.post-category{
+
+}
+
+.abs-carousel{
+  position : absolute;
+  top : 0;
+  left : 0;
+  right : 0;
+  z-index : 1;
+  border-radius : 10px;
+}
 .post{
   width: 100%;
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   padding:17px;
   border-radius: 10px;
   margin-bottom: 10px;
 }
 .report-modal{
-  background: #D4AF37;
+  background: ${({ theme }) => `${theme.primary}`};
     padding: 10px;
     min-height: 300px;
 }
@@ -19,10 +69,10 @@ export const StyledPost = styled.div`
   height: 90px;
    padding: 3px;
    border: 0;
-   color: white;
-  border-bottom: 1px solid #D4AF37;
+   color: ${({ theme }) =>  `${theme.textInputColor}`};
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 5px;
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   &:focus-visible{
     outline: none;
   }
@@ -58,7 +108,6 @@ export const StyledPost = styled.div`
 }
 }
 .modalForm{
-    /* background-color: #D4AF37; */
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -82,7 +131,7 @@ export const StyledPost = styled.div`
   position: absolute;
   top: 2%;
   right: 2%;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `1px solid ${theme.primary}`};
   width: fit-content;
   border-radius: 50%;
   padding: 2px;
@@ -97,7 +146,7 @@ export const StyledPost = styled.div`
   .comment-func-block{
   transition: all 0.3s ease-in-out;
     overflow: hidden;
-    background-color: #D4AF37;
+    background-color: ${({ theme }) =>  `1px solid ${theme.primary}`};
     border-radius: 8px;
     height: 0;
     z-index : 100;

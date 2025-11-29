@@ -8,12 +8,13 @@ import ProfileImg from '../../assets/profileimg.svg'
 import { useDispatch, useSelector } from 'react-redux';
 import { createPost } from '../store';
 import { sendCreatePost } from '../store/social/socialSlice';
+import { useTheme } from 'styled-components';
 const SharePreview = ({ modal, itemId, sendCreated, from, data, setModal }) => {
   const dispatch = useDispatch();
   const userData = useSelector((state) => state.auth.user_data);
   const [privacy, setPrivacy] = useState('public')
   const [text, setText] = useState('')
-  console.log('data', data)
+  const theme = useTheme();
 
 
   const Submit = async () => {
@@ -51,19 +52,19 @@ const SharePreview = ({ modal, itemId, sendCreated, from, data, setModal }) => {
             <img src={ProfileImg} alt="" width={50} height={50} />
             <div className="d-flex justify-content-start align-items-start flex-column gap-1">
               <div className="d-flex justify-content-start align-items-center gap-1">
-                <TextCom color={'#D4AF37'} size={20}>{userData.name}</TextCom>
+                <TextCom color={theme.textColor} size={20}>{userData.name}</TextCom>
                 {/* <GiCutDiamond fill="#b9f2ff " /> */}
               </div>
               <div className="cursor-pointer flex-input d-flex justify-content-between margin-for-fill pb-2 custom-select">
                 <select name="privacy" id="privacy"
                   onChange={(e) => setPrivacy(e.target.value)}
                 >
-                  <option value="public">
+                  <option value="public" style={{color : 'black'}}>
                     &#x1F310;
                     Public
                   </option>
-                  <option value="friend">&#129485;Friend Only</option>
-                  <option value="only_me">	&#128274;Only Me</option>
+                  <option value="friend" style={{color : 'black'}}>&#129485;Friend Only</option>
+                  <option value="only_me" style={{color : 'black'}}>	&#128274;Only Me</option>
                 </select>
               </div>
             </div>

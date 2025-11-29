@@ -14,4 +14,5 @@ export * from './CreatePost'
 export * from './shopItemDetailCard'
 export * from './ProfileBlock'
 export * from './messageToast'
+export * from "./IncomingCall"
 

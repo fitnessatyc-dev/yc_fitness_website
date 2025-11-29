@@ -21,9 +21,11 @@ import { useLayoutEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { commentList, createRemoveReact, getCheckFriendList, getMainPost, mainCommentCreate } from "../../store";
 import { Mention, MentionsInput } from 'react-mentions';
+import { useTheme } from "styled-components";
 
 const TextWithToggle = ({ text, maxLength = 100 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const theme = useTheme()
 
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);
@@ -38,10 +40,10 @@ const TextWithToggle = ({ text, maxLength = 100 }) => {
 
   return (
     <div>
-      <TextCom size={18} color={'#D4AF37'}>{renderText()}</TextCom>
+      <TextCom size={18} color={theme.textColor}>{renderText()}</TextCom>
       {text?.length > maxLength && (
         <div className="d-flex align-items-center justify-content-end">
-        <button onClick={toggleExpand} style={{backgroundColor : "transparent", border : 'none', color : '#D4AF37'}}>
+        <button onClick={toggleExpand} style={{backgroundColor : "transparent", border : 'none', color : theme.textColor}}>
           {isExpanded ? 'See Less' : 'See More'}
         </button>
         </div>
@@ -62,7 +64,7 @@ const PostDetail = () => {
   const [mentionedUser, setMentionedUsers] = useState('')
   const [friendList,setFriendList] = useState([])
   const userData = useSelector((state) => state.auth.user_data);
-
+  const theme = useTheme()
   const users = [
 		{
 			id: '1',
@@ -175,16 +177,16 @@ const PostDetail = () => {
               <img src={postInfo.partner_id?.image_1920} alt="" width={50} height={50} />
               <div className="d-flex justify-content-start align-items-start flex-column gap-1">
                 <div className="d-flex justify-content-start align-items-center gap-1">
-                  <TextCom color={'#D4AF37'} size={20}>{postInfo.partner_id?.name}</TextCom>
+                  <TextCom color={theme.textColor} size={20}>{postInfo.partner_id?.name}</TextCom>
                   {/* <GiCutDiamond fill="#b9f2ff " /> */}
                 </div>
-                <TextCom color={'#D4AF37'} size={16}>{postInfo.create_date}</TextCom>
+                <TextCom color={theme.textColor} size={16}>{postInfo.create_date}</TextCom>
                 <br />
-                {/* <TextCom color={'#D4AF37'} size={16}>{postInfo.caption}</TextCom> */}
+                
                 <TextWithToggle text={postInfo.caption ? postInfo.caption : ''} maxLength={100} />
               </div>
             </div>
-            {/* <BsThreeDotsVertical fill='#D4AF37' size={25} /> */}
+          
           </div>
           <br />
           <Carousel
@@ -229,23 +231,23 @@ const PostDetail = () => {
           <div className="d-flex justify-content-between align-items-center mt-3">
             <div className='d-flex justify-content-start align-items-center gap-3'>
               <div className="d-flex justify-content-start align-items-center gap-1">
-                <IoIosHeart fill={reacted ? 'red' : 'transparent'} stroke={reacted ? 'transparent' : '#D4AF37'} strokeWidth='30px' size={25} onClick={() => CreateRemoveReact()} />
-                {/* <CiHeart fill='#D4AF37' size={25} /> */}
-                <TextCom color={'#D4AF37'}>{reactCount}</TextCom>
+                <IoIosHeart fill={reacted ? 'red' : 'transparent'} stroke={reacted ? 'transparent' : theme.textColor} strokeWidth='30px' size={25} onClick={() => CreateRemoveReact()} />
+                
+                <TextCom color={theme.textColor}>{reactCount}</TextCom>
               </div>
               {/* <Link to={`/post/post-detail/${1}`} className="d-flex justify-content-start align-items-center gap-1 c-unset"> */}
-              <FiMessageCircle fill='#D4AF37' size={25} />
-              <TextCom color={'#D4AF37'}>{postInfo.comment_count}</TextCom>
+              <FiMessageCircle fill={theme.textColor} size={25} />
+              <TextCom color={theme.textColor}>{postInfo.comment_count}</TextCom>
               {/* </Link> */}
               <div className="d-flex justify-content-start align-items-center gap-1">
-                <RiShareForwardLine fill='#D4AF37' size={25} />
-                <TextCom color={'#D4AF37'}>{postInfo.share_count}</TextCom>
+                <RiShareForwardLine fill={theme.textColor} size={25} />
+                <TextCom color={theme.textColor}>{postInfo.share_count}</TextCom>
               </div>
             </div>
             <div>
               <div className="d-flex justify-content-start align-items-center gap-1">
-                <FaRegEye fill='#D4AF37' size={25} />
-                <TextCom color={'#D4AF37'}>{postInfo.view_count}</TextCom>
+                <FaRegEye fill={theme.textColor} size={25} />
+                <TextCom color={theme.textColor}>{postInfo.view_count}</TextCom>
               </div>
             </div>
           </div>
@@ -267,7 +269,7 @@ const PostDetail = () => {
                 // console.log(id)
               }}/>
             </MentionsInput>
-            <IoIosSend fill="#D4AF37" size={30} onClick={() => sendComment()} />
+            <IoIosSend fill={theme.textColor} size={30} onClick={() => sendComment()} />
           </div>
 
           <CommentSection listComment={listComment} callList={CallListComment} />

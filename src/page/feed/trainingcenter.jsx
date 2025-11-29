@@ -23,6 +23,8 @@ import WaterCup from '../../../assets/cup.png'
 import Workout from '../../../assets/workout.svg'
 import { callAllChannel } from '../../store/chat/chatSlice';
 import { HiMiniUserGroup } from 'react-icons/hi2';
+import { useTheme } from 'styled-components';
+import { FaInfoCircle } from 'react-icons/fa';
 
 const TrainingCenter = () => {
   const navigate = useNavigate()
@@ -36,25 +38,33 @@ const TrainingCenter = () => {
   const [trainerListModal,setTrainerListModal] = useState(false)
   const [trainingChatModal,setTrainingChatModal] = useState(false)
   const [trainingChatList, setTrainingChatList] = useState([])
-    const CallApi =async ()=>{
-        await dispatch(bankInfoAPI());
-      
-        const obj = {
-          filters: "[('place','=','home'),('free_video','=',True)]",
-      }
-      const result = await dispatch(getPersonalWorkOutVideo(obj))
-      setData(result.payload.data.results)
-
-      const obj2={
-        filters: "[('client_type','=','trainer'),('trainer_request_id','!=',None)]"
-      }
-      const result2 = await dispatch(getAllTrainerProfile(obj2))
-      setTrainer(result2.payload.data.results)
-
+  const [selectedWorkout, setSelectedWorkout] = useState(null);
+  const [showWorkoutModal, setShowWorkoutModal] = useState(false);
+  const theme = useTheme();
+  const CallApi =async ()=>{
+      await dispatch(bankInfoAPI());
+    
+      const obj = {
+        filters: "[('place','=','home'),('free_video','=','true')]",
     }
+    const result = await dispatch(getPersonalWorkOutVideo(obj))
+    console.log("workout videos", result)
+    if(result.payload?.data && result.payload?.data.results.length > 0){
+
+      setData(result.payload.data.results)
+    }
+
+    const obj2={
+      filters: "[('client_type','=','trainer'),('trainer_request_id','!=',None)]"
+    }
+    const result2 = await dispatch(getAllTrainerProfile(obj2))
+    setTrainer(result2.payload.data.results)
+
+  }
 
   useEffect(() => {
    CallApi()
+   console.log("user data", userData ,userData.client_type === 'gym_member' && (userData?.member_plan_id?.res_video_group == null))
   }, [])
 
   const OnPopUpPlayVd = () => {
@@ -62,17 +72,18 @@ const TrainingCenter = () => {
   }
 
   const onTrainingClick = async () => {
-    const obj = {
+    // const obj = {
             
-      trainer_chat : true
-    }
-    const res = await dispatch(callAllChannel(obj))
-    console.log("chat details",res)
-    if(res.payload && res.payload.channels.length > 0){
-        console.log("chat details 101", res.payload)
-        setTrainingChatList(res.payload.channels)
-        setTrainingChatModal(true)
-    }
+    //   trainer_chat : true
+    // }
+    // const res = await dispatch(callAllChannel(obj))
+    // console.log("chat details",res)
+    // if(res.payload && res.payload.channels.length > 0){
+    //     console.log("chat details 101", res.payload)
+    //     setTrainingChatList(res.payload.channels)
+    //     setTrainingChatModal(true)
+    // }
+    navigate(`/chat-list`, { state: {from : "training"} });
   }
 
 
@@ -102,22 +113,22 @@ const TrainingCenter = () => {
             <div className="muscle">
               <img src={Muscle} alt="" className='img-fluid' />
             </div>
-            <TextCom color={'#D4AF37'}>Become a Trainer</TextCom>
+            <TextCom color={theme.textColor}>Become a Trainer</TextCom>
           </div>
         </div>
         <div className="d-flex justify-content-center align-items-center gap-2">
-          <Link to={'/app/upgrade-member-plan'} className='d-flex justify-content-center align-items-center gap-3'>
+          <Link to={'/app/upgrade-member-plan'}  className='d-flex justify-content-center align-items-center gap-3'>
             <div className="muscle">
               <AiOutlineArrowUp size={30} fill='black' />
             </div>
-            <TextCom color={'#D4AF37'}>Upgrade Member Plan</TextCom>
+            <TextCom color={theme.textColor}>Upgrade Member Plan</TextCom>
           </Link>
         </div>
       </div>
       <div className='container-fluid'>
         <div className="d-flex justify-content-between align-items-center">
-          <TextCom color={'#D4AF37'} size={24} className='mb-4'>Hire a Trainer</TextCom>
-          <BiRightArrowAlt fill="#D4AF37" size={40} className='mb-4 cursor-pointer' onClick={()=>setTrainerListModal(true)}/>
+          <TextCom color={theme.textColor} size={24} className='mb-4'>Hire a Trainer</TextCom>
+          <BiRightArrowAlt fill={theme.textColor} size={40} className='mb-4 cursor-pointer' onClick={()=>setTrainerListModal(true)}/>
         </div>
 
         <div className="hire-a-trainer mb-4">
@@ -127,16 +138,12 @@ const TrainingCenter = () => {
               return(
           <div className="hire-a-trainer-card cursor-pointer" onClick={()=>navigate(`/profile/${item.id}/${item.partner_id}`)}>
             <img src={item.image_1920} width={100} height={100} alt="" style={{borderRadius:'8px'}}/>
-            <TextCom color={'#D4AF37'} align={'center'} size={18}>{item.name}</TextCom>
+            <TextCom color={theme.textColor} align={'center'} size={18}>{item.name}</TextCom>
           </div>
               )
             }
 })
           }
-          {/* <div className="hire-a-trainer-card">
-            <img src={GymvideoImg} width={100} height={100} className='img-fluid' alt="" />
-            <TextCom color={'#D4AF37'} align={'center'} size={18}>Tin Mg</TextCom>
-          </div> */}
         </div>
       </div>
       </>
@@ -146,24 +153,31 @@ const TrainingCenter = () => {
       <div className="container-fluid mb-5">
         <div className="d-flex justify-content-between align-items-center gap-5 w-100 mb-4">
           {
-            userData.client_type === 'gym_member' && (userData?.member_plan_id?.res_video_group === null) && 
-          <div className="d-flex flex-column justify-content-center align-items-center gap-3 position-relative" onClick={() => navigate("/app/workout")}>
+            userData.client_type === 'gym_member' && (userData?.member_plan_id?.res_video_group === true) && 
+          <div className="d-flex flex-column justify-content-center align-items-center gap-3 position-relative" onClick={() => {
+            if(userData.need_info === true){
+              navigate("/app/ump-1")
+            }else{
+
+              navigate("/app/workout")
+            }
+          }}>
             <div className="workout-function">
               <img src={Workout} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
-            <TextCom color={'#D4AF37'} align={'center'} size={18}>Workout</TextCom>
+            <TextCom color={theme.textColor} align={'center'} size={18}>Workout</TextCom>
             {/* <div className='count-bubble bg-danger'>
               {userData.total_trainer_unread_count}
             </div> */}
           </div>
           }
           {
-            userData.client_type === 'gym_member' && (userData?.member_plan_id?.res_video_group === true) && 
+            (userData.client_type === 'gym_member' || userData.client_type === "king")  && (userData?.member_plan_id?.res_video_group === null) && 
           <div className="d-flex flex-column justify-content-center align-items-center gap-3 position-relative" onClick={() => onTrainingClick()}>
             <div className="workout-function">
               <img src={Training} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
-            <TextCom color={'#D4AF37'} align={'center'} size={16}>Training</TextCom>
+            <TextCom color={theme.textColor} align={'center'} size={16}>Training</TextCom>
             <div className='count-bubble bg-danger'>
               {userData.total_trainer_unread_count}
             </div>
@@ -177,7 +191,7 @@ const TrainingCenter = () => {
             <div className="workout-function">
               <img src={Training} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
-            <TextCom color={'#D4AF37'} align={'center'} size={16}>Training</TextCom>
+            <TextCom color={theme.textColor} align={'center'} size={16}>Training</TextCom>
             <div className='count-bubble bg-danger'>
               {userData.total_trainer_unread_count}
             </div>
@@ -188,14 +202,14 @@ const TrainingCenter = () => {
             <div className="workout-function">
               <img src={AddFood} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
-            <TextCom color={'#D4AF37'} align={'center'} size={16}>Add Food</TextCom>
+            <TextCom color={theme.textColor} align={'center'} size={16}>Add Food</TextCom>
           </div>
 
           <div className="d-flex flex-column justify-content-center align-items-center gap-3" onClick={() => navigate('/app/add-water')}>
             <div className="workout-function">
             <img src={WaterCup} width={`${CheckMediaWidth() ? '160' : '160'}`} height={`${CheckMediaWidth() ? '40' : '80'}`} alt="" className='img-fluid roundImg' />
             </div>
-            <TextCom color={'#D4AF37'} align={'center'} size={16}>Add Water</TextCom>
+            <TextCom color={theme.textColor} align={'center'} size={16}>Add Water</TextCom>
           </div>
         </div>
         <div className="d-flex justify-content-between align-items-start gap-3">
@@ -209,7 +223,7 @@ const TrainingCenter = () => {
           }
           {
              userData.client_type !== 'trainer' &&
-          <Link to={'/app/upgrade-member-plan'} className="workout-video" style={{ width: 'fit-content' }}>
+          <Link to={'/app/upgrade-member-plan'} state={"upgradeMember"} className="workout-video" style={{ width: 'fit-content' }}>
             <img src={ChangeMemberPlan} width={`${CheckMediaWidth() ? '30' : '40'}`} height={`${CheckMediaWidth() ? '30' : '40'}`} />
             <TextCom size={18} color='black'>Change Member Plan</TextCom>
           </Link>
@@ -220,7 +234,7 @@ const TrainingCenter = () => {
       }
 
       <section className="container">
-        <TextCom color={'#D4AF37'} className='mb-3' size={20}>Free videos</TextCom>
+        <TextCom color={theme.textColor} className='mb-3' size={20}>Free videos</TextCom>
         <div className="row">
         {
                     data.map((item, idx) => (
@@ -231,9 +245,19 @@ const TrainingCenter = () => {
                             <source src={`${item.video}#t=0.1`} type="video/mp4" />
                           </video>
                           {/* <img src={`${item.video}#t=0.1`} width='90' height='90' alt="" className='img-fluid roundImg' /> */}
-                          <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-3'>
-                            <TextCom align='left' className='w-100' size='18'>{item.name}</TextCom>
-                            <AiFillPlayCircle size={40} className='img-fluid' onClick={() => [setOnPlay(idx), OnPopUpPlayVd()]} />
+                          <div className='d-flex justify-content-between align-items-center flex-column gap-4 w-100 mx-2'>
+                            <div className='d-flex justify-content-between align-items-center w-100 '>
+                              <TextCom align='left' className='workout-name' size='18'>{item.name}</TextCom>
+                              <FaInfoCircle
+                                size='20'
+                                className='workout-info-trigger'
+                                onClick={() => {
+                                  setSelectedWorkout(item);
+                                  setShowWorkoutModal(true);
+                                }}
+                              />
+                            </div>
+                            <AiFillPlayCircle size={40} className='img-fluid workout-vd-play' onClick={() => [setOnPlay(idx), OnPopUpPlayVd()]} />
                           </div>
                         </div>
                       </div>
@@ -262,6 +286,33 @@ const TrainingCenter = () => {
           </video>
         </div>
       </PureModal>
+
+      <PureModal
+      isOpen={showWorkoutModal}
+      onClose={() => {
+        setShowWorkoutModal(false);
+        return true;
+      }}
+      scrollable
+      replace
+    >
+      {selectedWorkout && (
+        <div className="modalForm workout-info-modal">
+          <TextCom as="h2" size="30px" className="mb-3 text-center">
+            {selectedWorkout.name}
+          </TextCom>
+
+          <div className="row">
+            <div className="col-6 mb-1"><strong>Calories:</strong> {selectedWorkout.calory} kcal</div>
+            <div className="col-6 mb-1"><strong>Sets:</strong> {selectedWorkout.sets_count}</div>
+            <div className="col-6 mb-1"><strong>Reps:</strong> {selectedWorkout.reps_count}</div>
+            <div className="col-6 mb-1"><strong>Level:</strong> {selectedWorkout.proficient_level}</div>
+            <div className="col-6 mb-1"><strong>Place:</strong> {selectedWorkout.place}</div>
+            <div className="col-6"><strong>Day:</strong> {selectedWorkout.day}</div>
+          </div>
+        </div>
+      )}
+    </PureModal>
 
       <PureModal
         replace={true}
@@ -329,7 +380,7 @@ const TrainingCenter = () => {
                 {chat.channel?.channel_type === "channel" ? chat.name : chatMembers.length > 0 ? chatMembers.map((member) => {return member.persona.partner.name}) : ""
               }
                   </TextCom>
-                {/* <TextCom color={'#D4AF37'}>Hi all</TextCom> */}
+                
               </div>
             </Link>
             })

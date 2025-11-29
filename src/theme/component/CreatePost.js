@@ -19,7 +19,7 @@ export const StyledCreatePost = styled.div`
       }
     }
     .custom-border {
-      border: 1px solid #d4af37;
+      border: ${({ theme }) => `1px solid ${theme.primary}`};
       border-radius: 8px;
       padding: 10px;
       margin-top: 10px;
@@ -30,10 +30,10 @@ export const StyledCreatePost = styled.div`
       height: 40px;
       padding: 3px;
       border: 0;
-      color: white;
-      border-bottom: 1px solid #d4af37;
+      color: ${({ theme }) =>  `${theme.textInputColor}`};
+      border-bottom: ${({ theme }) => `1px solid ${theme.primary}`};
       border-radius: 5px;
-      background-color: black;
+      background-color: ${({ theme }) =>  `${theme.bgColor}`};
       &:focus-visible {
         outline: none;
       }
@@ -52,7 +52,7 @@ export const StyledCreatePost = styled.div`
       /* padding: 0.675em 6em 0.675em 1em; */
       background-color: transparent;
       /* border: 0px; */
-      border: 1px solid #d4af37;
+      border: ${({ theme }) => `1px solid ${theme.primary}`};
       border-radius: 0.25rem;
       color: white;
       cursor: pointer;
@@ -70,7 +70,7 @@ export const StyledCreatePost = styled.div`
     .custom-select::before {
       border-left: var(--size) solid transparent;
       border-right: var(--size) solid transparent;
-      border-bottom: var(--size) solid #d4af37;
+      border-bottom: ${({ theme }) => `var(--size) solid ${theme.primary}`};
       top: 15%;
       opacity: 0;
     }
@@ -78,12 +78,12 @@ export const StyledCreatePost = styled.div`
     .custom-select::after {
       border-left: var(--size) solid transparent;
       border-right: var(--size) solid transparent;
-      border-top: var(--size) solid #d4af37;
+      border-top: ${({ theme }) => `var(--size) solid ${theme.primary}`};
       top: 45%;
       opacity: 0;
     }
     .CheckBgColor {
-      background-color: #d4af37;
+      background-color: ${({ theme }) => `${theme.primary}`};
       border-radius: 10px;
       padding: 5px;
       /* position: absolute;
@@ -94,7 +94,7 @@ export const StyledCreatePost = styled.div`
     }
     .upload-tab {
       position: relative;
-      background-color: #d4af37;
+      background-color: ${({ theme }) => `${theme.primary}`};
       border-radius: 8px;
       width: fit-content;
       padding: 15px;
@@ -132,7 +132,7 @@ export const StyledCreatePost = styled.div`
     position: absolute;
     top: 2%;
     right: 2%;
-    background-color: #d4af37;
+    background-color: ${({ theme }) => `${theme.primary}`};
     width: fit-content;
     border-radius: 50%;
     padding: 2px;

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledOneToOneChat = styled.div`
-  background: black;
+  background: ${({ theme }) =>  `${theme.bgColor}`};
   /* padding-top: 51px; */
   padding-left: 10px;
   padding-right: 10px;
@@ -19,23 +19,23 @@ export const StyledOneToOneChat = styled.div`
   .chat-info{
     width: 100%;
     height: 40px;
-    border-bottom: 1px solid #D4AF37;
-    background-color: black;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
+    background-color: ${({ theme }) =>  `${theme.bgColor}`};
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
   .sent-msg {
-    background: #D4AF37;
+    background: ${({ theme }) =>  `${theme.primary}`};
     padding: 6px;
     border-radius:10px;
   }
   .receive-msg{
-    border: 1px solid #D4AF37;
+    border: ${({ theme }) =>  `1px solid ${theme.textColor}`};
     border-radius: 10px;
     padding: 6px;
     p{
-        color: #D4AF37;
+        color: ${({ theme }) =>  `${theme.textColor}`};
     }
   }
   .flex-input{
@@ -53,11 +53,11 @@ export const StyledOneToOneChat = styled.div`
     gap: 10px;
     width: 90%;
     margin-inline: 10px;
-    border-bottom: 1px solid #D4AF37;
+    border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
     /* margin-bottom: 30px;
     padding-bottom:10px; */
     input{
-      color: white;
+      color: ${({ theme }) =>  `${theme.textInputColor}`};
       border:0;
       background-color: transparent;
       width: 100%;
@@ -65,7 +65,7 @@ export const StyledOneToOneChat = styled.div`
         outline: none !important;
       }
       &::placeholder{
-        color: #D4AF37 !important;
+        color: ${({ theme }) =>  `${theme.primary} !important`};
         opacity: 1 !important;
       }
     }
@@ -73,19 +73,19 @@ export const StyledOneToOneChat = styled.div`
   .message-func{
     height: 7%;
     border-radius: 50px;
-    border: 1px solid #D4AF37;
+    border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   }
   .small-padding{
     padding: 20px !important;
   }
   .modalForm{
-    background-color: black;
+    background-color: ${({ theme }) =>  `${theme.bgColor}`};
     border-radius: 8px;
     transition: all 0.5s ease;
     max-width: 50vw;
-    overflow: auto;
+    overflow : unset;
     padding: 37px;
-    border: 1px solid #D4AF37;
+    border: ${({ theme }) =>  `1px solid ${theme.primary}`};
     min-width: 400px;
     position : fixed;
     left : 50%;
@@ -99,7 +99,7 @@ export const StyledOneToOneChat = styled.div`
       }
     }
     .custom-border {
-      border: 1px solid #d4af37;
+      border: ${({ theme }) =>  `1px solid ${theme.primary}`};
       border-radius: 8px;
       padding: 10px;
       margin-top: 10px;
@@ -110,11 +110,11 @@ export const StyledOneToOneChat = styled.div`
       height: 40px;
       padding: 3px;
       border: 0;
-      color: white;
-      border-bottom: 1px solid #d4af37;
-      color : #d4af37;
+      color: ${({ theme }) =>  `${theme.textInputColor}`};
+      border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
+      color : ${({ theme }) =>  `${theme.primary}`};
       border-radius: 5px;
-      background-color: black;
+      background-color: ${({ theme }) =>  `${theme.bgColor}`};
       &:focus-visible {
         outline: none;
       }
@@ -135,7 +135,7 @@ export const StyledOneToOneChat = styled.div`
       /* padding: 0.675em 6em 0.675em 1em; */
       background-color: transparent;
       /* border: 0px; */
-      border: 1px solid #d4af37;
+      border: ${({ theme }) =>  `1px solid ${theme.primary}`};
       border-radius: 0.25rem;
       color: white;
       cursor: pointer;
@@ -153,7 +153,7 @@ export const StyledOneToOneChat = styled.div`
     .custom-select::before {
       border-left: var(--size) solid transparent;
       border-right: var(--size) solid transparent;
-      border-bottom: var(--size) solid #d4af37;
+      border-bottom: ${({ theme }) =>  `var(--size) solid ${theme.primary}`};
       top: 15%;
       opacity: 0;
     }
@@ -161,12 +161,12 @@ export const StyledOneToOneChat = styled.div`
     .custom-select::after {
       border-left: var(--size) solid transparent;
       border-right: var(--size) solid transparent;
-      border-top: var(--size) solid #d4af37;
+      border-top: ${({ theme }) =>  `var(--size) solid ${theme.primary}`};
       top: 45%;
       opacity: 0;
     }
     .CheckBgColor {
-      background-color: #d4af37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
       border-radius: 10px;
       padding: 5px;
       /* position: absolute;
@@ -177,7 +177,7 @@ export const StyledOneToOneChat = styled.div`
     }
     .upload-tab {
       position: relative;
-      background-color: #d4af37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
       border-radius: 8px;
       width: fit-content;
       padding: 15px;
@@ -240,14 +240,19 @@ export const StyledOneToOneChat = styled.div`
   bottom : 80px;
   left : 50%;
   transform : translateX(-50%);
-  color : #d4af37;
+  color : ${({ theme }) =>  `${theme.primary}`};
 }
 
 .chat-medias{
   display : grid;
   grid-template-columns : 1fr 1fr 1fr;
   max-height : 300px;
-  overflow : auto;
+  overflow-y : auto;
+  overflow-x : clip;
+}
+
+.chat-medias .image{
+margin : 0 !important;
 }
 
 .chat-medias-item{
@@ -286,7 +291,7 @@ export const StyledOneToOneChat = styled.div`
 
 /* Full screen image container */
 .full-screen-container {
-  position: relative;
+  position: fixed;
   width: 90vw;
   height: 90vh;
   text-align: center;
@@ -327,13 +332,13 @@ export const StyledOneToOneChat = styled.div`
   left : 50%;
   transform : translateX(-50%);
   width : 400px;
-  border : 2px solid  #d4af37;
+  border : ${({ theme }) =>  `2px solid ${theme.primary}`};
   padding : 10px 20px 20px 20px;
   border-radius : 10px;
 }
 
 .chat-request-prompt{
-  border : 2px solid  #d4af37;
+  border : ${({ theme }) =>  `2px solid ${theme.primary}`};
   padding : 20px;
   position : fixed;
   bottom : 0;
@@ -351,18 +356,25 @@ export const StyledOneToOneChat = styled.div`
   border-radius : 50%;
   display : grid;
   place-items : center;
-  border : 1px solid #d4af37;
+  border : ${({ theme }) =>  `1px solid ${theme.textColor}`};
 }
 
 .msg-react-icons{
   position : absolute;
   top : -50px;
-  left : 0;
+  
   padding : 10px;
   border-radius : 10px;
-  background-color : #d4af37;
+  background-color : ${({ theme }) =>  `${theme.primary}`};
   display : flex;
   gap : 10px;
+}
+
+.msg-react-icons.left{
+  right : 0;
+}
+.msg-react-icons.right{
+  left : 0;
 }
 
 .reacted-list-icon{
@@ -372,7 +384,7 @@ export const StyledOneToOneChat = styled.div`
 }
 
 .reacted-list-icon.active{
-  background-color : #d4af37;
+  background-color : ${({ theme }) =>  `${theme.primary}`};
 }
 
 .reacted-user{
@@ -394,14 +406,14 @@ export const StyledOneToOneChat = styled.div`
 }
 
 .reacted-user-profile p{
-  color : #d4af37;
+  color : ${({ theme }) =>  `${theme.primary}`};
 }
 
 .reply-msg-block{
   top : -60px;
   left : 20px;
   padding : 10px;
-  background-color : #d4af37;
+  background-color : ${({ theme }) =>  `${theme.primary}`};
   border-radius : 10px;
   display : flex;
   align-items : center;
@@ -410,7 +422,13 @@ export const StyledOneToOneChat = styled.div`
 
 .parent-msg-block{
   padding : 5px 10px;
-  background-color :rgba(212, 175, 55,0.6);
+  background-color: ${({ theme }) => {
+  const hex = theme.primary.replace("#", "");
+  const r = parseInt(hex.substring(0, 2), 16);
+  const g = parseInt(hex.substring(2, 4), 16);
+  const b = parseInt(hex.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, 0.5)`; // 0.5 = 50% opacity
+}};
   border-radius : 10px;
   display : flex;
   gap : 10px;
@@ -428,7 +446,7 @@ export const StyledOneToOneChat = styled.div`
 }
 
 .text-area textarea{
-    color : #d4af37 !important;
+    color : ${({ theme }) =>  `${theme.textColor} !important`};
     border : none !important;
     outline : none !important;
     }
@@ -443,4 +461,132 @@ export const StyledOneToOneChat = styled.div`
   0% { background-color: rgba(212, 175, 55, 0.5); }
   100% { background-color: transparent; }
 }
+
+.edit-chat-modal{
+  overflow : initial !important;
+}
+
+.date-separator{
+  text-align: center;
+  margin: 10px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: gray;
+}
+
+.msg-timestamp{
+  text-align : right;
+  font-size : 12px;
+  color : ${({ theme }) =>  `${theme.textColor} !important`};
+}
+
+.msg-status{
+  color : ${({ theme }) =>  `${theme.textColor} !important`};
+  font-size : 12px;
+}
+
+.msg-status.error{
+  color : red;
+}
+
+.react-clicked {
+  animation: pop 0.3s ease-in-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0.6; }
+  70% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.react-trig-animate {
+  animation: pop 0.3s ease-in-out;
+  pointer-events : none;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0.4; }
+  70% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.react-count{
+width :15px;
+}
+
+.incoming-modal{
+    width : 100%;
+    max-width : 400px;
+    background-color : ${({ theme }) =>  `${theme.primary}`};
+    border-radius : 8px;
+    padding : 20px;
+    position : fixed;
+    left : 50%;
+    top : 10px;
+    z-index : 40;
+    transform : translateX(-50%);
+    img {
+        width : 80px;
+        height : 80px;
+        border-radius : 50%;
+        object-fit : cover;
+        margin : auto;
+        display : block;
+    }
+
+    p{
+        font-size : 25px;
+        text-align : center;
+        margin : 20px 0;
+    }
+
+    .call-buttons{
+        display : flex;
+        align-items : center;
+        justify-content : center;
+        gap : 10px;
+
+        .accept {
+            border : none;
+            border-radius : 4px;
+            background-color : green;
+            width : 80px;
+            padding : 8px 0;
+            color : white;
+        }
+
+        .decline{
+            border : none;
+            border-radius : 4px;
+            background-color : red;
+            width : 80px;
+            padding : 8px 0;
+            color : white;
+        }
+    }
+}
+
+.record-btn, .stop-record-btn{
+  border : none;
+  background : transparent;
+  padding : 0 20px;
+}
+
+.audio-message-container{
+  position : fixed;
+  bottom : 50px;
+  left:20px;
+  display : flex;
+  align-items : center;
+  gap : 10px;
+}
+
+.audio-message-container-btn{
+  border : none;
+  background : transparent;
+  position : absolute;
+  top : -10px;
+  right : -10px;
+}
+
 `

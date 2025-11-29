@@ -1,5 +1,5 @@
 
-import { lazy, useLayoutEffect, useState } from 'react';
+import { lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Carousel } from 'react-responsive-carousel';
 import { Img } from 'react-image'
 import { Link, useNavigate } from "react-router-dom"
@@ -30,12 +30,14 @@ import { ButtonCom } from './ButtonCom';
 import { removeDuplicatesFromArray } from '../utils';
 import { memo } from 'react';
 import Swal from "sweetalert2"
+import { useTheme } from 'styled-components';
 
 const SharedPeople = [
   { name: 'Jonh Share', img: '../../assets/profileimg.svg' }
 ]
 const TextWithToggle = ({ text, maxLength = 100 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const theme = useTheme();
 
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);
@@ -50,10 +52,10 @@ const TextWithToggle = ({ text, maxLength = 100 }) => {
 
   return (
     <div>
-      <TextCom size={18} color={'#D4AF37'}>{renderText()}</TextCom>
+      <TextCom className="mt-2" size={18} color={theme.textColor}>{renderText()}</TextCom>
       {text?.length > maxLength && (
         <div className="d-flex align-items-center justify-content-end">
-        <button onClick={toggleExpand} style={{backgroundColor : "transparent", border : 'none', color : '#D4AF37'}}>
+        <button onClick={toggleExpand} style={{backgroundColor : "transparent", border : 'none', color : theme.textColor}}>
           {isExpanded ? 'See Less' : 'See More'}
         </button>
         </div>
@@ -66,6 +68,8 @@ const PostAction = ({ item, loggedPartnerID, sendCreated }) => {
   const navigate = useNavigate()
   const [reactCount, setReactCount] = useState(item.react_count);
   const [reacted, isReacted] = useState(item.is_react === null ? false : true)
+  const theme = useTheme();
+  
   const [modalData, setModalData] = useState({
     from: "",
     data: [],
@@ -96,20 +100,14 @@ const PostAction = ({ item, loggedPartnerID, sendCreated }) => {
       res = await dispatch(sendWhoReacted(obj));
     }
     res.payload.data.results.map((item) => {
+      console.log('viewed', item)
       cachedResponse.push({
         name: item.partner_id.name,
-        img: item.partner_id.img_1920
+        img: item.partner_id.image_1920
       })
     })
     setModalData({ from, data: cachedResponse, show: true })
   }
-  // const viewedReact = async(id)=>{
-  //   const obj = {
-  //     filters: `[('social_post_id','=',${id})]`
-  //   }
-  //   const res = await dispatch(sendWhoReacted(obj));
-  //   setModalData({ from: 'reacted', data: ReactPeople, show: true })
-  // }
 
   const CreateRemoveReact = async (social_post_id) => {
     const obj = {
@@ -118,7 +116,7 @@ const PostAction = ({ item, loggedPartnerID, sendCreated }) => {
       type: "social"
     }
     const res = await dispatch(createRemoveReact(obj))
-    console.log('res', res.payload)
+
     if (res.payload?.data) {
       setReactCount(reactCount + 1)
     } else {
@@ -126,36 +124,52 @@ const PostAction = ({ item, loggedPartnerID, sendCreated }) => {
 
     }
     isReacted((prev) => !prev);
-    // setisReacted((prev) => !prev);
+    
   }
-  // const checkSharedPeople = async
+  
   const goTo = () => {
-    navigate(`/post/post-detail/${item.id}`, { state: item })
+  //   if (item.post_category === "shop") {
+  //   const partnerId = item?.partner_id?.id;
+  //   const postId = item?.id;
+
+
+  //   // if (shopItemId) {
+  //   //   navigate(`/app/shop/${partnerId}/${postId}/shop-item-detail/${shopItemId}`);
+  //   // } else {
+  //     navigate(`/app/shop/${partnerId}/${postId}`);
+  //   // }
+  // } else {
+    navigate(`/post/post-detail/${item.id}`, { state: item });
+  // }
   }
+
+  
   return (
     <div className="d-flex justify-content-between align-items-center mt-3">
       <div className='d-flex justify-content-start align-items-center gap-3'>
 
         <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1">
-          <IoIosHeart fill={reacted ? 'red' : 'transparent'} stroke={reacted ? 'transparent' : '#D4AF37'} strokeWidth='30px' size={25} onClick={() => CreateRemoveReact(item.id)} />
+          <IoIosHeart fill={reacted ? 'red' : 'transparent'} stroke={reacted ? 'transparent' : theme.textColor} strokeWidth='30px' size={25} onClick={() => CreateRemoveReact(item.id)} />
 
-          <TextCom color={'#D4AF37'} onClick={() => checkPeople(item.id, 'reacted')}>{reactCount}</TextCom>
+          <TextCom color={theme.textColor} onClick={() => checkPeople(item.id, 'reacted')}>{reactCount}</TextCom>
         </div>
 
         <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1 c-unset" onClick={() => goTo()}>
-          <FiMessageCircle fill='#D4AF37' size={25} />
-          <TextCom color={'#D4AF37'}>{item.comment_count}</TextCom>
+          <FiMessageCircle fill={theme.textColor} size={25} />
+          <TextCom color={theme.textColor}>{item.comment_count}</TextCom>
         </div>
-        <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1">
-          <RiShareForwardLine fill='#D4AF37' size={25} onClick={() => setShareData({ from: 'sharePost', data: SharedPeople, show: true })} />
-          <TextCom color={'#D4AF37'} onClick={() => checkPeople(item.id, 'shared')}>{item.share_count}</TextCom>
+        {
+          item?.is_reels === null && <div className="cursor-pointer d-flex justify-content-start align-items-center gap-1">
+          <RiShareForwardLine fill={theme.textColor} size={25} onClick={() => setShareData({ from: 'sharePost', data: SharedPeople, show: true })} />
+          <TextCom color={theme.textColor} onClick={() => checkPeople(item.id, 'shared')}>{item.share_count}</TextCom>
         </div>
+        }
+        
       </div>
-      {/* {
-        loggedPartnerID === item.partner_id.id && */}
+      
       <div className="cursor-pointer d-flex justify-content-end align-items-center gap-1 w-100" onClick={() => checkPeople(item.id, 'viewed')}>
-        <FaRegEye fill='#D4AF37' size={25} />
-        <TextCom color={'#D4AF37'}>{item.view_count}</TextCom>
+        <FaRegEye fill={theme.textColor} size={25} />
+        <TextCom color={theme.textColor}>{item.view_count}</TextCom>
       </div>
       {/* } */}
       <PostFuncModal from={modalData.from} data={modalData.data} modal={modalData.show} setModal={setModalData} />
@@ -176,13 +190,14 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
     mode:false,
     item: null
   })
-  console.log("post item", item)
   const [reportText,setReportText] = useState('')
   const [choseReportID,setChoseReportID] = useState([])
   const dispatch = useDispatch()
   const [modalEdit, setModalEdit] = useState(false);
   const [editFrom, setEditFrom] = useState('');
   const [editData, setEditData] = useState([])
+  const videoRef = useRef(null);
+  const theme = useTheme();
   const postDelete = async (id) => {
     const res = await dispatch(sendDeletePost(id))
     sendCreated((prev) => !prev)
@@ -213,8 +228,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
     }
     setChoseReportID(obj)
   }
-  console.log(choseReportID,'dataaa')
-  console.log('itemmm',item)
+  
 
   const blockControl = async (id) =>{
     const obj = {
@@ -222,8 +236,6 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
       "block_partner_id": id
     }
     const res = await dispatch(userBlockUnblock(obj))
-    // setBlockListModal(false)
-    // console.log(res.payload.isFullFilled)
     if(res.payload.isFullFilled){
       setOffset(0)
       setPostList([])
@@ -232,7 +244,6 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
 
   }
 
-  // console.log("partner id",loggedPartnerID, item.partner_id.id)
 
   const saveControl = async (id, action) => {
     const obj = {
@@ -240,7 +251,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
     }
     if(action === 'save'){
       const res = await dispatch(savePost(obj))
-      console.log(res)
+
       if(res.payload.isFullFilled){
         const Toast = Swal.mixin({
           toast: true,
@@ -289,9 +300,49 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
     
     
   }
+
   return (
     <StyledPost>
-      <div className="post position-relative">
+      <div className={`post ${item?.is_reels && 'reels-post'} position-relative`}>
+        {
+          item?.is_reels &&
+          <div className='d-flex justify-content-between mb-4'>
+            <TextCom color={theme.textColor} size={20}>{item?.post_category[0].toUpperCase() + item?.post_category.slice(1)}</TextCom>
+            <TextCom style={{color : theme.textColor}} onClick={() => {
+              switch (item?.post_category) {
+              case 'shop':
+                navigate("/app/shop");
+                break;
+
+              case 'music':
+                setCategory("music");
+                break;
+
+              case 'travel':
+                setCategory("travel");
+                break;
+              case 'religion':
+                setCategory("religion");
+                break;
+              case 'food':
+                setCategory("food");
+                break;
+              case 'tech':
+                setCategory("tech");
+                break;
+              case 'art':
+                setCategory("art");
+                break;
+              case 'news':
+                setCategory("news");
+                break;
+
+              default:
+                break;
+            }
+            }} className='reel-link cursor-pointer'>View More</TextCom>
+          </div>
+        }
         {
           sharepost &&
           <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
@@ -300,72 +351,69 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
               {/* <img src={item.partner_id?.image_1920} alt="" width={50} height={50} /> */}
               <div className="d-flex justify-content-start align-items-start flex-column gap-1">
                 <div className="d-flex justify-content-start align-items-center gap-1">
-                  <TextCom color={'#D4AF37'} size={20}>{item.partner_id.name}</TextCom>
+                  <TextCom color={theme.textColor} size={20}>{item.partner_id.name}</TextCom>
                   {/* <GiCutDiamond fill="#b9f2ff " /> */}
                 </div>
-                <TextCom color={'#D4AF37'} size={16}>{item.create_date}</TextCom>
+                <TextCom color={theme.textColor} size={16}>{item.create_date}</TextCom>
               </div>
             </div>
+            {
+              item?.is_reels === null &&
               <div className='hover-func'>
-                {/* <BsThreeDotsVertical fill='#D4AF37' size={25} /> */}
+               
                 <div className="comment-func-block">
-           {
-              Number(loggedPartnerID) === Number(item.partner_id.id) ?
-              <>
-                  <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('shared-post', item)}>Edit</TextCom>
-                  <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
-                  </>
-                  :
-                  <TextCom size={16} className={'fw-bold'} onClick={() => setReportModal({mode:true,item})}>Report</TextCom>
+                {
+                    Number(loggedPartnerID) === Number(item.partner_id.id) ?
+                    <>
+                        <TextCom size={16} className={'fw-bold'} onClick={() => EditPost('shared-post', item)}>Edit</TextCom>
+                        <TextCom color='#e83333' size={16} className={'fw-bold'} onClick={() => postDelete(item.id)}>Delete </TextCom>
+                        </>
+                        :
+                        <TextCom size={16} className={'fw-bold'} onClick={() => setReportModal({mode:true,item})}>Report</TextCom>
 
-          } 
+                } 
                 </div>
               </div>
+            }
+              
           </div>
         }
         {
-          sharepost &&
+          sharepost && 
           <div className='mt-5 mx-3'>
             <TextWithToggle text={item.caption ? item.caption : ''} maxLength={100} />
 
           </div>
         }
-        <div className={`d-flex flex-column ${sharepost && 'post mt-3'}`}>
-          <div className='d-flex justify-content-between align-items-center gap-2 mb-2'>
+        <div className={`d-flex flex-column ${sharepost && 'post mt-3'} ${item?.is_reels && 'share-post-inner'}`}>
+          <div className={`d-flex justify-content-between align-items-center gap-2 post-head ${item?.is_reels && (item?.post_category === "food" || item?.post_category === "religion") ? 'post-header' : item?.is_reels && item?.post_category === "music" && 'post-header-bottom'}`}>
             <div className='d-flex justify-content-start align-items-start gap-2 w-100'>
-              {/* <Img
-                src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50}
-                loader={<h1>Hey</h1>}
-                decode={true}
-                loading='lazy'
-                imgPromise={() => {
-                  return new Promise((resolve, reject) => {
-                    setTimeout(() => {
-                      resolve(sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920)
-                    }, 1000)
-                  })
-                }}
-              /> */}
 
-              <img src={sharepost ? item.share_post_id.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50} className='cursor-pointer'  onClick={()=>navigate(`/profile/${sharepost ? item.share_post_id?.create_uid : item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)} style={{borderRadius:'50%'}}/>
+              <img src={sharepost ? item.share_post_id?.partner_id?.image_1920 : item.partner_id?.image_1920} alt="" width={50} height={50} className='cursor-pointer'  onClick={()=>navigate(`/profile/${sharepost ? item.share_post_id?.create_uid : item.create_uid}/${sharepost ? item.share_post_id?.partner_id?.id : item.partner_id?.id}`)} style={{borderRadius:'50%'}}/>
               <div className="d-flex justify-content-start align-items-start flex-column gap-1 w-100">
-                <div className="d-flex justify-content-between align-items-center gap-1 cursor-pointer w-100" onClick={()=>navigate(`/profile/${sharepost ? item.share_post_id?.create_uid : item.create_uid}/${sharepost ? item.share_post_id.partner_id?.id : item.partner_id?.id}`)}>
-                  <TextCom color={'#D4AF37'} size={20}>{sharepost ? item.share_post_id.partner_id?.name : item.partner_id.name}</TextCom>
-                 <div className='position-absolute' style={{top:'15px',right:'10px'}}>
+                <div className="d-flex justify-content-between align-items-center gap-1 cursor-pointer w-100" onClick={()=>navigate(`/profile/${sharepost ? item.share_post_id?.create_uid : item.create_uid}/${sharepost ? item.share_post_id?.partner_id?.id : item.partner_id?.id}`)}>
+                  <TextCom color={item?.is_reels ? item?.post_category !== "music" ? theme.textColor : 'white' : theme.textColor} size={20}>{sharepost ? item.share_post_id?.partner_id?.name : item.partner_id.name}</TextCom>
+                  {
+                    item?.is_reels === null && item?.post_category !== "music" && <div className='position-absolute' style={{top:'15px',right:'10px'}}>
                  {item.view_type === 'public' ? <>&#x1F310;</> : item.view_type === 'friend' ? <> &#129485;</> : <>&#128274;</> }
                  </div>
+                  }
                  
-                  {/* <GiCutDiamond fill="#b9f2ff " /> */}
+                 
+                  
                 </div>
-                {/* <br /> */}
-                <TextCom color={'#D4AF37'} size={16}>{sharepost ? item.share_post_id?.create_date : item.create_date}</TextCom>
-                {/* <TextCom color={'#D4AF37'} size={16}>{sharepost ? item.share_post_id?.caption : item.caption}</TextCom> */}
-                <TextWithToggle text={sharepost ? item.share_post_id?.caption : item.caption} maxLength={100} />
+                {
+                  item?.is_reels ? item?.post_category !== "music" ? <TextCom color={theme.textColor} size={16}>{sharepost ? item.share_post_id?.create_date : item.create_date}</TextCom> : "" : <TextCom color={theme.textColor} size={16}>{sharepost ? item.share_post_id?.create_date : item.create_date}</TextCom>
+                }
+                
+                
+                {item?.is_reels === null && <TextWithToggle text={sharepost ? item.share_post_id?.caption : item.caption} maxLength={100} />}
               </div>
             </div>
-              <div style={{position:'absolute',top:'14px',right:'26px'}}>
+            {
+              item?.is_reels === null && <div style={{position:'absolute',top:'14px',right:'26px'}}>
               <div className='position-relative hover-func'>
-                <BsThreeDotsVertical fill='#D4AF37' size={25} />
+                <BsThreeDotsVertical fill={theme.textColor} size={25} />
             {
                Number(loggedPartnerID) === Number(item.partner_id.id) ?
                 <div className="comment-func-block">
@@ -386,8 +434,10 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
             }
               </div>
               </div>
+            }
+              
           </div>
-          <div>
+          <div className={`${item?.is_reels && (item?.post_category === "food" || item?.post_category === "religion") && 'abs-carousel'}`}>
             <div className='cursor-pointer'>
               <Carousel
                 emulateTouch={false}
@@ -399,7 +449,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
               // renderItem={customeRenderItem}
               >
                 {
-                  item.share_post_id.id === null ?
+                  item.share_post_id?.id === null ?
                     item.media_line.length > 0 && item.media_line.map((img, idx) => (
 
                       img.image !== null ?
@@ -409,12 +459,12 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
                         :
                         <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '650px'}` }}>
                           <div className="d-flex justify-content-center align-items-center h-100">
-                            <video src={img?.video} width={'100%'}></video>
+                            <video src={img?.video} ref={videoRef} playsInline controls width={'100%'}></video>
                           </div>
                         </div>
                     ))
                     :
-                    item.share_post_id.media_line.length > 0 && item.share_post_id.media_line.map((img, idx) => (
+                    item.share_post_id?.media_line.length > 0 && item.share_post_id?.media_line.map((img, idx) => (
 
                       img.image !== null ?
                         <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '650px'}` }}>
@@ -423,33 +473,24 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
                         :
                         <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '650px'}` }}>
                           <div className="d-flex justify-content-center align-items-center h-100">
-                            <video src={img?.video} width={'100%'}></video>
+                            <video src={img?.video} width={'100%'} ref={videoRef} controls playsInline></video>
                           </div>
                         </div>
                     ))
                 }
-                {/* <div className='my-slide image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '650px'}` }}>
-                  <img src="../../assets/paris.jpeg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-                  <p className="legend">Legend 1</p>
-                </div>
-                <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '650px'}` }}>
-                  <img src="../../assets/ycbanner.jpeg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-                </div>
-                <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '650px'}` }}>
-                  <img src="../../assets/pushup.jpeg" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-                </div> */}
-                {/* <div className='image-container' style={{ height: `${CheckMediaWidth() ? '300px' : '650px'}` }}>
-                  <div className="d-flex justify-content-center align-items-center h-100">
-                    <video src="../../assets/gymvideo.mp4" width={'100%'}></video>
-                  </div>
-                </div> */}
+      
               </Carousel>
             </div>
             {
-              !sharepost &&
+              !sharepost && item?.is_reels === null &&
               <PostAction item={item} loggedPartnerID={loggedPartnerID} sendCreated={sendCreated} />
             }
           </div>
+          {item?.is_reels && item?.post_category !== "music" &&
+          <div className={`${item?.post_category === "food" || item?.post_category === "religion" && 'caption-margin'}`}>
+          <TextWithToggle text={sharepost ? item.share_post_id?.caption : item.caption} maxLength={100} />
+          </div>
+          }
         </div>
         {
           sharepost &&
@@ -515,7 +556,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
             // renderItem={customeRenderItem}
             >
               {
-                item.share_post_id.id === null ?
+                item.share_post_id?.id === null ?
                   item.media_line.length > 0 && item.media_line.map((img, idx) => (
 
                     img.image !== null ?
@@ -528,14 +569,14 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
                       :
                       <div className='image-container' style={{ height: '100vh', objectFit: 'contain', objectPosition: 'center' }}>
                         <div className="d-flex justify-content-center align-items-center h-100">
-                          <video src={img.video} controls width={'90%'}></video>
+                          <video src={img.video} controls width={'90%'} ref={videoRef} playsInline></video>
                         </div>
                         <div className="custom-absolute" onClick={() => { setModal(false); return true }} />
                       </div>
 
                   ))
                   :
-                  item.share_post_id.media_line.length > 0 && item.share_post_id.media_line.map((img, idx) => (
+                  item.share_post_id?.media_line.length > 0 && item.share_post_id?.media_line.map((img, idx) => (
 
                     img.image !== null ?
                       <div onClick={() => { setModal(false); return true }}>
@@ -547,7 +588,7 @@ const Post = ({ item, sharepost = false, loggedPartnerID, sendCreated, apiCallin
                       :
                       <div className='image-container' style={{ height: '100vh', objectFit: 'contain', objectPosition: 'center' }}>
                         <div className="d-flex justify-content-center align-items-center h-100">
-                          <video src={img.video} controls width={'90%'}></video>
+                          <video src={img.video} controls width={'90%'} ref={videoRef} playsInline></video>
                         </div>
                         <div className="custom-absolute" onClick={() => { setModal(false); return true }} />
                       </div>

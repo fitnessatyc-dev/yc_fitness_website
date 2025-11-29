@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const StyledUmpNoFillTab = styled.section`
-border: 1px solid #D4AF37;
+border: ${({ theme }) =>  `1px solid ${theme.primary}`};
 border-radius: 5px;
 padding: 15px;
 margin-bottom: 20px;
@@ -16,7 +16,7 @@ transition: all 0.4s ease;
 }
 &.active{
   border:0px;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   p{
     color: black !important;
   }

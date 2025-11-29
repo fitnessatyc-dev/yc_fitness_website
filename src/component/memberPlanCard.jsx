@@ -7,10 +7,12 @@ import { useNavigate } from 'react-router-dom'
 import { DelBackSlahN } from '../utils'
 import { useDispatch } from 'react-redux'
 import { PostMemberPlan } from '../store'
+import { useTheme } from 'styled-components'
 
-const MemberPlanCard = ({ data, from }) => {
+const MemberPlanCard = ({ data, from, isUpgrading }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch()
+  const theme = useTheme();
   const ProsConsList = () => {
     const obj = []
     if (data.pros) {
@@ -19,9 +21,9 @@ const MemberPlanCard = ({ data, from }) => {
         obj.push(
           <div className="d-flex justify-content-start align-items-center gap-2 mb-3" key={idx}>
             <div style={{ width: '25px', height: '25px' }}>
-              <IoMdCheckmark fill='#D4AF37' size={25} />
+              <IoMdCheckmark fill={theme.textColor} size={25} />
             </div>
-            <TextCom color={'#D4AF37'}>{item}</TextCom>
+            <TextCom color={theme.textColor}>{item}</TextCom>
           </div>
         )
       })
@@ -32,9 +34,9 @@ const MemberPlanCard = ({ data, from }) => {
         obj.push(
           <div className="d-flex justify-content-start align-items-center gap-2 mb-3" key={item}>
             <div style={{ width: '25px', height: '25px' }}>
-              <RxCross2 color='#D4AF37' size={25} />
+              <RxCross2 color={theme.textColor} size={25} />
             </div>
-            <TextCom color={'#D4AF37'}>{item}</TextCom>
+            <TextCom color={theme.textColor}>{item}</TextCom>
           </div>
         )
       })
@@ -52,8 +54,8 @@ const MemberPlanCard = ({ data, from }) => {
   }
   return (
     <StyledMemberPlanCard>
-      <TextCom as={'p'} align={'center'} color={'#D4AF37'} size={'20'} className='mb-3 mt-2 fw-bold'>{data.member_type}</TextCom>
-      <div style={{ width: '100%', backgroundColor: '#D4AF37', paddingBlock: '4px' }}>
+      <TextCom as={'p'} align={'center'} color={theme.textColor} size={'20'} className='mb-3 mt-2 fw-bold'>{data.member_type}</TextCom>
+      <div style={{ width: '100%', backgroundColor: theme.primary, paddingBlock: '4px' }}>
         <TextCom align={'center'}>MMK {data.price} / {data.duration}</TextCom>
       </div>
       <div className="px-3 mt-4 pro-cons-list" style={{height : "300px", overflowY : 'auto'}}>
@@ -61,7 +63,13 @@ const MemberPlanCard = ({ data, from }) => {
         
       </div>
       <div className="d-flex justify-content-center align-items-center my-4" onClick={() => SavePlanID(data)}>
-          <ButtonCom className='py-2' onClick={() => navigate(from === 'upgrade' ? '/app/become-a-trainer' : from === 'shop' ? '/app/ump-9' : '/app/ump-1')} style={{ paddingInline: '45px' }}>Upgrade</ButtonCom>
+          <ButtonCom className='py-2' onClick={() => {
+           
+           
+
+              navigate(from === 'upgrade' ? '/app/become-a-trainer' : from === 'shop' || isUpgrading ? '/app/ump-9' : '/app/ump-9')
+            
+          }} style={{ paddingInline: '45px' }}>Upgrade</ButtonCom>
         </div>
     </StyledMemberPlanCard>
   )

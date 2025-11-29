@@ -10,8 +10,18 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   server: {
     proxy: {
+      '^/api/.*': {
+        target: 'https://odoo.ycfitness.xyz',
+        // target: 'https://node.ycfitness.xyz',
+        // target: 'https://odoo.yc.fitness',
+        changeOrigin: true,
+        secure: false,
+        rewrite: (path) => path.replace(/^\//, ''),
+        
+      },
       '^/v2/api/.*': {
         target: 'https://odoo.ycfitness.xyz',
+        // target: 'https://node.ycfitness.xyz',
         // target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,
@@ -20,6 +30,7 @@ export default defineConfig({
       },
       '^/mail/.*': {
         target: 'https://odoo.ycfitness.xyz',
+        // target: 'https://node.ycfitness.xyz',
         // target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,
@@ -28,6 +39,7 @@ export default defineConfig({
       },
       '^/web/.*': {
         target: 'https://odoo.ycfitness.xyz',
+        // target: 'https://node.ycfitness.xyz',
         // target: 'https://odoo.yc.fitness',
         changeOrigin: true,
         secure: false,

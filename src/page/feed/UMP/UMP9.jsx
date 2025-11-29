@@ -12,6 +12,7 @@ import BankAccount from '../../../../assets/bank-account.svg'
 import { useDispatch, useSelector } from "react-redux"
 import { BankInformationList, PostMemberPlan, memberPaymentCreate } from "../../../store"
 import Swal from "sweetalert2"
+import { useTheme } from "styled-components";
 
 const UMP9 = () => {
   const { trainerRequestUpdate_data, PostMemberPlan_data } = useSelector((state) => state.memberPlan)
@@ -30,6 +31,7 @@ const UMP9 = () => {
   })
   const [modalInfo, setModalInfo] = useState()
   const [apiCalling, setapiCalling] = useState(false)
+  const theme = useTheme()
 
   useEffect(() => {
     const CallApi = async () => {
@@ -106,12 +108,12 @@ const UMP9 = () => {
         <PageHeader text={'Choose One of The Following'} />
       </div>
       <div className="physical ump9">
-        <TextCom color={'#D4AF37'} align={'center'} className={'mb-4 fw-bold'}>Confirm Transaction Via</TextCom>
+        <TextCom color={theme.textColor} align={'center'} className={'mb-4 fw-bold'}>Confirm Transaction Via</TextCom>
         <div className="d-flex flex-column justify-content-start align-items-left gap-4">
           <div>
             <div className="container-fluid d-flex justify-content-start align-items-center gap-3 mb-4">
               <img src={EWallet} width={25} height={25} alt="" />
-              <TextCom color={'#D4AF37'}>E-wallet (recommended)</TextCom>
+              <TextCom color={theme.textColor}>E-wallet (recommended)</TextCom>
             </div>
             <div className="container-fluid">
               <div className="row">
@@ -134,7 +136,7 @@ const UMP9 = () => {
           <div>
             <div className="container-fluid d-flex justify-content-start align-items-center gap-3 mb-4">
               <img src={BankAccount} width={25} height={25} alt="" />
-              <TextCom color={'#D4AF37'}>Bank Account</TextCom>
+              <TextCom color={theme.textColor}>Bank Account</TextCom>
             </div>
             <div className="container-fluid">
               <div className="row">
@@ -158,6 +160,7 @@ const UMP9 = () => {
       <PureModal
         replace={true}
         isOpen={modal}
+        width={500}
         scrollable
         onClose={() => {
           setModal(false);

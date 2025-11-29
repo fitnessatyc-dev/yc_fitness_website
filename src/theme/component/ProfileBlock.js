@@ -27,7 +27,7 @@ transition: all 0.5s ease;
   }
 }
 .profile-info{
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   padding: 32px;
   padding-top: 25px;
   border-radius: 10px;
@@ -60,7 +60,7 @@ transition: all 0.5s ease;
     .setting{
       position: absolute;
       left: -10px;
-      background-color: #D4AF37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
       height: 0;
       overflow: hidden;
       padding: 0px;
@@ -86,15 +86,15 @@ transition: all 0.5s ease;
       align-items: center;
       gap: 10px;
       width: 100%;
-      border: 1px solid #D4AF37;
+      border: ${({ theme }) =>  `1px solid ${theme.primary}`};
       /* margin-bottom: 30px; */
       padding: 4px;
       border-radius: 10px;
-      background-color: black;
+      background-color: ${({ theme }) =>  `${theme.bgColor}`};
       padding: 8px;
       /* padding-bottom:10px; */
       input{
-        color: #D4AF37;
+        color: ${({ theme }) =>  `${theme.textColor}`};
         border:0;
         background-color: transparent;
         width: 100%;
@@ -102,7 +102,7 @@ transition: all 0.5s ease;
           outline: none !important;
         }
         &::placeholder{
-          color: #D4AF37 !important;
+          color: ${({ theme }) =>  `${theme.primary} !important`};
           opacity: 1 !important;
         }
       }
@@ -112,16 +112,14 @@ transition: all 0.5s ease;
       right: -100px;
       top: 0;
       .tick-border,.cross-border{
-        background: black;
+        background: ${({ theme }) =>  `${theme.bgColor}`};
         width: fit-content;
         padding: 8px;
         border-radius: 10px;
-        border: 1px solid #D4AF37;
+        border: ${({ theme }) =>  `1px solid ${theme.primary}`};
         cursor: pointer;
         transition: background 0.2s ease-in-out;
-        &:hover{
-          background:#e7d085;
-        }
+        
       }
     }
   }
@@ -134,15 +132,15 @@ transition: all 0.5s ease;
       align-items: center;
       gap: 10px;
       width: 100%;
-      border: 1px solid #D4AF37;
+      border: ${({ theme }) =>  `1px solid ${theme.primary}`};
       /* margin-bottom: 30px; */
       padding: 4px;
       border-radius: 10px;
-      background-color: black;
+      background-color: ${({ theme }) =>  `${theme.bgColor}`};
       padding: 8px;
       /* padding-bottom:10px; */
       input{
-        color: #D4AF37;
+        color: ${({ theme }) =>  `${theme.textColor}`};
         border:0;
         background-color: transparent;
         width: 100%;
@@ -150,7 +148,7 @@ transition: all 0.5s ease;
           outline: none !important;
         }
         &::placeholder{
-          color: #D4AF37 !important;
+          color: ${({ theme }) =>  `${theme.primary}`};
           opacity: 1 !important;
         }
       }
@@ -161,16 +159,14 @@ transition: all 0.5s ease;
       top: 0;
       cursor: pointer;
       .tick-border,.cross-border{
-        background: black;
+        background: ${({ theme }) =>  `${theme.bgColor}`};
         width: fit-content;
         padding: 8px;
         border-radius: 10px;
-        border: 1px solid #D4AF37;
+        border: ${({ theme }) =>  `1px solid ${theme.primary}`};
         cursor: pointer;
         transition: background 0.2s ease-in-out;
-        &:hover{
-          background:#e7d085;
-        }
+        
       }
     }
   }

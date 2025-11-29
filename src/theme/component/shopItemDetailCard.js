@@ -3,14 +3,14 @@ import styled from "styled-components";
 export const StyledShopItemDetailCard = styled.div`
 .shop-item-detail-card{
   width: 100%;
-  border: 1px solid #D4AF37;
+  border: ${({ theme }) =>  `1px solid ${theme.primary}`};
   /* padding-block:17px; */
   border-radius: 10px;
   margin-bottom: 10px;
 }
 .bgColor{
   /* background-color: red; */
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   padding-inline: 18px;
   border-radius:0px 0px 8px 8px;
   &.text-head{
@@ -24,10 +24,10 @@ export const StyledShopItemDetailCard = styled.div`
   height: 40px;
    padding: 3px;
    border: 0;
-   color: white;
-  border-bottom: 1px solid #D4AF37;
+   color: ${({ theme }) =>  `${theme.textInputColor}`};
+  border-bottom: ${({ theme }) =>  `1px solid ${theme.primary}`};
   border-radius: 5px;
-  background-color: black;
+  background-color: ${({ theme }) =>  `${theme.bgColor}`};
   &:focus-visible{
     outline: none;
   }
@@ -63,7 +63,7 @@ export const StyledShopItemDetailCard = styled.div`
 }
 }
 .modalForm{
-    /* background-color: #D4AF37; */
+    
     border-radius: 8px;
     transition: all 0.5s ease;
     min-width: 500px;
@@ -87,7 +87,7 @@ export const StyledShopItemDetailCard = styled.div`
   position: absolute;
   top: 2%;
   right: 2%;
-  background-color: #D4AF37;
+  background-color: ${({ theme }) =>  `${theme.primary}`};
   width: fit-content;
   border-radius: 50%;
   padding: 2px;
@@ -101,7 +101,7 @@ export const StyledShopItemDetailCard = styled.div`
     .setting{
       position: absolute;
       left: -40px;
-      background-color: #D4AF37;
+      background-color: ${({ theme }) =>  `${theme.primary}`};
       height: 0;
       overflow: hidden;
       padding: 0px;

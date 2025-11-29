@@ -18,7 +18,7 @@ import TableRow from '@mui/material/TableRow';
 import DatePicker from "react-datepicker";
 
 import "react-datepicker/dist/react-datepicker.css";
-import styled from 'styled-components';
+import styled, { useTheme } from 'styled-components';
 
 import { FaChevronDown } from "react-icons/fa";
 import { HiPencil } from "react-icons/hi";
@@ -45,50 +45,161 @@ const columns = [
   //   format: (value) => value.toLocaleString('en-US'),
   // }
 ];
-const StyledTableContainer = styled(TableContainer)(({ theme }) => ({
+
+
+const ProfileFitness = () => {
+  const theme = useTheme()
+  const StyledTableContainer = styled(TableContainer)(({  }) => ({
   maxHeight: 240,
   border: '1px solid',
   borderRadius: '6px',
-  borderColor: '#D4AF37',
+  borderColor: theme.textColor,
   '&::-webkit-scrollbar': {
     display: 'none'
   }
-}))
-const StyledTableCell = styled(TableCell)(({ theme }) => ({
-  [`&.${tableCellClasses.head}`]: {
-    backgroundColor: 'black',
-    color: '#D4AF37',
-    zIndex: 0,
+  }))
+  const StyledTableCell = styled(TableCell)(({  }) => ({
+    [`&.${tableCellClasses.head}`]: {
+      backgroundColor: 'black',
+      color: theme.textColor,
+      zIndex: 0,
 
-  },
-  [`&.${tableCellClasses.body}`]: {
-    fontSize: 14,
-  },
-}));
-
-const StyledTableRow = styled(TableRow)(({ theme }) => ({
-  '&:nth-of-type(odd)': {
-    backgroundColor: '#D4AF37',
-    '&:hover': {
-      backgroundColor: '#D4AF37 !important',
     },
-  },
-  '&:hover': {
-    backgroundColor: 'inherit !important',
-  },
-  '&:nth-of-type(even)': {
-    backgroundColor: '#BA9930',
-    '&:hover': {
-      backgroundColor: '#BA9930 !important',
+    [`&.${tableCellClasses.body}`]: {
+      fontSize: 14,
     },
-  },
-  // hide last border
-  '&:last-child td, &:last-child th': {
-    border: 0,
-  },
-}));
+  }));
 
-const ProfileFitness = () => {
+  const StyledTableRow = styled(TableRow)(({ }) => ({
+    '&:nth-of-type(odd)': {
+      backgroundColor: theme.textColor,
+      '&:hover': {
+        backgroundColor: theme.textColor,
+      },
+    },
+    '&:hover': {
+      backgroundColor: 'inherit !important',
+    },
+    '&:nth-of-type(even)': {
+      backgroundColor: '#BA9930',
+      '&:hover': {
+        backgroundColor: '#BA9930 !important',
+      },
+    },
+    // hide last border
+    '&:last-child td, &:last-child th': {
+      border: 0,
+    },
+  }));
+  const cyan = {
+    50: theme.textColor,
+    100: '#BDEBF4',
+    200: '#99D8E5',
+    300: '#66BACC',
+    400: '#1F94AD',
+    500: '#0D5463',
+    600: '#094855',
+    700: '#063C47',
+    800: '#043039',
+    900: '#022127',
+  };
+
+  const grey = {
+    50: '#F3F6F9',
+    100: '#E5EAF2',
+    200: '#DAE2ED',
+    300: '#C7D0DD',
+    400: '#B0B8C4',
+    500: '#9DA8B7',
+    600: '#6B7A90',
+    700: '#434D5B',
+    800: '#303740',
+    900: '#1C2025',
+  };
+
+
+  function Styles() {
+    // Replace this with your app logic for determining dark mode
+
+    return (
+      <style>{`
+      .CustomMenuSimple--listbox {
+        font-family: IBM Plex Sans, sans-serif;
+        font-size: 0.875rem;
+        box-sizing: border-box;
+        padding: 6px;
+        margin: 12px 0;
+        min-width: 200px;
+        border-radius: 12px;
+        overflow: auto;
+        outline: 0px;
+        background: ${theme.primary};
+        border: 1px solid ${theme.primary};
+        color: ${grey[900]};
+        box-shadow: 0px 4px 6px ${'rgba(0,0,0, 0.05)'
+        };
+      }
+
+      .CustomMenuSimple--item {
+        list-style: none;
+        padding: 8px;
+        border-radius: 8px;
+        cursor: default;
+        user-select: none;
+      }
+
+      .CustomMenuSimple--item:last-of-type {
+        border-bottom: none;
+      }
+
+      .CustomMenuSimple--item.${menuItemClasses.focusVisible} {
+        outline: 3px solid ${cyan[200]};
+        background-color: ${theme.primary};
+        color: ${grey[900]};
+      }
+
+      .CustomMenuSimple--item.${menuItemClasses.disabled} {
+        color: ${grey[400]};
+      }
+
+      .CustomMenuSimple--item:hover:not(.${menuItemClasses.disabled}) {
+        background-color: ${'#e6c353'};
+        color: ${grey[900]};
+      }
+
+      .TriggerButtonSimple {
+        font-family: IBM Plex Sans, sans-serif;
+        font-weight: 600;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        padding: 8px 16px;
+        border-radius: 8px;
+        color: white;
+        transition: all 150ms ease;
+        cursor: pointer;
+        background: ${theme.primary};
+        border: 1px solid ${theme.primary};
+        color: ${grey[900]};
+        box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      
+        &:hover {
+          background: ${'#b89936'};
+          border-color: ${grey[300]};
+        }
+      
+        &:active {
+          background: ${theme.primary};
+        }
+      
+      }
+
+
+      .CustomMenuSimple {
+        z-index: 1;
+      }
+      `}</style>
+    );
+  }
   const dispatch = useDispatch()
   const userData = useSelector((state) => state.auth.user_data)
   const [historyDate, setHistoryDate] = useState('2024')
@@ -98,6 +209,7 @@ const ProfileFitness = () => {
   const [endDate, setEndDate] = useState(new Date());
   const [waterInfo, setWaterInfo] = useState();
   const [page, setPage] = useState(0);
+  // const theme = useTheme()
   const [profileInfo, setProfileInfo] = useState({
     age: 0,
     height_in: 0,
@@ -276,8 +388,8 @@ const ProfileFitness = () => {
           <div className="col-md-6">
             <div className="your-body-measurement">
               <div className="d-flex justify-content-between align-items-center">
-                <TextCom color='#D4AF37' size={20} className={'mb-3'}>Your Body Measurements</TextCom>
-                <HiPencil fill='#D4AF37' size={20} onClick={() => setProfileModal(true)} />
+                <TextCom color={theme.textColor} size={20} className={'mb-3'}>Your Body Measurements</TextCom>
+                <HiPencil fill={theme.textColor} size={20} onClick={() => setProfileModal(true)} />
               </div>
               <div className="container-fluid px-2">
                 <div className="row">
@@ -290,48 +402,48 @@ const ProfileFitness = () => {
                   }
                   <div className={`${CheckMediaWidth() ? "" : 'col-md-6'}`}>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Age :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.age}</TextCom>
+                      <TextCom color={theme.textColor}>Age :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.age}</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Height :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.height_ft}ft {userData?.height_in}in</TextCom>
+                      <TextCom color={theme.textColor}>Height :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.height_ft}ft {userData?.height_in}in</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Weight :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.weight} lb</TextCom>
+                      <TextCom color={theme.textColor}>Weight :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.weight} lb</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Neck :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.neck} in</TextCom>
+                      <TextCom color={theme.textColor}>Neck :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.neck} in</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Calf :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.calf} in</TextCom>
+                      <TextCom color={theme.textColor}>Calf :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.calf} in</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Wrist :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.wrist} in</TextCom>
+                      <TextCom color={theme.textColor}>Wrist :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.wrist} in</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Chest :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.chest} in</TextCom>
+                      <TextCom color={theme.textColor}>Chest :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.chest} in</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Hip :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.hip} in</TextCom>
+                      <TextCom color={theme.textColor}>Hip :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.hip} in</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Shoulders :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.shoulders} in</TextCom>
+                      <TextCom color={theme.textColor}>Shoulders :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.shoulders} in</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Arm :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.arms} in</TextCom>
+                      <TextCom color={theme.textColor}>Arm :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.arms} in</TextCom>
                     </div>
                     <div className="cu-display">
-                      <TextCom color='#D4AF37'>Thigh :</TextCom>
-                      <TextCom color='#D4AF37'>{userData?.thigh} in</TextCom>
+                      <TextCom color={theme.textColor}>Thigh :</TextCom>
+                      <TextCom color={theme.textColor}>{userData?.thigh} in</TextCom>
                     </div>
                   </div>
                   {
@@ -350,36 +462,36 @@ const ProfileFitness = () => {
               <div className="row">
                 <div className="col-md-12">
                   <div className="bmi">
-                    <TextCom color={'#D4AF37'} align={'center'} className={'mb-3'} size={23}>Your BMI</TextCom>
+                    <TextCom color={theme.textColor} align={'center'} className={'mb-3'} size={23}>Your BMI</TextCom>
                     <img src={bmiImage} alt="" className="img-fluid w-100" />
                     <div className="straightline" />
-                    <TextCom color={'#D4AF37'} className={'bmi-text'}>Your BMI is normal</TextCom>
+                    <TextCom color={theme.textColor} className={'bmi-text'}>Your BMI is normal</TextCom>
                   </div>
                 </div>
                 <div className="col-md-12">
                   <div className="training-center-info">
                     <section className="training-center-info">
-                      <TextCom color={'#D4AF37'} align={'center'} className={'mb-3'} size={20}>Training Center Info</TextCom>
+                      <TextCom color={theme.textColor} align={'center'} className={'mb-3'} size={20}>Training Center Info</TextCom>
 
                       <div className="container-fluid">
                         <div className="row">
                           <div className="col-md-6">
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>Member Type :</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>Expired Date:</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>Workout Type :</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>Level :</TextCom>
+                            <TextCom color={theme.textColor} className={'mb-4'}>Member Type :</TextCom>
+                            <TextCom color={theme.textColor} className={'mb-4'}>Expired Date:</TextCom>
+                            <TextCom color={theme.textColor} className={'mb-4'}>Workout Type :</TextCom>
+                            <TextCom color={theme.textColor} className={'mb-4'}>Level :</TextCom>
 
                           </div>
                           <div className="col-md-6">
                             <div className="d-flex justify-content-left align-items-center gap-2 mb-4">
-                              <TextCom color={'#D4AF37'}>{userData?.member_plan_id.member_type}</TextCom>
+                              <TextCom color={theme.textColor}>{userData?.member_plan_id.member_type}</TextCom>
                               {/* <GiCutDiamond fill="#b9f2ff" />
                                */}
-                              {/* <AiOutlineQuestionCircle fill="#D4AF37" /> */}
+                            
                             </div>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>after {userData?.member_plan_id.duration}</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>{userData?.main_goal_body_type}</TextCom>
-                            <TextCom color={'#D4AF37'} className={'mb-4'}>{userData?.proficient_level}</TextCom>
+                            <TextCom color={theme.textColor} className={'mb-4'}>after {userData?.member_plan_id.duration}</TextCom>
+                            <TextCom color={theme.textColor} className={'mb-4'}>{userData?.main_goal_body_type}</TextCom>
+                            <TextCom color={theme.textColor} className={'mb-4'}>{userData?.proficient_level}</TextCom>
 
                           </div>
                         </div>
@@ -395,7 +507,7 @@ const ProfileFitness = () => {
 
       <div className="work-history-chart">
         <div className="d-flex justify-content-between align-items-center">
-          <TextCom color={'#D4AF37'} size={20} className={'fw-bold'}>Your Weight History</TextCom>
+          <TextCom color={theme.textColor} size={20} className={'fw-bold'}>Your Weight History</TextCom>
           <Dropdown
           >
             <MenuButton className="TriggerButtonSimple" onClick={(e) => setHistoryDate(historyDate)}
@@ -440,7 +552,7 @@ const ProfileFitness = () => {
         </div>
         <div className="d-flex justify-content-center align-items-center">
           <BarChart
-            series={[{ data: historyData, color: '#D4AF37', label: 'Your Weight Per Month' }]}
+            series={[{ data: historyData, color: theme.textColor, label: 'Your Weight Per Month' }]}
             xAxis={[{
 
               scaleType: 'band',
@@ -484,9 +596,9 @@ const ProfileFitness = () => {
                   {/* <ButtonCom className='px-3 py-2' >Last 7 days</ButtonCom> */}
                 </div>
                 <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                  <TextCom color={'#D4AF37'}>From :</TextCom>
+                  <TextCom color={theme.textColor}>From :</TextCom>
                   <DatePicker selected={startDate} onChange={(date) => setStartDate(new Date(date))} />
-                  <TextCom color={'#D4AF37'}>To :</TextCom>
+                  <TextCom color={theme.textColor}>To :</TextCom>
                   <DatePicker selected={endDate} onChange={(date) => setEndDate(new Date(date))} />
                   <ButtonCom className='px-2 py-1' onClick={() => callFitness()}>Filter</ButtonCom>
                 </div>
@@ -522,9 +634,9 @@ const ProfileFitness = () => {
                   {/* <ButtonCom className='px-3 py-2' onClick={() => CallMealInfo('last')}>Last 7 days</ButtonCom> */}
                 </div>
                 <div className="d-flex justify-content-start align-items-center gap-3 mb-3">
-                  <TextCom color={'#D4AF37'}>From :</TextCom>
+                  <TextCom color={theme.textColor}>From :</TextCom>
                   <DatePicker selected={startDate} onChange={(date) => setStartDate(date)} className='zIndex-30' />
-                  <TextCom color={'#D4AF37'}>To :</TextCom>
+                  <TextCom color={theme.textColor}>To :</TextCom>
                   <DatePicker selected={endDate} onChange={(date) => setEndDate(date)} className='zIndex-30' />
                   <ButtonCom className='px-2 py-1' onClick={() => callWorkout()}>Filter</ButtonCom>
                 </div>
@@ -599,7 +711,7 @@ const ProfileFitness = () => {
               <>
                 <div className="h-100 d-flex justify-content-center align-items-center gap-3">
                   <div className="circle"></div>
-                  <TextCom color='#D4AF37'>You Drunk {waterInfo}/3000 ML of Your Daily Mission.</TextCom>
+                  <TextCom color={theme.textColor}>You Drunk {waterInfo}/3000 ML of Your Daily Mission.</TextCom>
 
                 </div>
               </>
@@ -625,7 +737,7 @@ const ProfileFitness = () => {
 
           <div className="container-fluid">
             <div className="flex-input">
-              <TextCom color={'#D4AF37'}>Age :</TextCom>
+              <TextCom color={theme.textColor}>Age :</TextCom>
               <div className="input-style">
                 <input
                   type="text"
@@ -637,7 +749,7 @@ const ProfileFitness = () => {
             </div>
 
             <div className="flex-input">
-              <TextCom color={'#D4AF37'}>Height :</TextCom>
+              <TextCom color={theme.textColor}>Height :</TextCom>
               <div className="input-style">
                 <input
                   type="text"
@@ -646,7 +758,7 @@ const ProfileFitness = () => {
                   onChange={(e) => ControlValue("height_ft", e.target.value)}
 
                 />
-                <TextCom color={'#D4AF37'}>ft</TextCom>
+                <TextCom color={theme.textColor}>ft</TextCom>
                 <input
                   type="text"
                   id="yoe"
@@ -654,13 +766,13 @@ const ProfileFitness = () => {
                   onChange={(e) => ControlValue("height_in", e.target.value)}
 
                 />
-                <TextCom color={'#D4AF37'}>in</TextCom>
+                <TextCom color={theme.textColor}>in</TextCom>
 
               </div>
             </div>
 
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Weight :</TextCom>
+                  <TextCom color={theme.textColor}>Weight :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
                     <div className="input-style w-100">
                       <input
@@ -671,12 +783,12 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>lb</TextCom>
+                    <TextCom color={theme.textColor}>lb</TextCom>
                   </div>
                 </div>
 
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Neck :</TextCom>
+                  <TextCom color={theme.textColor}>Neck :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
                     <div className="input-style w-100">
                       <input
@@ -687,12 +799,12 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
                 </div>
 
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Calf :</TextCom>
+                  <TextCom color={theme.textColor}>Calf :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
 
                     <div className="input-style  w-100">
@@ -704,12 +816,12 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
                 </div>
 
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Wrist :</TextCom>
+                  <TextCom color={theme.textColor}>Wrist :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
 
                     <div className="input-style  w-100">
@@ -721,11 +833,11 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
                 </div>
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Waist :</TextCom>
+                  <TextCom color={theme.textColor}>Waist :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
 
                     <div className="input-style  w-100">
@@ -737,13 +849,13 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
                 </div>
 
 
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Chest :</TextCom>
+                  <TextCom color={theme.textColor}>Chest :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
 
                     <div className="input-style  w-100">
@@ -755,12 +867,12 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
                 </div>
 
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Hip :</TextCom>
+                  <TextCom color={theme.textColor}>Hip :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
 
                     <div className="input-style  w-100">
@@ -771,12 +883,12 @@ const ProfileFitness = () => {
                         onChange={(e) => ControlValue("hip", e.target.value)}
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
                 </div>
 
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Shoulder:</TextCom>
+                  <TextCom color={theme.textColor}>Shoulder:</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
 
                     <div className="input-style w-100">
@@ -788,12 +900,12 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
                 </div>
 
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Arms :</TextCom>
+                  <TextCom color={theme.textColor}>Arms :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
 
                     <div className="input-style  w-100">
@@ -805,12 +917,12 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
 
                 </div>
                 <div className="flex-input d-flex justify-content-between">
-                  <TextCom color={'#D4AF37'}>Thigh :</TextCom>
+                  <TextCom color={theme.textColor}>Thigh :</TextCom>
                   <div className="d-flex justify-content-end align-items-end right-side-input">
 
                     <div className="input-style  w-100">
@@ -822,7 +934,7 @@ const ProfileFitness = () => {
 
                       />
                     </div>
-                    <TextCom color={'#D4AF37'}>in</TextCom>
+                    <TextCom color={theme.textColor}>in</TextCom>
                   </div>
                 </div>
 
@@ -837,114 +949,6 @@ const ProfileFitness = () => {
 }
 
 
-const cyan = {
-  50: '#D4AF37',
-  100: '#BDEBF4',
-  200: '#99D8E5',
-  300: '#66BACC',
-  400: '#1F94AD',
-  500: '#0D5463',
-  600: '#094855',
-  700: '#063C47',
-  800: '#043039',
-  900: '#022127',
-};
 
-const grey = {
-  50: '#F3F6F9',
-  100: '#E5EAF2',
-  200: '#DAE2ED',
-  300: '#C7D0DD',
-  400: '#B0B8C4',
-  500: '#9DA8B7',
-  600: '#6B7A90',
-  700: '#434D5B',
-  800: '#303740',
-  900: '#1C2025',
-};
-
-
-function Styles() {
-  // Replace this with your app logic for determining dark mode
-
-  return (
-    <style>{`
-    .CustomMenuSimple--listbox {
-      font-family: IBM Plex Sans, sans-serif;
-      font-size: 0.875rem;
-      box-sizing: border-box;
-      padding: 6px;
-      margin: 12px 0;
-      min-width: 200px;
-      border-radius: 12px;
-      overflow: auto;
-      outline: 0px;
-      background: ${'#D4AF37'};
-      border: 1px solid ${'#D4AF37'};
-      color: ${grey[900]};
-      box-shadow: 0px 4px 6px ${'rgba(0,0,0, 0.05)'
-      };
-    }
-
-    .CustomMenuSimple--item {
-      list-style: none;
-      padding: 8px;
-      border-radius: 8px;
-      cursor: default;
-      user-select: none;
-    }
-
-    .CustomMenuSimple--item:last-of-type {
-      border-bottom: none;
-    }
-
-    .CustomMenuSimple--item.${menuItemClasses.focusVisible} {
-      outline: 3px solid ${cyan[200]};
-      background-color: '#D4AF37';
-      color: ${grey[900]};
-    }
-
-    .CustomMenuSimple--item.${menuItemClasses.disabled} {
-      color: ${grey[400]};
-    }
-
-    .CustomMenuSimple--item:hover:not(.${menuItemClasses.disabled}) {
-      background-color: ${'#e6c353'};
-      color: ${grey[900]};
-    }
-
-    .TriggerButtonSimple {
-      font-family: IBM Plex Sans, sans-serif;
-      font-weight: 600;
-      font-size: 0.875rem;
-      line-height: 1.5;
-      padding: 8px 16px;
-      border-radius: 8px;
-      color: white;
-      transition: all 150ms ease;
-      cursor: pointer;
-      background: ${'#D4AF37'};
-      border: 1px solid ${'#D4AF37'};
-      color: ${grey[900]};
-      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    
-      &:hover {
-        background: ${'#b89936'};
-        border-color: ${grey[300]};
-      }
-    
-      &:active {
-        background: ${'#D4AF37'};
-      }
-    
-    }
-
-
-    .CustomMenuSimple {
-      z-index: 1;
-    }
-    `}</style>
-  );
-}
 
 export { ProfileFitness }

@@ -19,6 +19,7 @@ import { callGroupChatID } from '../store/chat/chatSlice';
 import { HiPencil } from 'react-icons/hi';
 import { BsThreeDotsVertical } from 'react-icons/bs';
 import Swal from 'sweetalert2';
+import { useTheme } from 'styled-components';
 
 const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetchShopDetails }) => {
   const { shopID } = useParams()
@@ -45,6 +46,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
   const [rating, setRating] = useState(null);
   const [hover, setHover] = useState(null);
   const [totalStars, setTotalStars] = useState(5);
+  const theme = useTheme();
 
   
   useEffect(() => {
@@ -78,7 +80,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
         }
         const res = await dispatch(callGroupChatID(obj))
         if(res?.payload?.id) setGroupMessageId(res.payload.id)
-        console.log('getChatID',res.payload.id)
+        console.log('getChatID',res, obj)
       // }
     }
     getChatID()
@@ -166,7 +168,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
       await functionCall()
       setShowModal(false)
     });
-    console.log({ newPostData, images })
+    console.log("new shop post",res,{ newPostData, images })
   }
 
   const submitEdit = async () => {
@@ -193,7 +195,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
           <HiPencil size={24} onClick={() => CreateUpdateShop()} className="cursor-pointer" />
         </div>
         <div className='d-flex align-items-center justify-content-between my-3'>
-          <TextCom color="black" size={18}>Shop Level: {shopHeaderDetails.results && shopHeaderDetails.results.length > 0 ? shopHeaderDetails.results[0].member_type_level_id.name : ""}</TextCom>
+          <TextCom color="black" size={18}>Shop Level: {shopHeaderDetails.results && shopHeaderDetails.results.length > 0 ? shopHeaderDetails.results[0].member_type_level_id?.name : ""}</TextCom>
           <Link to={`/app/shopRatings/${partnerID}/${shopID}`} className='d-flex align-items-center gap-2' style={{textDecoration : 'underline black'}}>
             <ImStarFull size={18} color='black'/>
             <TextCom color="black" size={18}>{shopHeaderDetails.results && shopHeaderDetails.results.length > 0 ? shopHeaderDetails.results[0].rate_count : ""}</TextCom>
@@ -209,7 +211,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
       <div className="mt-4 d-flex justify-content-between align-items-center">
         <div>
         <p></p>
-        {!myShop && <Link to={`/app/shopRatings/${partnerID}/${shopID}`} color={'#D4AF37'} className='fw-bold' size={22}>View Ratings{">"}{">"}</Link>}
+        {!myShop && <Link to={`/app/shopRatings/${partnerID}/${shopID}`} color={theme.textColor} className='fw-bold' size={22}>View Ratings{">"}{">"}</Link>}
         </div>
         <div className="d-flex align-items-center gap-3">
           {
@@ -236,7 +238,12 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
           {
             myShop &&
             <>
-            <div className="d-flex justify-content-center align-items-center gap-2 bg-color cursor-pointer" onClick={() => setShowModal(true)}>
+            <div style={shopHeaderDetails.results && shopHeaderDetails.results.length > 0 && shopHeaderDetails.results[0].member_type_level_id.id !== null ? {opacity : "1"} : {opacity : "0.5"}} className="d-flex justify-content-center align-items-center gap-2 bg-color cursor-pointer" onClick={() => {
+              if(shopHeaderDetails.results && shopHeaderDetails.results.length > 0 && shopHeaderDetails.results[0].member_type_level_id.id !== null){
+
+                setShowModal(true)
+              }
+            }}>
               <FaPlus size={24} />
               {/* <TextCom >New Post</TextCom> */}
             </div>
@@ -245,12 +252,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
                 <TbHomePlus size={24} />
                 <TextCom >Rent</TextCom>
             </div>
-            {/* <div className='position-relative hover-func'>
-                <BsThreeDotsVertical fill='#D4AF37' size={25} />
-                <div className="comment-func-block">
-                  <Link to={`/app/rentHistory/${partnerID}`} style={{whiteSpace : 'nowrap', color : 'black'}}>Rent History</Link>
-                </div>
-            </div> */}
+            
             </>
           }
         </div>
@@ -265,16 +267,16 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
       >
         <div className="modalForm">
           <div className="d-flex justify-content-between align-items-center headerOfmodal">
-            <TextCom className={'fw-bold'} size={22} color={'#D4AF37'}>Fill require field to create Post</TextCom>
+            <TextCom className={'fw-bold'} size={22} color={theme.textColor}>Fill require field to create Post</TextCom>
             <div className="cursor-pointer">
-              <RxCross2 size={20} onClick={() => setShowModal(false)} className="" style={{stroke:'#D4AF37', strokeWidth:'3px'}}/>
+              <RxCross2 size={20} onClick={() => setShowModal(false)} className="" style={{stroke:theme.textColor, strokeWidth:'3px'}}/>
             </div>
 
           </div>
           <div className="px-4 py-4">
 
             <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-              <TextCom color={'#D4AF37'}>Post Caption :</TextCom>
+              <TextCom color={theme.textColor}>Post Caption :</TextCom>
               <div className="input-style">
                 <input
                   type="text"
@@ -286,7 +288,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
               </div>
             </div>
             <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-              <TextCom color={'#D4AF37'}>Price :</TextCom>
+              <TextCom color={theme.textColor}>Price :</TextCom>
               <div className="input-style">
                 <input
                   type="text"
@@ -298,7 +300,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
             </div>
 
             <div className="flex-input d-flex justify-content-between mb-5 mt-3">
-              <TextCom color={'#D4AF37'}>Shop Image : </TextCom>
+              <TextCom color={theme.textColor}>Shop Image : </TextCom>
               <ImageUploading
                 multiple
                 value={images}
@@ -378,16 +380,16 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
       >
         <div className="modalForm">
           <div className="d-flex justify-content-between align-items-center headerOfmodal">
-            <TextCom className={'fw-bold'} color={'#D4AF37'} size={22}>Fill require field to proceed</TextCom>
+            <TextCom className={'fw-bold'} color={theme.textColor} size={22}>Fill require field to proceed</TextCom>
             <div className="cursor-pointer">
-              <RxCross2 size={20} onClick={() => setUpdateShowModal(false)} className="" style={{stroke:'#D4AF37', strokeWidth:'3px'}} />
+              <RxCross2 size={20} onClick={() => setUpdateShowModal(false)} className="" style={{stroke:theme.textColor, strokeWidth:'3px'}} />
             </div>
 
           </div>
           <div className="px-4 py-4">
 
             <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-              <TextCom  color={'#D4AF37'}>Shop Name :</TextCom>
+              <TextCom  color={theme.textColor}>Shop Name :</TextCom>
               <div className="input-style">
                 <input
                   type="text"
@@ -399,7 +401,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
               </div>
             </div>
             <div className="flex-input d-flex justify-content-between mb-5 mt-3">
-              <TextCom  color={'#D4AF37'}>Shop Image : </TextCom>
+              <TextCom  color={theme.textColor}>Shop Image : </TextCom>
               <ImageUploading
                 value={shopImage}
                 onChange={onEditChange}
@@ -477,9 +479,9 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
       >
         <div className="modalForm">
           <div className="d-flex justify-content-between align-items-start headerOfmodal">
-          <TextCom className={'fw-bold'} color={'#D4AF37'} size={22}>Would you like to rate your experience with this shop?</TextCom>
+          <TextCom className={'fw-bold'} color={theme.textColor} size={22}>Would you like to rate your experience with this shop?</TextCom>
             <div className="cursor-pointer">
-              <RxCross2 size={20} onClick={() => setGiveReviewModal(false)} className="" style={{stroke:'#D4AF37', strokeWidth:'3px'}} />
+              <RxCross2 size={20} onClick={() => setGiveReviewModal(false)} className="" style={{stroke:theme.textColor, strokeWidth:'3px'}} />
             </div>
 
           </div>
@@ -513,7 +515,7 @@ const ShopHeader = ({ ownerName, myShop, functionCall,partnerID,shopDetails,fetc
             </div>
 
             <div className="flex-input d-flex justify-content-between align-items-center mb-3">
-              {/* <TextCom  color={'#D4AF37'}>Shop Name :</TextCom> */}
+              
               <div className="input-style w-100">
                 <input
                   type="text"
